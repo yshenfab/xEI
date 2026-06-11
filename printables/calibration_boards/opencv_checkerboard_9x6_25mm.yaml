@@ -1,0 +1,11 @@
+target_type: checkerboard
+inner_corners:
+  cols: 9
+  rows: 6
+squares:
+  cols: 10
+  rows: 7
+square_size_m: 0.025
+print:
+  paper: A4 landscape
+  scale: 100%

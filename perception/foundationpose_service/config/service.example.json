@@ -1,0 +1,60 @@
+{
+  "host": "0.0.0.0",
+  "port": 8088,
+  "camera": {
+    "rgb_topic": "/camera/color/image_raw",
+    "depth_topic": "/camera/aligned_depth_to_color/image_raw",
+    "camera_info_topic": "/camera/color/camera_info",
+    "camera_frame": "camera_color_optical_frame",
+    "output_frame": "robot_base"
+  },
+  "foundationpose": {
+    "repo_path": "third_party/FoundationPose",
+    "weights_root": "/data/models/foundationpose/weights",
+    "object_mesh_root": "/data/models/foundationpose/object_meshes",
+    "device": "cuda",
+    "refine_iterations": 5,
+    "score_threshold": 0.5,
+    "default_depth_scale": 0.001,
+    "mask_strategy": "depth_foreground",
+    "require_masks": false,
+    "min_depth_m": 0.05,
+    "max_depth_m": 1.5,
+    "camera_to_output_pose": null
+  },
+  "objects": [
+    {
+      "name": "mug",
+      "mesh_path": "mug/mug.obj",
+      "skills": ["pick", "grasp_handle", "grasp_body", "place", "transfer", "pour", "pour_bottle"],
+      "roles": ["movable", "liquid_container", "cup_like"]
+    },
+    {
+      "name": "sample_bottle",
+      "mesh_path": "sample_bottle/sample_bottle.obj",
+      "skills": ["pick", "grasp_body", "place", "transfer", "pour", "pour_bottle", "dispense_liquid", "clean_bottle", "twist"],
+      "roles": ["movable", "liquid_container", "reaction_vessel", "insert_target", "place_target"]
+    }
+  ],
+  "mock_objects": [
+    {
+      "name": "mug",
+      "frame_id": "robot_base",
+      "confidence": 0.95,
+      "skills": ["pick", "grasp_handle", "grasp_body", "place", "transfer", "pour", "pour_bottle"],
+      "roles": ["movable", "liquid_container", "cup_like"],
+      "pose": {
+        "x": 0.42,
+        "y": 0.08,
+        "z": 0.16,
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 0.0
+      },
+      "metadata": {
+        "source": "foundationpose_mock",
+        "mesh_path": "mug/mug.obj"
+      }
+    }
+  ]
+}

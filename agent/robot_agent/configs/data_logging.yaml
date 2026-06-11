@@ -1,0 +1,7 @@
+{
+  "episodes": {
+    "enabled": false,
+    "log_dir": "logs/episodes",
+    "include_rgbd_refs": true
+  }
+}

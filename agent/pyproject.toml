@@ -1,0 +1,13 @@
+[project]
+name = "robot-agent"
+version = "0.1.0"
+description = "Skill-centric embodied agent for LLM-controlled robot task execution."
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+robot-agent = "robot_agent.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,10 @@
+*.DS_Store
+.DS_Store
+third_party/
+__pycache__/
+*.pyc
+config/service.local.json
+logs/
+data/
+weights/
+object_meshes/

@@ -1,0 +1,32 @@
+{
+  "digital_io": {
+    "backend": "ros_service",
+    "service_name": "/openarm/set_digital_output",
+    "topic_name": "/openarm/digital_outputs",
+    "command_encoding": "channel_value"
+  },
+  "channels": {
+    "gripper": {
+      "channel": 1,
+      "open_value": 0,
+      "close_value": 1
+    },
+    "pump": {
+      "channel": 2,
+      "on_value": 1,
+      "off_value": 0
+    },
+    "valve": {
+      "channel": 3,
+      "open_value": 1,
+      "close_value": 0
+    }
+  },
+  "gripper": {
+    "left_action": "/left_gripper_controller/gripper_cmd",
+    "right_action": "/right_gripper_controller/gripper_cmd",
+    "open_position": 0.044,
+    "closed_position": 0.0,
+    "max_effort": 20.0
+  }
+}

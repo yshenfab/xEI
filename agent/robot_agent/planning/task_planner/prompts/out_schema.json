@@ -1,0 +1,100 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["intent", "steps", "safety_notes"],
+  "properties": {
+    "intent": {
+      "type": "string",
+      "description": "Concise restatement of the current user instruction."
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step_id",
+          "effect_type",
+          "goal",
+          "target_object",
+          "primary_object",
+          "source_object",
+          "destination_object",
+          "tool_object",
+          "protected_objects",
+          "constraints",
+          "motion_constraints",
+          "success_condition"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "pattern": "^step_[0-9]{3}$",
+            "description": "Stable id for this semantic step, for example step_001."
+          },
+          "effect_type": {
+            "type": "string",
+            "enum": [
+              "observation",
+              "spatial_relation_change",
+              "content_or_material_transfer",
+              "resource_or_tool_application",
+              "object_state_change",
+              "configuration_change",
+              "system_motion"
+            ],
+            "description": "Generic world-effect type requested by this step."
+          },
+          "goal": {
+            "type": "string",
+            "description": "Semantic world-level effect, not a robot implementation step."
+          },
+          "target_object": {
+            "type": "string",
+            "description": "Canonical grounded object name for the primary object of this step."
+          },
+          "primary_object": {
+            "type": "string",
+            "description": "Same canonical grounded object name as target_object."
+          },
+          "source_object": {
+            "type": ["string", "null"],
+            "description": "Canonical grounded object name that provides content, material, signal, force, state, or source context, or null."
+          },
+          "destination_object": {
+            "type": ["string", "null"],
+            "description": "Canonical grounded object name that receives the object, content, material, signal, force, state, or final relation, or null."
+          },
+          "tool_object": {
+            "type": ["string", "null"],
+            "description": "Canonical grounded object name used as a tool/source to apply an effect, or null."
+          },
+          "protected_objects": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Canonical grounded object names that should be avoided, left alone, or kept stationary."
+          },
+          "constraints": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Qualitative constraints, role bindings, safety notes for this step, and protected-object instructions."
+          },
+          "motion_constraints": {
+            "type": "object",
+            "additionalProperties": {"type": "number"},
+            "description": "Structured numeric execution constraints in SI units or explicit device units, for example press_depth_m, insert_depth_m, dwell_ms, swipe_dx_m, swipe_dy_m, slide_position_mm, slide_delta_mm, base_delta_x_m, base_delta_y_m, base_delta_yaw_rad, nav_x_m, nav_y_m, nav_yaw_rad."
+          },
+          "success_condition": {
+            "type": "string",
+            "description": "Observable world-level condition that means this semantic step is complete."
+          }
+        }
+      }
+    },
+    "safety_notes": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Reasons for omitted unsafe, impossible, unresolved, or ambiguous requested effects. Empty when no notes are needed."
+    }
+  }
+}

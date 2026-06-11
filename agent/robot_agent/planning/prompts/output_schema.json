@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["intent", "calls", "unmapped_requests", "safety_notes"],
+  "properties": {
+    "intent": {"type": "string"},
+    "calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["step_id", "owner", "target", "skill", "args"],
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "pattern": "^step_[0-9]{3}$"
+          },
+          "owner": {
+            "type": "string",
+            "description": "Hardware execution domain declared by the selected skill contract."
+          },
+          "target": {
+            "type": ["string", "null"],
+            "description": "Canonical world object the skill is applied to, or null only when the selected skill contract allows optional target."
+          },
+          "skill": {
+            "type": "string",
+            "description": "Canonical registered skill selected from the skill bank."
+          },
+          "args": {
+            "type": "object",
+            "description": "Runtime-supported structured skill arguments declared by the selected skill contract."
+          }
+        }
+      }
+    },
+    "unmapped_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step_id",
+          "request",
+          "reason",
+          "required_capability",
+          "candidate_objects"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "pattern": "^step_[0-9]{3}$"
+          },
+          "request": {"type": "string"},
+          "reason": {"type": "string"},
+          "required_capability": {"type": "string"},
+          "candidate_objects": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "attempted_skill": {"type": "string"}
+        }
+      }
+    },
+    "safety_notes": {
+      "type": "array",
+      "items": {"type": "string"}
+    }
+  }
+}

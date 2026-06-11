@@ -1,0 +1,9 @@
+target_type: 'aprilgrid'
+tagCols: 6
+tagRows: 4
+tagSize: 0.030
+tagSpacing: 0.300
+
+# AprilTag family: tag36h11
+# Tag IDs: 0-23, row-major.
+# tagSpacing is gap / tagSize: 9 mm / 30 mm = 0.3.
