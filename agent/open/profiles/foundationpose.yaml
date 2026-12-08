@@ -1,0 +1,21 @@
+{
+  "foundationpose": {
+    "enabled": false,
+    "strict_perception": true,
+    "mode": "service",
+    "service": {
+      "base_url": "http://10.16.12.103:8088",
+      "estimate_endpoint": "/estimate",
+      "timeout_s": 20.0,
+      "output_frame": "openarm_body_link0",
+      "min_confidence": 0.7,
+      "target_queries": []
+    },
+    "repo_path": "../perception/foundationpose_service/third_party/FoundationPose",
+    "checkpoint_path": "/data/models/foundationpose/weights",
+    "object_model_root": "/data/models/foundationpose/object_meshes",
+    "device": "cuda",
+    "refine_iterations": 5,
+    "score_threshold": 0.5
+  }
+}

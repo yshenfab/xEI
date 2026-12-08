@@ -1,0 +1,394 @@
+{
+  "review": {
+    "completed": true,
+    "approved_view_count": 2,
+    "total_view_count": 2
+  },
+  "schema_version": 1,
+  "object_name": "amber_vial_20260728",
+  "template": "vial",
+  "mat_manifest": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/modeling_mat/modeling_mat_a4_transparent_light_manifest.json",
+  "annotation_roles": [
+    "body_outer",
+    "bulb_outer",
+    "collar_outer",
+    "handle_inner",
+    "handle_outer",
+    "hole",
+    "object_outer",
+    "tip_outer",
+    "tube_outer"
+  ],
+  "views": [
+    {
+      "image_to_mat_homography": [
+        [
+          0.057657417922,
+          -0.000524638919,
+          -159.142338591793
+        ],
+        [
+          0.000353489457,
+          0.058050622139,
+          -125.05313142763
+        ],
+        [
+          3.062781e-06,
+          4.546812e-06,
+          1.0
+        ]
+      ],
+      "view_order": 0,
+      "approved": true,
+      "image_size_px": [
+        5712,
+        4284
+      ],
+      "source_image_sha256": "499a0f4278c27375035e0975a36304273aff9d1e1b6a85a013e4a516382f4fb2",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2855.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2141.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          5712,
+          4284
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          -0.017855211407,
+          0.011194161443,
+          -0.006984734689
+        ],
+        "world_to_camera_tvec_mm": [
+          -4.259381359,
+          -0.246920507,
+          224.652152252
+        ],
+        "camera_center_mat_mm": [
+          6.757839,
+          4.295862,
+          -224.549928
+        ],
+        "pnp_reprojection_rms_px": 9.382643981351261,
+        "pnp_reprojection_max_px": 13.319368304130661
+      },
+      "plane": "horizontal",
+      "perspective": {},
+      "role": "axisymmetric_profile",
+      "title": "棕色样品瓶-侧视",
+      "annotations": [
+        {
+          "id": "contour_1785209448467",
+          "role": "object_outer",
+          "points_px": [
+            [
+              3438.882,
+              1915.549
+            ],
+            [
+              2326.014,
+              1935.219
+            ],
+            [
+              2080.946,
+              1963.159
+            ],
+            [
+              1999.228,
+              2024.042
+            ],
+            [
+              1877.718,
+              2018.528
+            ],
+            [
+              1848.612,
+              2018.528
+            ],
+            [
+              1813.48,
+              2103.799
+            ],
+            [
+              1798.956,
+              2195.209
+            ],
+            [
+              1785.284,
+              2358.588
+            ],
+            [
+              1817.346,
+              2409.039
+            ],
+            [
+              1891.418,
+              2420.096
+            ],
+            [
+              1982.089,
+              2430.727
+            ],
+            [
+              2049.51,
+              2421.745
+            ],
+            [
+              2101.411,
+              2454.83
+            ],
+            [
+              2209.648,
+              2470.349
+            ],
+            [
+              2342.784,
+              2479.018
+            ],
+            [
+              3195.008,
+              2449.06
+            ],
+            [
+              3913.357,
+              2422.796
+            ],
+            [
+              3965.059,
+              2320.443
+            ],
+            [
+              3974.951,
+              2153.853
+            ],
+            [
+              3952.666,
+              1997.665
+            ],
+            [
+              3943.685,
+              1931.893
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/棕色样品瓶-侧视.jpeg",
+      "id": "profile",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.22685542315919002,
+        "reprojection_max_mm": 0.35688897650140605
+      },
+      "image": "images/profile.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    },
+    {
+      "image_to_mat_homography": [
+        [
+          0.059623074401,
+          -0.000495546191,
+          -173.449010476376
+        ],
+        [
+          0.000304541548,
+          0.060034158033,
+          -125.187757954135
+        ],
+        [
+          6.649849e-06,
+          -5.174931e-06,
+          1.0
+        ]
+      ],
+      "view_order": 1,
+      "approved": true,
+      "image_size_px": [
+        5712,
+        4284
+      ],
+      "source_image_sha256": "f2dd2f76bd21025d33c7fad1ba8d3ce5dc5a3e9b4f6fc636637200079a5740ef",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2855.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2141.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          5712,
+          4284
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          0.020046547154,
+          0.025682049074,
+          -0.005877724447
+        ],
+        "world_to_camera_tvec_mm": [
+          4.227856005,
+          -4.203057212,
+          234.589632059
+        ],
+        "camera_center_mat_mm": [
+          1.787454,
+          -0.507943,
+          -234.658013
+        ],
+        "pnp_reprojection_rms_px": 9.259364047139783,
+        "pnp_reprojection_max_px": 12.321711587244868
+      },
+      "plane": "horizontal",
+      "perspective": {},
+      "role": "top",
+      "title": "棕色样品瓶-俯视",
+      "annotations": [
+        {
+          "id": "contour_1785209486170",
+          "role": "object_outer",
+          "points_px": [
+            [
+              2991.069,
+              1691.543
+            ],
+            [
+              2741.055,
+              1806.09
+            ],
+            [
+              2649.503,
+              2079.354
+            ],
+            [
+              2685.828,
+              2240.857
+            ],
+            [
+              2792.587,
+              2390.848
+            ],
+            [
+              2998.288,
+              2437.832
+            ],
+            [
+              3213.767,
+              2409.693
+            ],
+            [
+              3298.924,
+              2331.5
+            ],
+            [
+              3374.02,
+              2239.01
+            ],
+            [
+              3402.67,
+              2087.057
+            ],
+            [
+              3397.384,
+              1922.428
+            ],
+            [
+              3328.115,
+              1799.837
+            ],
+            [
+              3226.814,
+              1720.365
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/棕色样品瓶-俯视.jpeg",
+      "id": "top",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.2641006471030675,
+        "reprojection_max_mm": 0.40798384811297594
+      },
+      "image": "images/top.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    }
+  ],
+  "workflow": "manual_contour_transparent_parametric",
+  "capture_mode": "legacy_compatible",
+  "status": "annotation_complete",
+  "annotation_mode": "manual_only"
+}

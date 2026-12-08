@@ -1,0 +1,18 @@
+single_tag_table_localizer:
+  ros__parameters:
+    tag_family: tag36h11
+    tag_id: 1
+    tag_size_m: 0.056
+    image_topic: /camera/camera/color/image_raw
+    camera_info_topic: /camera/camera/color/camera_info
+    camera_frame: camera_color_optical_frame
+    table_frame: table_frame
+    window_size: 30
+    minimum_inlier_fraction: 0.8
+    max_reprojection_rms_px: 1.0
+    stable_translation_rms_m: 0.006
+    stable_rotation_rms_deg: 1.5
+    reset_translation_m: 0.015
+    reset_rotation_deg: 2.0
+    tag_lost_timeout_s: 0.75
+    publish_rate_hz: 10.0

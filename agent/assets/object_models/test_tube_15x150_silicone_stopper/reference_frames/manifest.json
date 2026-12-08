@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "object_name": "test_tube_15x150_silicone_stopper",
+  "prompt_source": "reviewed_modeling_keyframes",
+  "preserve_modeling_context": true,
+  "references": [
+    {
+      "view_id": "profile",
+      "path": "profile.jpg",
+      "visual_prompt_bbox_xyxy": [
+        410.049299719888,
+        353.0693557422969,
+        476.80896358543424,
+        984.155294117647
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/试管-俯视.jpeg",
+      "source_view_title": "试管-俯视（横放侧轮廓）",
+      "width": 960,
+      "height": 1280
+    }
+  ]
+}

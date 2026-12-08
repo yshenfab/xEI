@@ -1,0 +1,117 @@
+{
+  "node": {
+    "name": "robot_agent_node",
+    "namespace": "",
+    "instruction_topic": "/robot_agent/instruction",
+    "result_topic": "/robot_agent/result",
+    "debug_command_topic": "/robot_agent/debug_command",
+    "debug_result_topic": "/robot_agent/debug_result",
+    "world_state_topic": "/robot_agent/world_state"
+  },
+  "frames": {
+    "world_frame": "world",
+    "robot_base_frame": "openarm_body_link0",
+    "moveit_base_frame": "openarm_body_link0",
+    "tool_frame": "openarm_right_hand_tcp",
+    "camera_frame": "camera_color_optical_frame",
+    "left_ee_link": "openarm_left_hand_tcp",
+    "right_ee_link": "openarm_right_hand_tcp",
+    "base_to_body": {
+      "parent_frame": "base_link",
+      "child_frame": "openarm_body_link0",
+      "xyz": [0.0, 0.0, 0.585],
+      "rpy": [0.0, 0.0, 0.0]
+    }
+  },
+  "moveit": {
+    "action_name": "/move_action",
+    "left_group_name": "left_arm",
+    "right_group_name": "right_arm",
+    "left_ee_link": "openarm_left_hand_tcp",
+    "right_ee_link": "openarm_right_hand_tcp",
+    "left_gripper_action": "/left_gripper_controller/gripper_cmd",
+    "right_gripper_action": "/right_gripper_controller/gripper_cmd",
+    "gripper_open_position": 0.044,
+    "gripper_closed_position": 0.0,
+    "gripper_max_effort": 20.0,
+    "default_side": "right",
+    "planning_time_s": 5.0,
+    "planning_attempts": 10,
+    "server_timeout_s": 5.0,
+    "goal_response_timeout_s": 10.0,
+    "result_timeout_s": 60.0,
+    "velocity_scaling": 0.35,
+    "acceleration_scaling": 0.35
+  },
+  "arm_control": {
+    "control_rate_hz": 100,
+    "authority_api_base": "http://127.0.0.1:8766/api/v1",
+    "authority_token_file": "/home/openarm/.config/creo-studio/robot-api.token"
+  },
+  "state": {
+    "joint_states_topic": "/joint_states",
+    "gripper_state_topic": null,
+    "controller_state_topic": "/controller_manager/list_controllers",
+    "freshness_timeout_s": 2.0,
+    "require_joint_state": true,
+    "require_tool_tf": true
+  },
+  "camera": {
+    "enabled": false,
+    "rgb_topic": "/camera/camera/color/image_raw",
+    "depth_topic": "/camera/camera/aligned_depth_to_color/image_raw",
+    "camera_info_topic": "/camera/camera/color/camera_info",
+    "depth_scale": 0.001,
+    "sync_queue_size": 10,
+    "sync_slop_s": 0.05
+  },
+  "lidar": {
+    "enabled": true,
+    "scan_topic": "/scan",
+    "point_cloud_topic": "/livox/lidar",
+    "frame": "livox_frame",
+    "mount": {
+      "parent_frame": "base_link",
+      "child_frame": "livox_frame",
+      "xyz": [0.300, 0.028, 0.320],
+      "rpy": [0.0, 0.0, 0.050]
+    }
+  },
+  "slide": {
+    "enabled": true,
+    "dry_run": true,
+    "action_name": "/linear_slide/move",
+    "stop_service": "/linear_slide/stop",
+    "status_service": "/linear_slide/status",
+    "min_position_mm": -350.0,
+    "max_position_mm": 90.0,
+    "max_relative_mm": 20.0,
+    "default_velocity_mm_s": 10.0,
+    "default_acceleration_mm_s2": 50.0,
+    "default_deceleration_mm_s2": 50.0,
+    "move_timeout_s": 20.0,
+    "server_timeout_s": 3.0,
+    "result_timeout_s": 120.0
+  },
+  "mobile_base": {
+    "enabled": true,
+    "cmd_vel_topic": "/cmd_vel",
+    "driver_cmd_vel_topic": "/robot_driver/cmd_vel",
+    "odom_topic": "/odom"
+  },
+  "navigation": {
+    "dry_run": true,
+    "action_name": "/navigate_to_pose",
+    "drive_on_heading_action_name": "/drive_on_heading",
+    "spin_action_name": "/spin",
+    "default_frame": "map",
+    "default_linear_speed_m_s": 0.02,
+    "max_linear_speed_m_s": 0.26,
+    "max_angular_speed_rad_s": 1.0,
+    "max_relative_translation_m": 0.2,
+    "max_relative_yaw_rad": 0.785,
+    "behavior_timeout_s": 10.0,
+    "server_timeout_s": 3.0,
+    "result_timeout_s": 120.0
+  }
+}

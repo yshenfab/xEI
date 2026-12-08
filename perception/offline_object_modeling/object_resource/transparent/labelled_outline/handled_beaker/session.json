@@ -1,0 +1,775 @@
+{
+  "review": {
+    "completed": true,
+    "approved_view_count": 3,
+    "total_view_count": 3
+  },
+  "schema_version": 1,
+  "object_name": "handled_beaker_20260728",
+  "template": "handled_beaker",
+  "mat_manifest": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/modeling_mat/modeling_mat_a4_transparent_dark_manifest.json",
+  "annotation_roles": [
+    "body_outer",
+    "bulb_outer",
+    "collar_outer",
+    "handle_inner",
+    "handle_outer",
+    "hole",
+    "object_outer",
+    "tip_outer",
+    "tube_outer"
+  ],
+  "views": [
+    {
+      "image_to_mat_homography": [
+        [
+          0.059215077035,
+          -0.000240804055,
+          -161.184861151568
+        ],
+        [
+          -6.5625656e-05,
+          0.05963788683,
+          -130.854532790351
+        ],
+        [
+          3.363772e-06,
+          -4.286211e-06,
+          1.0
+        ]
+      ],
+      "view_order": 0,
+      "approved": true,
+      "image_size_px": [
+        5712,
+        4284
+      ],
+      "source_image_sha256": "a2cfb63aca50645f486f07fc9325c733721e53e516ddf9fad83c48ac35d839a7",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2855.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2141.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          5712,
+          4284
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          0.017886980273,
+          0.012601500642,
+          -0.000383672867
+        ],
+        "world_to_camera_tvec_mm": [
+          -7.345517752,
+          3.331687268,
+          234.947353026
+        ],
+        "camera_center_mat_mm": [
+          10.307096,
+          -7.529104,
+          -234.738987
+        ],
+        "pnp_reprojection_rms_px": 10.420638603739752,
+        "pnp_reprojection_max_px": 14.82779190359045
+      },
+      "plane": "horizontal",
+      "perspective": {},
+      "role": "top",
+      "title": "带柄烧杯-俯视",
+      "annotations": [
+        {
+          "id": "contour_1785209318040",
+          "role": "object_outer",
+          "points_px": [
+            [
+              2594.361,
+              977.202
+            ],
+            [
+              2234.007,
+              1059.716
+            ],
+            [
+              1885.619,
+              1224.8
+            ],
+            [
+              1735.372,
+              1452.302
+            ],
+            [
+              1579.697,
+              1663.148
+            ],
+            [
+              1461.682,
+              1822.32
+            ],
+            [
+              1393.238,
+              1846.907
+            ],
+            [
+              1338.352,
+              1932.064
+            ],
+            [
+              1327.182,
+              2051.386
+            ],
+            [
+              1432.519,
+              2283.777
+            ],
+            [
+              1630.347,
+              2626.025
+            ],
+            [
+              1880.816,
+              2956.477
+            ],
+            [
+              2331.614,
+              3174.827
+            ],
+            [
+              2809.641,
+              3203.791
+            ],
+            [
+              3195.264,
+              3083.218
+            ],
+            [
+              3518.98,
+              2767.404
+            ],
+            [
+              3646.886,
+              2480.127
+            ],
+            [
+              3693.301,
+              2412.138
+            ],
+            [
+              3956.305,
+              2400.825
+            ],
+            [
+              4171.102,
+              2394.401
+            ],
+            [
+              4382.402,
+              2400.996
+            ],
+            [
+              4466.65,
+              2387.523
+            ],
+            [
+              4522.36,
+              2289.49
+            ],
+            [
+              4551.182,
+              2133.814
+            ],
+            [
+              4490.526,
+              1987.916
+            ],
+            [
+              4095.58,
+              1950.937
+            ],
+            [
+              3693.387,
+              1927.459
+            ],
+            [
+              3613.431,
+              1628.443
+            ],
+            [
+              3493.541,
+              1370.698
+            ],
+            [
+              3134.608,
+              1105.904
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/带柄烧杯-俯视.jpeg",
+      "id": "top",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.33729646771015703,
+        "reprojection_max_mm": 0.5738483400668861
+      },
+      "image": "images/top.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    },
+    {
+      "image_to_mat_homography": [
+        [
+          0.105054689973,
+          -0.000545493488,
+          -283.908960289462
+        ],
+        [
+          0.000640743103,
+          0.104544605653,
+          -115.205091668431
+        ],
+        [
+          7.164161e-06,
+          -9.810827e-06,
+          1.0
+        ]
+      ],
+      "view_order": 1,
+      "approved": true,
+      "image_size_px": [
+        5712,
+        4284
+      ],
+      "source_image_sha256": "4fa06a7fb8f53f369f4921fe9bbecdeefe870307b67cf41532642fb05b6e8d64",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2855.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2141.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          5712,
+          4284
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          0.031633777903,
+          0.021331726146,
+          -0.00161454535
+        ],
+        "world_to_camera_tvec_mm": [
+          -15.120100876,
+          -110.092463286,
+          412.519612442
+        ],
+        "camera_center_mat_mm": [
+          23.784226,
+          97.02747,
+          -415.381005
+        ],
+        "pnp_reprojection_rms_px": 4.710504142157424,
+        "pnp_reprojection_max_px": 8.068096571841922
+      },
+      "plane": "vertical",
+      "perspective": {},
+      "role": "front",
+      "title": "带柄烧杯-侧视",
+      "annotations": [
+        {
+          "id": "contour_1785209366794",
+          "role": "object_outer",
+          "points_px": [
+            [
+              2713.001,
+              997.326
+            ],
+            [
+              2376.182,
+              1029.786
+            ],
+            [
+              2272.521,
+              1077.225
+            ],
+            [
+              2289.12,
+              1133.617
+            ],
+            [
+              2309.216,
+              1300.691
+            ],
+            [
+              2331.386,
+              1453.61
+            ],
+            [
+              2322.518,
+              1857.111
+            ],
+            [
+              2339.402,
+              2026.43
+            ],
+            [
+              2334.911,
+              2096.778
+            ],
+            [
+              2400.114,
+              2118.948
+            ],
+            [
+              2481.349,
+              2157.661
+            ],
+            [
+              2685.857,
+              2143.563
+            ],
+            [
+              2779.484,
+              2154.592
+            ],
+            [
+              2860.036,
+              2154.592
+            ],
+            [
+              2933.198,
+              2129.863
+            ],
+            [
+              2986.407,
+              2102.918
+            ],
+            [
+              3028.531,
+              2042.347
+            ],
+            [
+              3041.833,
+              1984.136
+            ],
+            [
+              3083.957,
+              1954.945
+            ],
+            [
+              3155.812,
+              1935.958
+            ],
+            [
+              3230.793,
+              1916.971
+            ],
+            [
+              3314.131,
+              1892.271
+            ],
+            [
+              3385.076,
+              1831.671
+            ],
+            [
+              3442.719,
+              1773.289
+            ],
+            [
+              3473.758,
+              1703.851
+            ],
+            [
+              3502.579,
+              1609.683
+            ],
+            [
+              3529.184,
+              1522.338
+            ],
+            [
+              3516.933,
+              1425.385
+            ],
+            [
+              3510.168,
+              1343.98
+            ],
+            [
+              3494.45,
+              1278.094
+            ],
+            [
+              3440.588,
+              1210.787
+            ],
+            [
+              3365.862,
+              1220.65
+            ],
+            [
+              3267.857,
+              1220.536
+            ],
+            [
+              3152.827,
+              1229.405
+            ],
+            [
+              3066.562,
+              1222.668
+            ],
+            [
+              3011.989,
+              1222.185
+            ],
+            [
+              3018.64,
+              1177.361
+            ],
+            [
+              3034.159,
+              1132.509
+            ],
+            [
+              3043.027,
+              1087.685
+            ],
+            [
+              3054.112,
+              1058.494
+            ],
+            [
+              2989.051,
+              1038.256
+            ],
+            [
+              2911.17,
+              1020.463
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/带柄烧杯-侧视.jpeg",
+      "id": "front",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.31022171308417124,
+        "reprojection_max_mm": 0.4933412725373733
+      },
+      "image": "images/front.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    },
+    {
+      "image_to_mat_homography": [
+        [
+          0.155628760625,
+          -0.00076884028,
+          -304.075744854914
+        ],
+        [
+          0.00013764526,
+          0.156132312193,
+          -133.429973043025
+        ],
+        [
+          2.287216e-06,
+          -5.008003e-06,
+          1.0
+        ]
+      ],
+      "view_order": 2,
+      "approved": true,
+      "image_size_px": [
+        4032,
+        3024
+      ],
+      "source_image_sha256": "8cc94aad8a98d789f2cf9ecb1fdded3c0e985940eec2498811584cb8ea098603",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_2_220mm_4032x3024",
+        "status": "single_or_sparse_frame_estimate",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            2795.688988975154,
+            0.0,
+            2015.5
+          ],
+          [
+            0.0,
+            2795.688988975154,
+            1511.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          4032,
+          3024
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          0.005043970097,
+          -0.001439001906,
+          -0.002249264389
+        ],
+        "world_to_camera_tvec_mm": [
+          -8.704170541,
+          -102.721094395,
+          435.552574865
+        ],
+        "camera_center_mat_mm": [
+          7.848434,
+          100.541467,
+          -436.077111
+        ],
+        "pnp_reprojection_rms_px": 3.048814296984957,
+        "pnp_reprojection_max_px": 4.875269099904733
+      },
+      "plane": "vertical",
+      "perspective": {},
+      "role": "side",
+      "title": "带柄烧杯-右视",
+      "annotations": [
+        {
+          "id": "contour_1785209407830",
+          "role": "object_outer",
+          "points_px": [
+            [
+              1732.54,
+              802.628
+            ],
+            [
+              1679.171,
+              805.296
+            ],
+            [
+              1664.544,
+              871.266
+            ],
+            [
+              1681.719,
+              999.975
+            ],
+            [
+              1668.096,
+              1146.419
+            ],
+            [
+              1656.719,
+              1304.421
+            ],
+            [
+              1661.113,
+              1430.602
+            ],
+            [
+              1665.246,
+              1535.515
+            ],
+            [
+              1715.225,
+              1551.746
+            ],
+            [
+              1770.641,
+              1564.105
+            ],
+            [
+              1846.0,
+              1564.085
+            ],
+            [
+              1899.209,
+              1564.065
+            ],
+            [
+              1945.877,
+              1565.61
+            ],
+            [
+              2023.985,
+              1573.315
+            ],
+            [
+              2083.815,
+              1571.73
+            ],
+            [
+              2115.115,
+              1559.049
+            ],
+            [
+              2143.164,
+              1519.925
+            ],
+            [
+              2144.668,
+              1488.245
+            ],
+            [
+              2146.233,
+              1433.049
+            ],
+            [
+              2157.188,
+              1353.417
+            ],
+            [
+              2149.263,
+              1245.273
+            ],
+            [
+              2145.331,
+              1132.816
+            ],
+            [
+              2140.515,
+              1049.953
+            ],
+            [
+              2132.57,
+              980.412
+            ],
+            [
+              2132.57,
+              922.91
+            ],
+            [
+              2138.83,
+              880.575
+            ],
+            [
+              2165.434,
+              847.29
+            ],
+            [
+              2168.564,
+              815.088
+            ],
+            [
+              2054.141,
+              796.729
+            ],
+            [
+              1845.057,
+              791.172
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/带柄烧杯-右视.jpeg",
+      "id": "side",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.20270096590723097,
+        "reprojection_max_mm": 0.37351430491565774
+      },
+      "image": "images/side.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    }
+  ],
+  "workflow": "manual_contour_transparent_parametric",
+  "capture_mode": "legacy_compatible",
+  "status": "annotation_complete",
+  "annotation_mode": "manual_only"
+}

@@ -5,8 +5,52 @@ description = "Skill-centric embodied agent for LLM-controlled robot task execut
 requires-python = ">=3.9"
 dependencies = []
 
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
 [project.scripts]
-robot-agent = "robot_agent.cli:main"
+robot-agent = "core.cli:main"
+robot-console = "core.gui.web_console:main"
+robot-system = "core.system_manager:main"
+
+[tool.setuptools.packages.find]
+include = ["core*", "open*", "assets*"]
+exclude = []
+
+[tool.setuptools.package-data]
+"open" = [
+  "README.md",
+  "LICENSE",
+  "NOTICE",
+  "THIRD_PARTY_NOTICES.md",
+  "profiles/*.yaml",
+  "schemas/*.json",
+  "docs/*.md",
+  "examples/add_new_skill/*.yaml",
+  "examples/custom_arm_executor/*.py",
+  "examples/external_scale_provider/*.py",
+  "examples/static_perception_provider/*.py",
+]
+"core.planning" = [
+  "prompts/*.md",
+  "prompts/*.json",
+  "task_planner/prompts/*.md",
+  "task_planner/prompts/*.json",
+]
+"core.perception.world_grounding" = ["*.json"]
+"core.gui" = [
+  "web_console_static/*.html",
+  "web_console_static/*.css",
+  "web_console_static/*.js",
+]
+"assets.teaching" = [
+  "README.md",
+  "*.pdf",
+  "*.json",
+  "*.yaml",
+  "data/README.md",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

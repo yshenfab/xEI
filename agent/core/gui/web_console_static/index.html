@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JLI Eureka D1</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6"></circle>
+      <path d="M16 16l4 4"></path>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16"></path>
+      <path d="M9 7V4h6v3"></path>
+      <path d="M7 7l1 13h8l1-13"></path>
+      <path d="M10 11v5"></path>
+      <path d="M14 11v5"></path>
+    </symbol>
+    <symbol id="icon-save" viewBox="0 0 24 24">
+      <path d="M5 4h12l2 2v14H5z"></path>
+      <path d="M8 4v6h8"></path>
+      <path d="M8 17h8"></path>
+    </symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <path d="M12 16V5"></path>
+      <path d="M8 9l4-4 4 4"></path>
+      <path d="M5 19h14"></path>
+    </symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24">
+      <path d="M4 8l8-4 8 4-8 4z"></path>
+      <path d="M4 8v8l8 4 8-4V8"></path>
+      <path d="M12 12v8"></path>
+    </symbol>
+    <symbol id="icon-inbox" viewBox="0 0 24 24">
+      <path d="M5 5h14l2 10v4H3v-4z"></path>
+      <path d="M8 15h2l1 2h2l1-2h2"></path>
+    </symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24">
+      <path d="M5 8V5h3"></path>
+      <path d="M16 5h3v3"></path>
+      <path d="M19 16v3h-3"></path>
+      <path d="M8 19H5v-3"></path>
+      <path d="M8 12h8"></path>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14-5"></path>
+      <path d="M4 5v6h6"></path>
+      <path d="M4 13a8 8 0 0 0 14 5"></path>
+      <path d="M20 19v-6h-6"></path>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z"></path>
+    </symbol>
+    <symbol id="icon-record" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="6"></circle>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M5 12l5 5L20 7"></path>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12"></path>
+      <path d="M18 6L6 18"></path>
+    </symbol>
+    <symbol id="icon-brush" viewBox="0 0 24 24">
+      <path d="M14 3l-1.5 8"></path>
+      <path d="M10.5 11h5"></path>
+      <path d="M9 13h8l-1 6H8z"></path>
+      <path d="M8 19h9"></path>
+      <path d="M10 13l-1.5 6"></path>
+      <path d="M13 13v6"></path>
+      <path d="M16 13l1.5 6"></path>
+      <path d="M6 21h13"></path>
+    </symbol>
+  </svg>
+  <header class="topbar">
+    <div class="brand">
+      <h1><span class="brand-primary">JLI</span><span class="brand-secondary">Eureka D1</span></h1>
+    </div>
+    <div class="status-strip" aria-label="机器人状态">
+      <div class="top-status" id="status-machine" data-state="loading" title="正在读取真机与驱动状态">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>真机</span>
+      </div>
+      <div class="top-status" id="status-enabled" data-state="loading" title="正在读取使能状态">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>使能</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="mode-switch sr-only" id="mode-dropdown-label">模式</span>
+      <div class="mode-dropdown" id="mode-dropdown">
+        <button class="mode-dropdown-button" id="mode-dropdown-button" type="button" aria-haspopup="listbox" aria-expanded="false">使用模式</button>
+        <div class="mode-dropdown-menu" id="mode-dropdown-menu" role="listbox" aria-labelledby="mode-dropdown-label">
+          <button class="mode-dropdown-option" type="button" role="option" data-mode-option="usage" aria-selected="true">使用模式</button>
+          <button class="mode-dropdown-option" type="button" role="option" data-mode-option="development" aria-selected="false">开发模式</button>
+          <button class="mode-dropdown-option" type="button" role="option" data-mode-option="debug" aria-selected="false">调试模式</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="workspace" class="workspace" data-mode="usage">
+    <main class="main">
+      <section id="user-usage" class="view active">
+        <div class="console-tabs usage-tabs" role="tablist" aria-label="使用功能">
+          <button class="console-tab active" type="button" data-usage-panel="run">运行</button>
+          <button class="console-tab" type="button" data-usage-panel="scene">场景</button>
+        </div>
+        <div class="usage-card-stack">
+          <section id="usage-scene-panel" class="usage-pane">
+            <section class="panel usage-section-card">
+              <div class="section-title">物体查询</div>
+              <div class="segmented-control" id="object-query-mode-control" role="group" aria-label="物体查询范围">
+                <button class="segment-option active" type="button" data-object-query-mode="single" aria-pressed="true">指定物体</button>
+                <button class="segment-option" type="button" data-object-query-mode="all" aria-pressed="false">所有物体</button>
+              </div>
+              <input id="object-query-mode" type="hidden" value="single">
+              <div class="field-control">
+                <div class="field-label">名称</div>
+                <div class="field-dropdown" id="object-query-dropdown">
+                  <input id="object-query" type="hidden" value="">
+                  <button class="field-dropdown-button is-placeholder" id="object-query-button" type="button" aria-haspopup="listbox" aria-expanded="false">选择</button>
+                  <div class="field-dropdown-menu" id="object-query-menu" role="listbox" aria-labelledby="object-query-button"></div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button class="ghost" data-action="usage-show"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查询</span></button>
+                <button class="danger" data-action="usage-delete"><svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg><span>删除</span></button>
+              </div>
+            </section>
+            <section class="panel usage-section-card">
+              <div class="section-title">物体录入</div>
+              <label>名称<input id="object-name" placeholder="自定义物体名称"></label>
+              <div class="field-grid object-entry-taxonomy-grid">
+                <div class="field-control">
+                  <div class="field-label">物体类型（Roles）</div>
+                  <details class="multi-select" id="object-roles-menu">
+                    <summary class="is-placeholder" id="object-roles-summary">选择</summary>
+                    <div class="multi-options" id="object-roles-options"></div>
+                  </details>
+                </div>
+                <div class="field-control">
+                  <div class="field-label">适用技能（Skills）</div>
+                  <details class="multi-select" id="object-skills-menu">
+                    <summary class="is-placeholder" id="object-skills-summary">选择</summary>
+                    <div class="multi-options" id="object-skills-options"></div>
+                  </details>
+                </div>
+              </div>
+              <div id="object-supplement-structured" hidden>
+                <div class="field-grid" id="object-size-fields" hidden>
+                  <label>长度 m<input id="object-size-x" inputmode="decimal" placeholder="0.073"></label>
+                  <label>宽度 m<input id="object-size-y" inputmode="decimal" placeholder="0.073"></label>
+                  <label>高度 m<input id="object-size-z" inputmode="decimal" placeholder="0.091"></label>
+                </div>
+                <label id="object-grasp-field" hidden>抓取方式
+                  <select id="object-grasp-strategy">
+                    <option value="">选择</option>
+                    <option value="standard">普通夹取</option>
+                    <option value="handle">抓把手</option>
+                    <option value="neck">夹瓶口</option>
+                    <option value="custom">其他</option>
+                  </select>
+                </label>
+                <div class="field-grid" id="object-liquid-fields" hidden>
+                  <label>容量 mL<input id="object-capacity-ml" inputmode="decimal" placeholder="250"></label>
+                  <label>盖子类型
+                    <select id="object-closure">
+                      <option value="">选择</option>
+                      <option value="none">无</option>
+                      <option value="screw_cap">螺旋盖</option>
+                      <option value="stopper">塞子</option>
+                      <option value="dropper_stop">滴管盖</option>
+                    </select>
+                  </label>
+                  <label>转液方式
+                    <select id="object-dispense-mode">
+                      <option value="">选择</option>
+                      <option value="pour">普通倾倒</option>
+                      <option value="dropper">滴瓶</option>
+                      <option value="pump">泵</option>
+                      <option value="valve">阀门</option>
+                    </select>
+                  </label>
+                </div>
+              </div>
+              <label id="object-supplement-field" hidden>补充信息<textarea id="object-supplement" rows="2" placeholder="保存后根据右侧交互窗口提示补充尺寸、抓取方式等信息"></textarea></label>
+              <div class="button-row">
+                <button data-action="usage-save"><svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span>保存</span></button>
+              </div>
+            </section>
+            <section class="panel usage-section-card workflow-card">
+              <div class="section-title">物体建模</div>
+              <div class="workflow-steps">
+                <div class="workflow-step">
+                  <div class="workflow-step-index">1</div>
+                  <div class="workflow-step-body">
+                    <div class="workflow-step-title">上传素材 <span class="file-field-label">（物体图片或视频）</span></div>
+                    <div class="file-field">
+                      <div class="file-control">
+                        <input id="upload-file" type="file">
+                        <label class="file-select-button" for="upload-file">选择文件</label>
+                        <span class="file-name" id="upload-file-name">未选择文件</span>
+                        <button class="small ghost file-clear" id="clear-upload-file" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg><span>删除</span></button>
+                      </div>
+                    </div>
+                    <div class="workflow-step-actions">
+                      <button class="ghost" data-action="upload-file"><svg class="icon" aria-hidden="true"><use href="#icon-upload"></use></svg><span>上传</span></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="workflow-step">
+                  <div class="workflow-step-index">2</div>
+                  <div class="workflow-step-body">
+                    <div class="workflow-step-title">生成模型</div>
+                    <div class="workflow-step-actions">
+                      <button class="workflow-primary-action" data-action="model-reconstruct"><svg class="icon" aria-hidden="true"><use href="#icon-box"></use></svg><span>建模</span></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="workflow-step">
+                  <div class="workflow-step-index">3</div>
+                  <div class="workflow-step-body">
+                    <div class="workflow-step-title">安装入库</div>
+                    <div class="workflow-step-actions">
+                      <button class="workflow-primary-action" data-action="model-install"><svg class="icon" aria-hidden="true"><use href="#icon-inbox"></use></svg><span>入库</span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <input id="model-video" type="hidden">
+              <input id="model-output" type="hidden">
+            </section>
+          </section>
+
+          <section id="usage-run-panel" class="usage-pane active">
+            <section class="panel usage-section-card robot-status-card" id="robot-status-card">
+              <div class="section-title">整机状态</div>
+              <div class="robot-hardware-table-wrap">
+                <table class="robot-hardware-table" aria-label="整机硬件状态">
+                  <thead><tr><th>硬件</th><th>上电/在线</th><th>驱动</th><th>使能</th></tr></thead>
+                  <tbody>
+                    <tr><th>工控机</th><td><span id="robot-hardware-ipc-power" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-ipc-driver" class="robot-status-value" data-state="idle">待刷新</span></td><td><span class="robot-status-value" data-state="neutral">不适用</span></td></tr>
+                    <tr><th>双机械臂</th><td><span id="robot-hardware-arm-power" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-arm-driver" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-arm-enabled" class="robot-status-value" data-state="idle">待刷新</span></td></tr>
+                    <tr><th>左右夹爪</th><td><span id="robot-hardware-gripper-power" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-gripper-driver" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-gripper-enabled" class="robot-status-value" data-state="idle">待刷新</span></td></tr>
+                    <tr><th>移动底盘</th><td><span id="robot-hardware-base-power" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-base-driver" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-base-enabled" class="robot-status-value" data-state="idle">待刷新</span></td></tr>
+                    <tr><th>深度相机</th><td><span id="robot-hardware-camera-power" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-camera-driver" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-camera-enabled" class="robot-status-value" data-state="idle">待刷新</span></td></tr>
+                    <tr><th>激光雷达</th><td><span id="robot-hardware-lidar-power" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-lidar-driver" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-lidar-enabled" class="robot-status-value" data-state="idle">待刷新</span></td></tr>
+                    <tr><th>升降轨</th><td><span id="robot-hardware-slide-power" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-slide-driver" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-slide-enabled" class="robot-status-value" data-state="idle">待刷新</span></td></tr>
+                    <tr><th>外部数字 IO</th><td><span id="robot-hardware-io-power" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-io-driver" class="robot-status-value" data-state="idle">待刷新</span></td><td><span id="robot-hardware-io-enabled" class="robot-status-value" data-state="idle">待刷新</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="muted">“上电/在线”根据驱动通信和数据链路判断。</div>
+              <div class="button-row panel-action-row">
+                <button class="ghost" data-action="robot-system-status"><svg class="icon" aria-hidden="true"><use href="#icon-refresh"></use></svg><span>刷新状态</span></button>
+              </div>
+            </section>
+
+            <section class="panel usage-section-card robot-mode-card" id="robot-mode-card">
+              <div class="section-title">模式选择</div>
+              <div class="field-control">
+                <div class="field-label">选择模式</div>
+                <div class="field-dropdown" id="robot-system-mode-dropdown">
+                  <input id="robot-system-mode" type="hidden" value="autonomous">
+                  <button class="field-dropdown-button" id="robot-system-mode-button" type="button" aria-haspopup="listbox" aria-expanded="false">自主控制</button>
+                  <div class="field-dropdown-menu" id="robot-system-mode-menu" role="listbox" aria-labelledby="robot-system-mode-button">
+                    <button class="field-dropdown-option" type="button" role="option" data-robot-system-mode-option="autonomous" aria-selected="true">自主控制</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="robot-mode-workspace" id="robot-autonomous-workspace">
+                <section class="robot-control-module robot-mode-subcard" id="robot-autonomous-task-card">
+                  <div class="robot-control-module-title">任务输入</div>
+                  <label><textarea id="task-text" rows="5" placeholder="例如：把烧杯移动到托盘上"></textarea></label>
+                </section>
+                <section class="robot-control-module robot-mode-subcard" id="robot-autonomous-safety-card">
+                  <div class="robot-control-module-title">安全确认</div>
+                  <div class="safety-confirm-strip robot-system-confirm-strip" id="robot-system-confirm-strip">
+                    <div class="robot-system-confirm-title">进入自主控制前必须勾选</div>
+                    <label class="robot-system-confirm-option" for="robot-system-confirm">
+                      <input id="robot-system-confirm" type="checkbox">
+                      <span>现场安全已确认</span>
+                    </label>
+                  </div>
+                  <div class="button-row panel-action-row">
+                    <button class="workflow-primary-action" data-action="agent-run"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>执行任务</span></button>
+                  </div>
+                </section>
+              </div>
+
+            </section>
+          </section>
+        </div>
+      </section>
+
+      <section id="user-development" class="view">
+        <div class="console-tabs development-tabs" role="tablist" aria-label="开发功能">
+          <button class="console-tab active" type="button" data-development-panel="skill">技能</button>
+          <button class="console-tab" type="button" data-development-panel="hardware">硬件</button>
+        </div>
+        <div class="mode-card-stack">
+          <section id="development-skill-panel" class="development-pane active">
+            <section class="panel mode-section-card">
+              <div class="section-title">现有技能</div>
+              <div class="field-control">
+                <div class="field-label">技能</div>
+                <div class="field-dropdown" id="dev-skill-existing-dropdown">
+                  <input id="dev-skill-existing" type="hidden" value="">
+                  <button class="field-dropdown-button is-placeholder" id="dev-skill-existing-button" type="button" aria-haspopup="listbox" aria-expanded="false">读取中...</button>
+                  <div class="field-dropdown-menu" id="dev-skill-existing-menu" role="listbox" aria-labelledby="dev-skill-existing-button"></div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button class="ghost" data-action="development-skill-preview"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>技能预览</span></button>
+                <button data-action="development-skill-load"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>载入编辑</span></button>
+                <button class="ghost" data-action="development-skill-clear"><svg class="icon" aria-hidden="true"><use href="#icon-brush"></use></svg><span>清空</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card skill-editor-card">
+              <div class="section-title">新增/编辑技能</div>
+              <div class="segmented-control" id="dev-skill-create-mode-control" role="group" aria-label="新增或编辑技能方式">
+                <button class="segment-option active" type="button" data-dev-skill-create-mode="manual" aria-pressed="true">手动新增</button>
+                <button class="segment-option" type="button" data-dev-skill-create-mode="template" aria-pressed="false">使用模版</button>
+              </div>
+              <input id="dev-skill-create-mode" type="hidden" value="manual">
+              <div class="template-control-stack" id="dev-skill-preset-control" hidden>
+                <div class="field-control">
+                  <div class="field-dropdown" id="dev-skill-preset-dropdown">
+                    <input id="dev-skill-preset" type="hidden" value="">
+                    <button class="field-dropdown-button is-placeholder" id="dev-skill-preset-button" type="button" aria-label="选择技能模板" aria-haspopup="listbox" aria-expanded="false">选择模版</button>
+                    <div class="field-dropdown-menu" id="dev-skill-preset-menu" role="listbox" aria-labelledby="dev-skill-preset-button">
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-skill-preset-option="pick_up_object" aria-selected="false">抓取</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-skill-preset-option="place_held_object" aria-selected="false">放置</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-skill-preset-option="observe" aria-selected="false">观察</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-skill-preset-option="press" aria-selected="false">按压</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-skill-preset-option="twist_control" aria-selected="false">旋盖 / 旋钮</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-skill-preset-option="transfer_liquid" aria-selected="false">倒液 / 转液</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-skill-preset-option="weigh" aria-selected="false">称重</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-skill-preset-option="pump_control" aria-selected="false">泵控制</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button data-action="development-skill-template-apply"><svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span>应用模板</span></button>
+                  <button class="ghost" data-action="development-skill-template-clear"><svg class="icon" aria-hidden="true"><use href="#icon-brush"></use></svg><span>清理模版</span></button>
+                </div>
+              </div>
+              <div class="form-section">
+                <div class="form-section-title">基础信息</div>
+                <label>名称<input id="dev-skill-name" placeholder="自定义技能名称"></label>
+                <label>描述<textarea id="dev-skill-description" rows="4" placeholder="添加一段对该技能的文本描述，例如：通过围绕瓶盖轴线旋转来拧开螺旋盖。"></textarea></label>
+              </div>
+              <div class="form-section">
+                <div class="form-section-title">执行定义</div>
+                <div class="field-grid">
+                  <div class="field-control">
+                    <div class="field-label">执行主体（Owner）</div>
+                    <div class="field-dropdown" id="dev-skill-owner-dropdown">
+                      <input id="dev-skill-owner" type="hidden" value="">
+                      <button class="field-dropdown-button is-placeholder" id="dev-skill-owner-button" type="button" aria-haspopup="listbox" aria-expanded="false">选择</button>
+                      <div class="field-dropdown-menu" id="dev-skill-owner-menu" role="listbox" aria-labelledby="dev-skill-owner-button">
+                        <button class="field-dropdown-option" type="button" role="option" data-dev-skill-owner-option="arm" aria-selected="false">机械臂</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-dev-skill-owner-option="camera" aria-selected="false">相机</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-dev-skill-owner-option="linear_slide" aria-selected="false">直线滑轨</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-dev-skill-owner-option="mobile_base" aria-selected="false">移动底盘</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-dev-skill-owner-option="external_device" aria-selected="false">外部设备</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-dev-skill-owner-option="external_service" aria-selected="false">外部服务</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field-control">
+                    <div class="field-label">动作模版（Action Template）</div>
+                    <div class="field-dropdown" id="dev-skill-template-dropdown">
+                      <input id="dev-skill-template" type="hidden" value="">
+                      <button class="field-dropdown-button is-placeholder" id="dev-skill-template-button" type="button" aria-haspopup="listbox" aria-expanded="false">选择</button>
+                      <div class="field-dropdown-menu" id="dev-skill-template-menu" role="listbox" aria-labelledby="dev-skill-template-button"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field-control">
+                  <div class="field-label">适用物体类型（Roles）</div>
+                  <details class="multi-select" id="dev-skill-roles-menu">
+                    <summary class="is-placeholder" id="dev-skill-roles-summary">选择</summary>
+                    <div class="multi-options" id="dev-skill-roles-options"></div>
+                  </details>
+                </div>
+              </div>
+              <div class="form-section">
+                <div class="form-section-head">
+                  <div class="form-section-title">示教</div>
+                  <div class="switch-row inline-switch">
+                    <label class="ios-switch" for="dev-skill-needs-teaching">
+                      <input id="dev-skill-needs-teaching" type="checkbox">
+                      <span class="ios-switch-track"></span>
+                    </label>
+                    <span>需要示教</span>
+                  </div>
+                </div>
+                <div class="teaching-fields" id="dev-skill-teaching-fields">
+                  <label>示教点（Phases）<textarea id="dev-skill-phases" rows="4" placeholder="twist_approach_pose, twist_pose, twist_retract_pose"></textarea></label>
+                </div>
+              </div>
+              <div class="form-section">
+                <div class="form-section-title">参数</div>
+                <label>参数<textarea id="dev-skill-args" rows="4" placeholder='JSON格式，例如：{"angle_deg":{"type":"number","required":false}}；没有参数填{}'></textarea></label>
+                <label>默认参数（可选）<textarea id="dev-skill-default-args" rows="4" placeholder='JSON格式，例如：{"angle_deg":90}'></textarea></label>
+                <label>前置条件（可选）<textarea id="dev-skill-preconditions" rows="4" placeholder='JSON格式，例如：[{"type":"robot_holding","arg":"held"}]'></textarea></label>
+                <label>不支持请求（可选）<textarea id="dev-skill-unsupported" rows="4" placeholder="文本描述，例如：torque-limited cap opening"></textarea></label>
+              </div>
+              <div class="button-row panel-action-row">
+                <button class="ghost" data-action="check-development"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>校验</span></button>
+                <button id="dev-skill-save-button" data-action="development-skill-save" disabled><svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span>保存</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">最近保存</div>
+              <div class="development-draft-list" id="dev-skill-draft-list"></div>
+            </section>
+          </section>
+          <section id="development-hardware-panel" class="development-pane">
+            <section class="panel mode-section-card">
+              <div class="section-title">硬件扩展</div>
+              <div class="segmented-control" id="dev-hardware-create-mode-control" role="group" aria-label="硬件扩展方式">
+                <button class="segment-option active" type="button" data-dev-hardware-create-mode="manual" aria-pressed="true">手动扩展</button>
+                <button class="segment-option" type="button" data-dev-hardware-create-mode="template" aria-pressed="false">使用模版</button>
+              </div>
+              <input id="dev-hardware-create-mode" type="hidden" value="manual">
+              <div class="template-control-stack" id="dev-hardware-preset-control" hidden>
+                <div class="field-control">
+                  <div class="field-dropdown" id="dev-hardware-preset-dropdown">
+                    <input id="dev-hardware-preset" type="hidden" value="">
+                    <button class="field-dropdown-button is-placeholder" id="dev-hardware-preset-button" type="button" aria-label="选择硬件模板" aria-haspopup="listbox" aria-expanded="false">选择模版</button>
+                    <div class="field-dropdown-menu" id="dev-hardware-preset-menu" role="listbox" aria-labelledby="dev-hardware-preset-button">
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-preset-option="gripper" aria-selected="false">夹爪</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-preset-option="pump" aria-selected="false">泵</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-preset-option="valve" aria-selected="false">阀</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-preset-option="camera" aria-selected="false">深度相机</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-preset-option="lidar" aria-selected="false">激光雷达</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-preset-option="scale" aria-selected="false">电子秤</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-preset-option="linear_slide" aria-selected="false">直线滑轨</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="button-row">
+                  <button data-action="development-hardware-template-apply"><svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span>应用模板</span></button>
+                  <button class="ghost" data-action="development-hardware-template-clear"><svg class="icon" aria-hidden="true"><use href="#icon-brush"></use></svg><span>清理模版</span></button>
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field-control">
+                  <div class="field-label">名称</div>
+                  <input id="dev-hardware-name" class="field-input" placeholder="自定义硬件名称">
+                </div>
+                <div class="field-control">
+                  <div class="field-label">硬件类型</div>
+                  <div class="field-dropdown" id="dev-hardware-type-dropdown">
+                    <input id="dev-hardware-type" type="hidden" value="">
+                    <button class="field-dropdown-button is-placeholder" id="dev-hardware-type-button" type="button" aria-haspopup="listbox" aria-expanded="false">选择</button>
+                    <div class="field-dropdown-menu" id="dev-hardware-type-menu" role="listbox" aria-labelledby="dev-hardware-type-button">
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-type-option="arm" aria-selected="false">机械臂</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-type-option="gripper" aria-selected="false">夹爪</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-type-option="io_device" aria-selected="false">泵 / 阀 / IO</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-type-option="camera" aria-selected="false">相机</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-type-option="linear_slide" aria-selected="false">直线滑轨</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-type-option="mobile_base" aria-selected="false">移动底盘</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-type-option="navigation" aria-selected="false">导航</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-type-option="external_device" aria-selected="false">外部设备</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-type-option="perception" aria-selected="false">感知设备</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="field-control">
+                  <div class="field-label">接入方式</div>
+                  <div class="field-dropdown" id="dev-hardware-integration-dropdown">
+                    <input id="dev-hardware-integration" type="hidden" value="">
+                    <button class="field-dropdown-button is-placeholder" id="dev-hardware-integration-button" type="button" aria-haspopup="listbox" aria-expanded="false">选择</button>
+                    <div class="field-dropdown-menu" id="dev-hardware-integration-menu" role="listbox" aria-labelledby="dev-hardware-integration-button">
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-integration-option="ros" aria-selected="false">现有 ROS 接口</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-integration-option="digital_io" aria-selected="false">数字 IO</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-integration-option="executor" aria-selected="false">Executor 适配</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-integration-option="provider" aria-selected="false">Provider 适配</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-integration-option="perception_provider" aria-selected="false">Perception Provider</button>
+                      <button class="field-dropdown-option" type="button" role="option" data-dev-hardware-integration-option="calibration_only" aria-selected="false">仅配置标定</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="field-control">
+                  <div class="field-label">底层动作能力</div>
+                  <div class="switch-row field-switch">
+                    <label class="ios-switch" for="dev-hardware-new-core-action">
+                      <input id="dev-hardware-new-core-action" type="checkbox">
+                      <span class="ios-switch-track"></span>
+                    </label>
+                    <span>需要新增</span>
+                  </div>
+                </div>
+              </div>
+              <label>连接信息<textarea id="dev-hardware-connection" rows="4" placeholder='JSON格式，例如：{"service_name":"/openarm/set_digital_output","channel":4}'></textarea></label>
+              <label>安全限制<textarea id="dev-hardware-safety" rows="4" placeholder='JSON格式，例如：{"max_relative_translation_m":0.05}'></textarea></label>
+              <label>标定信息<textarea id="dev-hardware-calibration" rows="4" placeholder='JSON格式，例如：{"parent_frame":"openarm_body_link0","child_frame":"camera_link"}'></textarea></label>
+              <label>外部能力（可选）<textarea id="dev-hardware-capability" rows="4" placeholder='JSON格式，例如：{"provider":"external_scale_provider","operations":["weigh"]}'></textarea></label>
+              <div class="button-row">
+                <button class="ghost" data-action="hardware-extension-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>校验</span></button>
+                <button id="dev-hardware-save-button" data-action="hardware-extension-draft" disabled><svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span>保存</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">最近保存</div>
+              <div class="development-draft-list" id="dev-hardware-draft-list"></div>
+            </section>
+          </section>
+        </div>
+      </section>
+
+      <section id="debug" class="view">
+        <div class="console-tabs debug-tabs" role="tablist" aria-label="调试功能">
+          <button class="console-tab active" type="button" data-debug-panel="diagnostic">诊断</button>
+          <button class="console-tab" type="button" data-debug-panel="interface">接口</button>
+          <button class="console-tab" type="button" data-debug-panel="hardware">硬件</button>
+          <button class="console-tab" type="button" data-debug-panel="perception">感知</button>
+          <button class="console-tab" type="button" data-debug-panel="motion">运动</button>
+          <button class="console-tab" type="button" data-debug-panel="task">任务链路</button>
+        </div>
+        <div class="mode-card-stack">
+          <section id="debug-diagnostic-panel" class="mode-card-group debug-pane active">
+            <section class="panel mode-section-card">
+              <div class="section-title">实时状态总览</div>
+              <div class="debug-summary-list" id="debug-live-overview-list">
+                <div class="debug-summary-empty">点击刷新查看当前 GUI、配置、运动、感知、硬件和点位状态。</div>
+              </div>
+              <div class="debug-card-status" id="debug-live-overview-status">未刷新</div>
+              <div class="button-row">
+                <button data-action="debug-live-overview"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>刷新</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">连接状态</div>
+              <div class="field-control">
+                <div class="field-label">查看范围</div>
+                <div class="field-dropdown" id="debug-status-target-dropdown">
+                  <input id="debug-status-target" type="hidden" value="">
+                  <button class="field-dropdown-button is-placeholder" id="debug-status-target-button" type="button" aria-haspopup="listbox" aria-expanded="false">选择</button>
+                  <div class="field-dropdown-menu" id="debug-status-target-menu" role="listbox" aria-labelledby="debug-status-target-button">
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-status-target-option="agent" aria-selected="false">Agent</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-status-target-option="ros" aria-selected="false">ROS</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-status-target-option="recorder" aria-selected="false">示教器</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-status-target-option="perception" aria-selected="false">感知模块</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-status-target-option="profiles" aria-selected="false">配置文件</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-status-target-option="all" aria-selected="false">全部</button>
+                  </div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-status-overview"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>刷新</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">系统诊断</div>
+              <div class="field-control">
+                <div class="field-label">检查项目</div>
+                <div class="field-dropdown" id="debug-check-dropdown">
+                  <input id="debug-check" type="hidden" value="">
+                  <button class="field-dropdown-button is-placeholder" id="debug-check-button" type="button" aria-haspopup="listbox" aria-expanded="false">选择</button>
+                  <div class="field-dropdown-menu" id="debug-check-menu" role="listbox" aria-labelledby="debug-check-button">
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-check-option="check-startup" aria-selected="false">启动就绪检查</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-check-option="check-preflight" aria-selected="false">运行依赖检查</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-check-option="check-profile-all" aria-selected="false">全量配置检查</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-check-option="check-calibration" aria-selected="false">标定检查</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-check-option="check-smoke" aria-selected="false">接口检查</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-check-option="check-run-all" aria-selected="false">完整检查</button>
+                  </div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-check-run"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>开始</span></button>
+              </div>
+            </section>
+            <details class="panel mode-section-card debug-advanced-card">
+              <summary class="debug-advanced-summary">高级调试</summary>
+              <div class="debug-advanced-stack">
+                <div class="form-section">
+                  <div class="form-section-title">调试 Session</div>
+                  <div class="debug-card-status" id="debug-session-status">未开始</div>
+                  <div class="button-row">
+                    <button data-action="debug-session-start"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>开始</span></button>
+                    <button data-action="debug-session-snapshot"><svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span>保存快照</span></button>
+                    <button data-action="debug-session-list"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+                  </div>
+                </div>
+                <div class="form-section">
+                  <div class="form-section-title">协议 / Replay</div>
+                  <div class="field-control">
+                    <div class="field-label">回放样例</div>
+                    <div class="field-dropdown" id="debug-replay-dropdown">
+                      <input id="debug-replay-id" type="hidden" value="">
+                      <button class="field-dropdown-button is-placeholder" id="debug-replay-button" type="button" aria-haspopup="listbox" aria-expanded="false">选择</button>
+                      <div class="field-dropdown-menu" id="debug-replay-menu" role="listbox" aria-labelledby="debug-replay-button">
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-replay-option="perception_rgb_ok" aria-selected="false">RGB 图像正常</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-replay-option="tf_missing_camera" aria-selected="false">相机 TF 断链</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-replay-option="io_duplicate_do" aria-selected="false">I/O 通道重复</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="debug-card-status" id="debug-replay-status">未加载</div>
+                  <div class="button-row">
+                    <button data-action="debug-protocol-view"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看协议</span></button>
+                    <button data-action="debug-replay-load-selected"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>加载回放</span></button>
+                    <button data-action="debug-error-classify"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>异常分类</span></button>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <section class="panel mode-section-card">
+              <div class="section-title">错误聚合</div>
+              <div class="debug-summary-list" id="debug-error-aggregate-list">
+                <div class="debug-summary-empty">点击刷新聚合最近命令失败记录。</div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-error-aggregate"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>刷新</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">调试报告</div>
+              <div class="debug-card-status" id="debug-report-status">未生成</div>
+              <div class="button-row">
+                <button data-action="debug-report-generate"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>生成报告</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">日志查看</div>
+              <div class="field-control">
+                <div class="field-label">查看范围</div>
+                <div class="field-dropdown" id="debug-log-lines-dropdown">
+                  <input id="debug-log-lines" type="hidden" value="50">
+                  <button class="field-dropdown-button" id="debug-log-lines-button" type="button" aria-haspopup="listbox" aria-expanded="false">最近 50 条</button>
+                  <div class="field-dropdown-menu" id="debug-log-lines-menu" role="listbox" aria-labelledby="debug-log-lines-button">
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-log-lines-option="20" aria-selected="false">最近 20 条</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-log-lines-option="50" aria-selected="true">最近 50 条</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-log-lines-option="100" aria-selected="false">最近 100 条</button>
+                    <button class="field-dropdown-option" type="button" role="option" data-debug-log-lines-option="200" aria-selected="false">最近 200 条</button>
+                  </div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-log-view"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+              </div>
+            </section>
+          </section>
+          <section id="debug-interface-panel" class="mode-card-group debug-pane">
+            <section class="panel mode-section-card">
+              <div class="section-title">ROS</div>
+              <div class="field-control">
+                <div class="field-label">类型</div>
+                <div class="chip-group" id="debug-ros-kind-chips" role="group" aria-label="ROS 类型">
+                  <input id="debug-ros-kind" type="hidden" value="">
+                  <button class="choice-chip" type="button" data-debug-ros-kind-option="topic" aria-pressed="false">Topic</button>
+                  <button class="choice-chip" type="button" data-debug-ros-kind-option="service" aria-pressed="false">Service</button>
+                  <button class="choice-chip" type="button" data-debug-ros-kind-option="action" aria-pressed="false">Action</button>
+                  <button class="choice-chip" type="button" data-debug-ros-kind-option="node" aria-pressed="false">Node</button>
+                </div>
+              </div>
+              <div class="field-control" id="debug-ros-item-control" hidden>
+                <div class="field-label">对象</div>
+                <div class="field-dropdown" id="debug-ros-item-dropdown">
+                  <input id="debug-ros-item" type="hidden" value="">
+                  <button class="field-dropdown-button is-placeholder" id="debug-ros-item-button" type="button" aria-haspopup="listbox" aria-expanded="false">先选择类型</button>
+                  <div class="field-dropdown-menu" id="debug-ros-item-menu" role="listbox" aria-labelledby="debug-ros-item-button"></div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-ros-query-run"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">Agent</div>
+              <div class="field-control">
+                <div class="field-label">查看对象</div>
+                <div class="field-dropdown" id="debug-interface-agent-dropdown">
+                  <input id="debug-interface-agent-item" type="hidden" value="">
+                  <button class="field-dropdown-button is-placeholder" id="debug-interface-agent-button" type="button" aria-haspopup="listbox" aria-expanded="false">读取中...</button>
+                  <div class="field-dropdown-menu" id="debug-interface-agent-menu" role="listbox" aria-labelledby="debug-interface-agent-button"></div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-interface-agent"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">HTTP 服务</div>
+              <div class="field-control">
+                <div class="field-label">查看对象</div>
+                <div class="field-dropdown" id="debug-interface-http-dropdown">
+                  <input id="debug-interface-http-item" type="hidden" value="">
+                  <button class="field-dropdown-button is-placeholder" id="debug-interface-http-button" type="button" aria-haspopup="listbox" aria-expanded="false">读取中...</button>
+                  <div class="field-dropdown-menu" id="debug-interface-http-menu" role="listbox" aria-labelledby="debug-interface-http-button"></div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-interface-http"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">示教器</div>
+              <div class="field-control">
+                <div class="field-label">服务前缀</div>
+                <input id="debug-interface-teach-prefix" class="field-input" placeholder="/openarm_drag_teach">
+              </div>
+              <div class="button-row">
+                <button data-action="debug-interface-teach"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+              </div>
+            </section>
+          </section>
+          <section id="debug-hardware-panel" class="mode-card-group debug-pane">
+            <section class="panel mode-section-card">
+              <div class="section-title">I/O 监控</div>
+              <div class="debug-io-table" id="debug-io-table">
+                <div class="debug-io-empty">点击刷新读取 IO 配置和状态。</div>
+              </div>
+              <div class="debug-card-status" id="debug-io-monitor-status">未刷新</div>
+              <div class="button-row">
+                <button data-action="debug-tool-io-monitor"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>刷新</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">手动控制</div>
+              <div class="field-control">
+                <div class="field-label">IO 通道</div>
+                <div class="field-dropdown" id="debug-tool-hardware-target-dropdown">
+                  <input id="debug-tool-hardware-target" type="hidden" value="">
+                  <button class="field-dropdown-button is-placeholder" id="debug-tool-hardware-target-button" type="button" aria-haspopup="listbox" aria-expanded="false">读取中...</button>
+                  <div class="field-dropdown-menu" id="debug-tool-hardware-target-menu" role="listbox" aria-labelledby="debug-tool-hardware-target-button"></div>
+                </div>
+              </div>
+              <div class="field-grid">
+                <div class="field-control">
+                  <div class="field-label">操作</div>
+                  <div class="field-dropdown" id="debug-tool-hardware-action-dropdown">
+                    <input id="debug-tool-hardware-action" type="hidden" value="">
+                    <button class="field-dropdown-button is-placeholder" id="debug-tool-hardware-action-button" type="button" aria-haspopup="listbox" aria-expanded="false">先选择对象</button>
+                    <div class="field-dropdown-menu" id="debug-tool-hardware-action-menu" role="listbox" aria-labelledby="debug-tool-hardware-action-button">
+                      <div class="field-dropdown-empty">先选择对象</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field-control">
+                  <div class="field-label">点动时长（ms）</div>
+                  <input id="debug-tool-hardware-pulse-ms" class="field-input" type="number" min="50" max="5000" step="50" value="300">
+                </div>
+              </div>
+              <div class="switch-row is-danger">
+                <label class="ios-switch" for="debug-tool-hardware-confirm">
+                  <input id="debug-tool-hardware-confirm" type="checkbox">
+                  <span class="ios-switch-track"></span>
+                </label>
+                <span>已确认现场安全</span>
+              </div>
+              <div class="debug-card-status" id="debug-hardware-control-status">未执行</div>
+              <div class="button-row">
+                <button data-action="debug-tool-hardware"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>执行</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">I/O 操作记录</div>
+              <div class="debug-card-status" id="debug-io-history-status">未查看</div>
+              <div class="button-row">
+                <button data-action="debug-tool-io-history"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+              </div>
+            </section>
+          </section>
+          <section id="debug-perception-panel" class="mode-card-group debug-pane">
+            <section class="panel mode-section-card">
+              <div class="section-title">接口状态</div>
+              <div class="field-control">
+                <div class="field-label">查看对象</div>
+                <div class="field-dropdown" id="debug-interface-perception-dropdown">
+                  <input id="debug-interface-perception-item" type="hidden" value="">
+                  <button class="field-dropdown-button is-placeholder" id="debug-interface-perception-button" type="button" aria-haspopup="listbox" aria-expanded="false">读取中...</button>
+                  <div class="field-dropdown-menu" id="debug-interface-perception-menu" role="listbox" aria-labelledby="debug-interface-perception-button"></div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-interface-perception"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+              </div>
+              <div class="debug-card-status" id="debug-interface-perception-status">未查看</div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">TF / Frame</div>
+              <div class="field-grid">
+                <div class="field-control">
+                  <div class="field-label action-label">源 Frame<button class="inline-label-action" data-action="debug-perception-tf-frames" type="button">刷新</button></div>
+                  <div class="tf-frame-combo" id="debug-perception-tf-source-combo">
+                    <input id="debug-perception-tf-source" class="field-input" value="" placeholder="手动输入或选择" autocomplete="off">
+                    <button class="tf-frame-combo-button" id="debug-perception-tf-source-button" type="button" aria-label="选择源 Frame" aria-haspopup="listbox" aria-expanded="false"></button>
+                    <div class="tf-frame-combo-menu" id="debug-perception-tf-source-menu" role="listbox" aria-labelledby="debug-perception-tf-source-button">
+                      <div class="field-dropdown-empty">点击刷新读取 Frame</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field-control">
+                  <div class="field-label action-label">目标 Frame<button class="inline-label-action" data-action="debug-perception-tf-frames" type="button">刷新</button></div>
+                  <div class="tf-frame-combo" id="debug-perception-tf-target-combo">
+                    <input id="debug-perception-tf-target" class="field-input" value="" placeholder="手动输入或选择" autocomplete="off">
+                    <button class="tf-frame-combo-button" id="debug-perception-tf-target-button" type="button" aria-label="选择目标 Frame" aria-haspopup="listbox" aria-expanded="false"></button>
+                    <div class="tf-frame-combo-menu" id="debug-perception-tf-target-menu" role="listbox" aria-labelledby="debug-perception-tf-target-button">
+                      <div class="field-dropdown-empty">点击刷新读取 Frame</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-perception-tf-tree"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看 TF 树</span></button>
+                <button data-action="debug-perception-tf"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+              </div>
+              <div class="debug-card-status" id="debug-tf-status">未查看</div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">感知可视化</div>
+              <div class="debug-visual-grid">
+                <button data-action="debug-perception-visual-camera_rgb"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>RGB 图像</span></button>
+                <button data-action="debug-perception-visual-camera_depth"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>深度图像</span></button>
+                <button data-action="debug-perception-visual-lidar_scan"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>Scan</span></button>
+                <button data-action="debug-perception-visual-lidar_points"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>点云</span></button>
+              </div>
+              <div class="debug-card-status" id="debug-perception-visual-status">未查看</div>
+            </section>
+          </section>
+          <section id="debug-motion-panel" class="mode-card-group debug-pane">
+            <section class="panel mode-section-card">
+              <div class="section-title">运动状态</div>
+              <div class="debug-summary-list" id="debug-motion-state-list">
+                <div class="debug-summary-empty">点击刷新查看运动接口、控制器和点位数量。</div>
+              </div>
+              <div class="debug-card-status" id="debug-motion-state-status">未刷新</div>
+              <div class="button-row">
+                <button data-action="debug-motion-state"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>刷新</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">真机安全</div>
+              <div class="button-row">
+                <button data-action="debug-status-machine"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">接口状态</div>
+              <div class="field-control">
+                <div class="field-label">查看对象</div>
+                <div class="field-dropdown" id="debug-interface-motion-dropdown">
+                  <input id="debug-interface-motion-item" type="hidden" value="">
+                  <button class="field-dropdown-button is-placeholder" id="debug-interface-motion-button" type="button" aria-haspopup="listbox" aria-expanded="false">读取中...</button>
+                  <div class="field-dropdown-menu" id="debug-interface-motion-menu" role="listbox" aria-labelledby="debug-interface-motion-button"></div>
+                </div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-interface-motion"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看</span></button>
+              </div>
+            </section>
+            <section class="panel mode-section-card">
+              <div class="section-title">手动点动</div>
+              <div class="teach-flow-steps debug-tool-steps">
+              <div class="teach-flow-step debug-tool-section">
+                <div class="teach-step-body">
+                <div class="teach-step-title">手动移动</div>
+                <div class="field-control">
+                  <div class="field-label">机械臂</div>
+                  <div class="chip-group" id="debug-tool-jog-arm-chips" role="group" aria-label="点动机械臂">
+                    <input id="debug-tool-jog-arm" type="hidden" value="">
+                    <button class="choice-chip" type="button" data-debug-tool-option-for="debug-tool-jog-arm" data-debug-tool-option="left" aria-pressed="false">左臂</button>
+                    <button class="choice-chip" type="button" data-debug-tool-option-for="debug-tool-jog-arm" data-debug-tool-option="right" aria-pressed="false">右臂</button>
+                  </div>
+                </div>
+                <div class="field-control">
+                  <div class="field-label">模式</div>
+                  <div class="chip-group" id="debug-tool-jog-mode-chips" role="group" aria-label="点动模式">
+                    <input id="debug-tool-jog-mode" type="hidden" value="">
+                    <button class="choice-chip" type="button" data-debug-tool-option-for="debug-tool-jog-mode" data-debug-tool-option="joint" aria-pressed="false">关节</button>
+                    <button class="choice-chip" type="button" data-debug-tool-option-for="debug-tool-jog-mode" data-debug-tool-option="cartesian" aria-pressed="false">笛卡尔</button>
+                  </div>
+                </div>
+                <div class="field-grid debug-jog-inline-grid">
+                  <div class="field-control">
+                    <div class="field-label">方向</div>
+                    <div class="field-dropdown" id="debug-tool-jog-axis-dropdown">
+                      <input id="debug-tool-jog-axis" type="hidden" value="">
+                      <button class="field-dropdown-button is-placeholder" id="debug-tool-jog-axis-button" type="button" aria-haspopup="listbox" aria-expanded="false">选择</button>
+                      <div class="field-dropdown-menu" id="debug-tool-jog-axis-menu" role="listbox" aria-labelledby="debug-tool-jog-axis-button">
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="" aria-selected="true">选择</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j1_pos" aria-selected="false">J1 +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j1_neg" aria-selected="false">J1 -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j2_pos" aria-selected="false">J2 +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j2_neg" aria-selected="false">J2 -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j3_pos" aria-selected="false">J3 +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j3_neg" aria-selected="false">J3 -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j4_pos" aria-selected="false">J4 +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j4_neg" aria-selected="false">J4 -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j5_pos" aria-selected="false">J5 +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j5_neg" aria-selected="false">J5 -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j6_pos" aria-selected="false">J6 +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j6_neg" aria-selected="false">J6 -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j7_pos" aria-selected="false">J7 +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="j7_neg" aria-selected="false">J7 -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="x_pos" aria-selected="false">X +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="x_neg" aria-selected="false">X -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="y_pos" aria-selected="false">Y +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="y_neg" aria-selected="false">Y -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="z_pos" aria-selected="false">Z +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="z_neg" aria-selected="false">Z -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="roll_pos" aria-selected="false">Roll +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="roll_neg" aria-selected="false">Roll -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="pitch_pos" aria-selected="false">Pitch +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="pitch_neg" aria-selected="false">Pitch -</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="yaw_pos" aria-selected="false">Yaw +</button>
+                        <button class="field-dropdown-option" type="button" role="option" data-debug-tool-option-for="debug-tool-jog-axis" data-debug-tool-option="yaw_neg" aria-selected="false">Yaw -</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field-control">
+                    <div class="field-label">步长（°/mm）</div>
+                    <input id="debug-tool-jog-step" class="field-input" type="number" min="0.1" max="100" step="0.1" value="5">
+                    <div class="preset-chip-row">
+                      <button class="preset-chip" type="button" data-jog-step-preset="1">1</button>
+                      <button class="preset-chip" type="button" data-jog-step-preset="5">5</button>
+                      <button class="preset-chip" type="button" data-jog-step-preset="10">10</button>
+                    </div>
+                  </div>
+                  <div class="field-control">
+                    <div class="field-label">速度（%）</div>
+                    <input id="debug-tool-jog-speed" class="field-input" type="number" min="1" max="30" step="1" value="10">
+                    <div class="preset-chip-row">
+                      <button class="preset-chip" type="button" data-jog-speed-preset="5">5</button>
+                      <button class="preset-chip" type="button" data-jog-speed-preset="10">10</button>
+                      <button class="preset-chip" type="button" data-jog-speed-preset="20">20</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="switch-row is-danger">
+                  <label class="ios-switch" for="debug-tool-jog-confirm">
+                    <input id="debug-tool-jog-confirm" type="checkbox">
+                    <span class="ios-switch-track"></span>
+                  </label>
+                  <span>已确认现场安全</span>
+                </div>
+                <div class="teach-step-actions">
+                  <button data-action="debug-tool-jog"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>点动</span></button>
+                </div>
+                <div class="debug-card-status" id="debug-jog-status">未执行</div>
+              </div>
+              </div>
+              <div class="teach-flow-step debug-tool-section">
+                <div class="teach-step-body">
+                <div class="teach-step-title">点位记录</div>
+                <div class="field-control">
+                  <div class="field-label">名称</div>
+                  <input id="debug-tool-point-record-name" class="field-input" placeholder="自定义点位名称" autocomplete="off">
+                </div>
+                <div class="teach-step-actions">
+                  <button data-action="debug-tool-point-save"><svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span>记录当前点</span></button>
+                </div>
+                <div class="debug-card-status" id="debug-point-save-status">未记录</div>
+              </div>
+              </div>
+              <div class="teach-flow-step debug-tool-section">
+                <div class="teach-step-body">
+                <div class="teach-step-title">点位复用</div>
+                <div class="field-control">
+                  <div class="field-label action-label">已有点位<button class="inline-label-action" data-action="debug-tool-point-refresh" type="button">刷新</button></div>
+                  <div class="debug-point-combo" id="debug-tool-point-name-combo">
+                    <input id="debug-tool-point-name" class="field-input" placeholder="手动输入或选择" autocomplete="off">
+                    <button class="debug-point-combo-button" id="debug-tool-point-name-button" type="button" aria-label="选择点位" aria-haspopup="listbox" aria-expanded="false"></button>
+                    <div class="debug-point-combo-menu" id="debug-tool-point-name-menu" role="listbox" aria-labelledby="debug-tool-point-name-button">
+                      <div class="field-dropdown-empty">点击刷新读取点位</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="switch-row is-danger">
+                  <label class="ios-switch" for="debug-tool-point-confirm">
+                    <input id="debug-tool-point-confirm" type="checkbox">
+                    <span class="ios-switch-track"></span>
+                  </label>
+                  <span>已确认现场安全</span>
+                </div>
+                <div class="teach-step-actions">
+                  <button id="debug-tool-point-move-button" data-action="debug-tool-point-move"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>回到点位</span></button>
+                </div>
+                <div class="debug-card-status" id="debug-point-move-status">未执行</div>
+              </div>
+              </div>
+              </div>
+            </section>
+          </section>
+          <section id="debug-task-panel" class="mode-card-group debug-pane">
+            <section class="panel mode-section-card">
+              <div class="section-title">任务链路调试</div>
+              <label>任务指令<textarea id="debug-task-trace-instruction" rows="3" placeholder="输入一条自然语言任务指令"></textarea></label>
+              <div class="debug-task-stage-list" id="debug-task-trace-list">
+                <div class="debug-summary-empty">输入任务指令后生成 planning、grounding、runtime、execution 链路。</div>
+              </div>
+              <div class="button-row">
+                <button data-action="debug-task-trace"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>查看链路</span></button>
+              </div>
+            </section>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <aside class="output-shell">
+      <section class="panel debug-visual-panel" id="debug-visual-panel">
+        <div class="panel-tools">
+          <div class="section-title">交互窗口</div>
+          <div class="debug-visual-actions">
+            <button class="small ghost" id="toggle-debug-visual"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>展开</span></button>
+            <button class="small ghost" id="clear-debug-visual"><svg class="icon" aria-hidden="true"><use href="#icon-brush"></use></svg><span>清空</span></button>
+          </div>
+        </div>
+        <div class="debug-visual-body" id="debug-visual-body">
+          <div class="debug-visual-empty">点击感知、TF、运动、I/O 或任务链路调试后，这里显示图像/图形化结果。</div>
+        </div>
+      </section>
+      <section class="panel output-panel">
+        <div class="panel-tools">
+          <div class="section-title" id="output-title">交互窗口</div>
+          <div class="output-actions">
+            <button class="small ghost" id="toggle-output-window"><svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg><span>展开</span></button>
+            <button class="small ghost" id="clear-output"><svg class="icon" aria-hidden="true"><use href="#icon-brush"></use></svg><span>清空</span></button>
+          </div>
+        </div>
+        <pre id="output"></pre>
+        <div class="form-section output-review-controls" id="plan-review-controls" hidden>
+          <div class="form-section-title">Planning 方案校验</div>
+          <label>反馈<textarea id="plan-feedback" rows="3" placeholder="如果方案不对，请输入修改意见后提交反馈"></textarea></label>
+          <div class="button-row">
+            <button class="workflow-primary-action" data-action="agent-plan-confirm"><svg class="icon" aria-hidden="true"><use href="#icon-play"></use></svg><span>确认执行</span></button>
+            <button class="ghost" data-action="agent-plan-feedback"><svg class="icon" aria-hidden="true"><use href="#icon-save"></use></svg><span>提交反馈</span></button>
+            <button class="ghost" data-action="agent-plan-cancel"><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg><span>取消</span></button>
+          </div>
+        </div>
+        <form class="debug-terminal" id="debug-terminal" autocomplete="off">
+          <label class="sr-only" for="debug-command">调试终端</label>
+          <span class="terminal-prompt" aria-hidden="true">$</span>
+          <input id="debug-command" class="field-input" title="调试终端" placeholder="例如：ros2 topic list">
+        </form>
+      </section>
+    </aside>
+  </div>
+  <div class="modal-backdrop" id="delete-object-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="delete-object-title">
+      <div class="modal-title" id="delete-object-title">删除物体信息</div>
+      <div class="modal-body" id="delete-object-message">确认删除该物体信息吗？</div>
+      <div class="modal-actions">
+        <button class="danger" id="delete-object-confirm" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg><span>删除</span></button>
+        <button class="ghost" id="delete-object-cancel" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-x"></use></svg><span>取消</span></button>
+      </div>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

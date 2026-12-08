@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "status": "complete_parametric",
+  "backend": "parametric",
+  "object_name": "handled_beaker_20260728",
+  "template": "handled_beaker",
+  "source_spec": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/specs/handled_beaker.json",
+  "unit": "millimetre",
+  "coordinate_frame": "object_canonical",
+  "dimensions_mm": {
+    "outer_diameter": 71.0,
+    "height": 98.0,
+    "wall_thickness": 1.8,
+    "bottom_fillet": 4.0,
+    "spout_depth": 7.0,
+    "spout_height": 12.0,
+    "spout_width_deg": 55.0,
+    "handle_lower_z": 26.655,
+    "handle_upper_z": 87.582,
+    "handle_projection": 32.216,
+    "handle_width": 9.507,
+    "handle_depth": 9.157,
+    "handle_overlap": 3.0
+  },
+  "mesh_resolution": {
+    "radial_segments": 96,
+    "profile_samples": 8,
+    "curve_samples": 48,
+    "sweep_segments": 32
+  },
+  "mesh_quality": {
+    "vertices": 3171,
+    "faces": 6240,
+    "bbox_min": [
+      -63.652103424072266,
+      -35.5,
+      0.0
+    ],
+    "bbox_max": [
+      42.5,
+      35.5,
+      98.0
+    ],
+    "bbox_size": [
+      106.152099609375,
+      71.0,
+      98.0
+    ],
+    "has_color": false,
+    "connected_components": 2,
+    "component_face_counts": [
+      3168,
+      3072
+    ],
+    "largest_component_face_ratio": 0.5076923076923077,
+    "boundary_edges": 96,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "surface_area_mm2": 28141.536866414783
+  },
+  "expected_boundary_loops": 1,
+  "actual_boundary_loops": 1,
+  "expected_connected_components": 2,
+  "orientation": {
+    "faces_flipped": 0,
+    "components_oriented": 2,
+    "global_volume_flip": false,
+    "signed_volume_mm3_before_global_flip": 259741.78388479174
+  },
+  "collision_orientation": {
+    "faces_flipped": 0,
+    "components_oriented": 2,
+    "global_volume_flip": false,
+    "signed_volume_mm3_before_global_flip": 258903.76897088348
+  },
+  "notes": [
+    "The handle overlaps the body as a render-safe mesh component; no mesh Boolean is required.",
+    "The handle is opposite the +X pouring spout in the canonical frame."
+  ],
+  "quality": {
+    "status": "pass",
+    "issues": [],
+    "automatic_install_allowed": true
+  },
+  "outputs": {
+    "object_mesh": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/handled_beaker/object_mesh.ply",
+    "object_collision": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/handled_beaker/object_collision.ply",
+    "object_clean": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/handled_beaker/object_clean.ply",
+    "object_registration": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/handled_beaker/object_registration.ply",
+    "object_frame": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/handled_beaker/object_frame.json",
+    "object_metadata": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/handled_beaker/object.json"
+  }
+}

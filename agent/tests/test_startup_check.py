@@ -4,8 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from robot_agent.config import AgentConfig
-from robot_agent.startup_check import StartupChecker
+from open.config import AgentConfig
+from core.startup_check import StartupChecker
 
 
 class StartupCheckTest(unittest.TestCase):

@@ -1,0 +1,11 @@
+{
+  "host": "0.0.0.0",
+  "port": 8089,
+  "model_path": "/home/openei/yoloe/models/yoloe-26l-seg.pt",
+  "object_registry_config": "/home/openei/foundationpose/foundationpose_service/config/service.lab3090.json",
+  "device": 0,
+  "imgsz": 640,
+  "raw_confidence": 0.001,
+  "require_geometry": true,
+  "agreement_iou": 0.6
+}

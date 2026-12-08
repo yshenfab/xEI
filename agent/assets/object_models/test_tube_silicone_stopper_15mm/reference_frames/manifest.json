@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "object_name": "test_tube_silicone_stopper_15mm",
+  "prompt_source": "reviewed_modeling_keyframes",
+  "preserve_modeling_context": true,
+  "references": [
+    {
+      "view_id": "profile",
+      "path": "profile.jpg",
+      "visual_prompt_bbox_xyxy": [
+        555.3248179271709,
+        430.2039215686275,
+        696.4905322128851,
+        505.2228571428571
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/试管塞-侧视.HEIC",
+      "source_view_title": "试管塞-侧视",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "view_id": "top",
+      "path": "top.jpg",
+      "visual_prompt_bbox_xyxy": [
+        653.3057703081232,
+        451.83439775910364,
+        732.1465546218488,
+        517.3248179271709
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/试管塞-俯视.jpeg",
+      "source_view_title": "试管塞-俯视",
+      "width": 1280,
+      "height": 960
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import unittest
 
-from robot_agent.config import AgentConfig
-from robot_agent.calibration import CalibrationVerifier, StaticCalibrationProbe
+from open.config import AgentConfig
+from core.calibration import CalibrationVerifier, StaticCalibrationProbe
 
 
 class CalibrationVerifierTest(unittest.TestCase):

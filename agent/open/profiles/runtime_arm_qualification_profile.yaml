@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "profile_type": "runtime",
+  "description": "Supervised arm-only field qualification; unrelated peripheral drivers stay disabled.",
+  "ros2_config": {
+    "camera": {
+      "enabled": false
+    },
+    "lidar": {
+      "enabled": false
+    },
+    "mobile_base": {
+      "enabled": false
+    },
+    "slide": {
+      "enabled": false,
+      "dry_run": true
+    },
+    "navigation": {
+      "dry_run": true
+    }
+  },
+  "foundationpose": {
+    "foundationpose": {
+      "enabled": false
+    }
+  }
+}

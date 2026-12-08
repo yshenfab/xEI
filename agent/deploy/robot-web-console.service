@@ -1,0 +1,22 @@
+[Unit]
+Description=JLI Eureka D1 Robot Web Console
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+User=openarm
+Group=openarm
+WorkingDirectory=/home/openarm/eureka
+Environment=PYTHONUNBUFFERED=1
+Environment=EUREKA_ROOT=/home/openarm/eureka
+Environment=ROBOT_CONSOLE_HOST=0.0.0.0
+Environment=ROBOT_CONSOLE_PORT=8765
+ExecStart=/home/openarm/eureka/agent/deploy/start_robot_web_console.sh
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGINT
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

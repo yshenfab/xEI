@@ -6,9 +6,9 @@ from dataclasses import replace
 from typing import Any
 from unittest.mock import patch
 
-from robot_agent import RobotAgent
-from robot_agent.config import AgentConfig
-from robot_agent.types import RobotState, WorldObject
+from core import RobotAgent
+from open.config import AgentConfig
+from open.types import RobotState, WorldObject
 
 
 def _usage_config() -> AgentConfig:
@@ -121,10 +121,10 @@ class ScenarioLLM:
             except AssertionError:
                 add_unmapped(
                     f"clean {target}",
-                    "clean_container requires waste and cleaning_source objects",
+                    "clean_container recipe requires waste and cleaning_source objects",
                     "container cleaning with waste target and cleaning solution source",
                     [target],
-                    "clean_container",
+                    "clean_container recipe",
                 )
             else:
                 add("arm", target, "clean_container", {"waste": waste, "cleaning_source": cleaning_source})
@@ -376,9 +376,9 @@ class AgentTest(unittest.TestCase):
         self.assertFalse(result.ok)
         self.assertEqual(result.executed, [])
         self.assertIn("System capability is insufficient", result.message)
-        self.assertEqual(result.plan["unmapped_requests"][0]["attempted_skill"], "clean_container")
+        self.assertEqual(result.plan["unmapped_requests"][0]["attempted_skill"], "clean_container recipe")
 
-    def test_agent_maps_clean_skill_when_resources_are_grounded(self):
+    def test_agent_expands_clean_recipe_when_resources_are_grounded(self):
         class CleanGrounder:
             def ground(self):
                 pose = {"x": 0.4, "y": 0.0, "z": 0.1, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}
@@ -393,8 +393,10 @@ class AgentTest(unittest.TestCase):
 
         self.assertTrue(result.ok)
         self.assertEqual(result.plan["calls"][0]["target"], "beaker")
-        self.assertEqual(result.plan["calls"][0]["skill"], "clean_container")
-        self.assertEqual(result.plan["calls"][0]["args"], {"waste": "waste_tub", "cleaning_source": "rinse_bottle"})
+        self.assertEqual([call["skill"] for call in result.plan["calls"]], ["transfer_liquid", "transfer_liquid", "transfer_liquid"])
+        self.assertEqual(result.plan["calls"][0]["args"]["destination"], "waste_tub")
+        self.assertEqual(result.plan["calls"][1]["target"], "rinse_bottle")
+        self.assertEqual(result.plan["calls"][1]["args"]["destination"], "beaker")
         self.assertIn("pour", {item["motion_goal"]["metadata"].get("atomic_action") for item in result.executed})
 
     def test_agent_stops_when_skill_bank_cannot_cover_semantic_step(self):

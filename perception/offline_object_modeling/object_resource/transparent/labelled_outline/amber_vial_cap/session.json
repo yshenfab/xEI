@@ -1,0 +1,350 @@
+{
+  "review": {
+    "completed": true,
+    "approved_view_count": 2,
+    "total_view_count": 2
+  },
+  "schema_version": 1,
+  "object_name": "amber_vial_cap_20260728",
+  "template": "screw_cap",
+  "mat_manifest": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/modeling_mat/modeling_mat_a4_transparent_light_manifest.json",
+  "annotation_roles": [
+    "body_outer",
+    "bulb_outer",
+    "collar_outer",
+    "handle_inner",
+    "handle_outer",
+    "hole",
+    "object_outer",
+    "tip_outer",
+    "tube_outer"
+  ],
+  "views": [
+    {
+      "image_to_mat_homography": [
+        [
+          0.055443058016,
+          5.5217816e-05,
+          -154.796801144815
+        ],
+        [
+          -0.000177319581,
+          0.055847127723,
+          -112.945480840827
+        ],
+        [
+          2.07449e-06,
+          6.083051e-06,
+          1.0
+        ]
+      ],
+      "view_order": 0,
+      "approved": true,
+      "image_size_px": [
+        5712,
+        4284
+      ],
+      "source_image_sha256": "262ea01b195f648006d0300f05bf88aa777fd5087296ac24ed33fc1bce1ac4e5",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2855.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2141.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          5712,
+          4284
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          -0.024243089487,
+          0.007459488186,
+          0.002635467808
+        ],
+        "world_to_camera_tvec_mm": [
+          -3.527941941,
+          -6.03533302,
+          216.036251731
+        ],
+        "camera_center_mat_mm": [
+          5.161436,
+          11.258618,
+          -215.7942
+        ],
+        "pnp_reprojection_rms_px": 9.30584077636225,
+        "pnp_reprojection_max_px": 13.384800511326787
+      },
+      "plane": "horizontal",
+      "perspective": {},
+      "role": "axisymmetric_profile",
+      "title": "棕色样品瓶盖-侧视",
+      "annotations": [
+        {
+          "id": "contour_1785209512856",
+          "role": "object_outer",
+          "points_px": [
+            [
+              2829.452,
+              1786.251
+            ],
+            [
+              2639.327,
+              1795.005
+            ],
+            [
+              2621.506,
+              2010.712
+            ],
+            [
+              2627.702,
+              2211.979
+            ],
+            [
+              2635.348,
+              2316.578
+            ],
+            [
+              2838.832,
+              2336.446
+            ],
+            [
+              2893.462,
+              2323.456
+            ],
+            [
+              2883.059,
+              1821.723
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/棕色样品瓶盖-侧视.jpeg",
+      "id": "profile",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.2478352438532176,
+        "reprojection_max_mm": 0.3717379789084626
+      },
+      "image": "images/profile.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    },
+    {
+      "image_to_mat_homography": [
+        [
+          0.055013229027,
+          -0.000554146367,
+          -154.93956502608
+        ],
+        [
+          0.000377225439,
+          0.055387474838,
+          -118.141705754604
+        ],
+        [
+          -1.10356e-06,
+          1.18206e-06,
+          1.0
+        ]
+      ],
+      "view_order": 1,
+      "approved": true,
+      "image_size_px": [
+        5712,
+        4284
+      ],
+      "source_image_sha256": "1536adc6b960d88886376a00ddd4aabde0dfc45c378ea3505dc90f9f6a3dae72",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2855.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2141.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          5712,
+          4284
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          -0.004796532168,
+          -0.004423475394,
+          -0.007768921435
+        ],
+        "world_to_camera_tvec_mm": [
+          -0.980764413,
+          -1.540215815,
+          218.449857764
+        ],
+        "camera_center_mat_mm": [
+          -0.001585,
+          2.591812,
+          -218.442114
+        ],
+        "pnp_reprojection_rms_px": 9.476439159520774,
+        "pnp_reprojection_max_px": 12.739112220137748
+      },
+      "plane": "horizontal",
+      "perspective": {},
+      "role": "top",
+      "title": "棕色样品瓶盖-俯视",
+      "annotations": [
+        {
+          "id": "contour_1785209535724",
+          "role": "object_outer",
+          "points_px": [
+            [
+              2922.113,
+              1894.118
+            ],
+            [
+              2778.461,
+              1947.924
+            ],
+            [
+              2679.518,
+              2144.814
+            ],
+            [
+              2750.065,
+              2323.712
+            ],
+            [
+              2860.86,
+              2374.249
+            ],
+            [
+              2953.578,
+              2394.032
+            ],
+            [
+              3052.037,
+              2371.577
+            ],
+            [
+              3118.548,
+              2342.415
+            ],
+            [
+              3157.261,
+              2278.888
+            ],
+            [
+              3179.432,
+              2211.723
+            ],
+            [
+              3179.403,
+              2136.941
+            ],
+            [
+              3189.295,
+              2040.954
+            ],
+            [
+              3146.659,
+              1973.761
+            ],
+            [
+              3103.171,
+              1940.278
+            ],
+            [
+              3053.885,
+              1911.087
+            ],
+            [
+              2999.368,
+              1897.614
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/棕色样品瓶盖-俯视.jpeg",
+      "id": "top",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.24485139685046392,
+        "reprojection_max_mm": 0.3999214071911025
+      },
+      "image": "images/top.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    }
+  ],
+  "workflow": "manual_contour_transparent_parametric",
+  "capture_mode": "legacy_compatible",
+  "status": "annotation_complete",
+  "annotation_mode": "manual_only"
+}

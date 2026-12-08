@@ -1,0 +1,20 @@
+skills:
+  open_screw_cap:
+    description: Open a screw cap by rotating it around its cap axis.
+    owner: arm
+    target:
+      roles_any: [closure, liquid_container]
+    execution:
+      action_template: twist_control
+    teaching:
+      required: true
+      phases:
+        - twist_approach_pose
+        - twist_pose
+        - twist_retract_pose
+    args:
+      angle_deg:
+        type: number
+        required: false
+    default_args:
+      angle_deg: 90

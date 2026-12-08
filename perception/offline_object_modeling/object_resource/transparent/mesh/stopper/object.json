@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "object_name": "stopper_20260728",
+  "template": "stopper",
+  "template_title": "试管塞",
+  "units": "millimetres",
+  "coordinate_frame": "object_canonical",
+  "dimensions_mm": {
+    "top_diameter": 15.909,
+    "bottom_diameter": 13.152,
+    "height": 32.338
+  },
+  "task_geometry": {
+    "support_plane": {
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "symmetry": "continuous_z",
+    "openings": [],
+    "stopper": {
+      "material": "rubber_or_polymer"
+    }
+  },
+  "assets": {
+    "mesh": "object_mesh.ply",
+    "collision_mesh": "object_collision.ply",
+    "registration_point_cloud": "object_registration.ply",
+    "object_frame": "object_frame.json"
+  },
+  "metadata": {
+    "measurement_workflow": "manual_joint_3d_silhouettes",
+    "assisted_session": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/labelled_outline/stopper"
+  }
+}

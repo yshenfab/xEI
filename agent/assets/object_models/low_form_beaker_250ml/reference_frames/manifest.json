@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "object_name": "low_form_beaker_250ml",
+  "prompt_source": "reviewed_modeling_keyframes",
+  "preserve_modeling_context": true,
+  "references": [
+    {
+      "view_id": "profile",
+      "path": "profile.jpg",
+      "visual_prompt_bbox_xyxy": [
+        224.08963585434174,
+        362.833837535014,
+        696.5797198879552,
+        862.0318207282913
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/不带柄烧杯-俯视.HEIC",
+      "source_view_title": "不带柄烧杯-俯视",
+      "width": 960,
+      "height": 1280
+    },
+    {
+      "view_id": "front",
+      "path": "front.jpg",
+      "visual_prompt_bbox_xyxy": [
+        517.5267226890757,
+        260.0,
+        706.2500840336135,
+        514.5620168067228
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/不带柄烧杯-侧视.HEIC",
+      "source_view_title": "不带柄烧杯-侧视",
+      "width": 1280,
+      "height": 960
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "file_stem": "modeling_mat_a4_transparent_light",
+  "page_size": "A4",
+  "theme": "light",
+  "layout": "transparent",
+  "width_mm": 297.0,
+  "height_mm": 210.0,
+  "coordinate_origin": "object_area_center",
+  "object_area": {
+    "x_mm": 83.5,
+    "y_mm": 60.0,
+    "width_mm": 130.0,
+    "height_mm": 90.0
+  },
+  "tags": [
+    {
+      "id": 0,
+      "name": "top_left",
+      "family": "tag36h11",
+      "marker_x_mm": 18.0,
+      "marker_y_mm": 18.0,
+      "marker_size_mm": 30.0,
+      "center_x_mm": 33.0,
+      "center_y_mm": 33.0
+    },
+    {
+      "id": 1,
+      "name": "top_right",
+      "family": "tag36h11",
+      "marker_x_mm": 249.0,
+      "marker_y_mm": 18.0,
+      "marker_size_mm": 30.0,
+      "center_x_mm": 264.0,
+      "center_y_mm": 33.0
+    },
+    {
+      "id": 2,
+      "name": "bottom_right",
+      "family": "tag36h11",
+      "marker_x_mm": 249.0,
+      "marker_y_mm": 162.0,
+      "marker_size_mm": 30.0,
+      "center_x_mm": 264.0,
+      "center_y_mm": 177.0
+    },
+    {
+      "id": 3,
+      "name": "bottom_left",
+      "family": "tag36h11",
+      "marker_x_mm": 18.0,
+      "marker_y_mm": 162.0,
+      "marker_size_mm": 30.0,
+      "center_x_mm": 33.0,
+      "center_y_mm": 177.0
+    }
+  ],
+  "print_instructions": [
+    "Print at 100 percent scale.",
+    "Disable fit-to-page scaling.",
+    "Verify the printed scale bar length with a ruler."
+  ],
+  "transparent_sensing": {
+    "background_reference_required": true,
+    "pattern": {
+      "style": "aperiodic_multiscale_grayscale_v1",
+      "seed": 20262014,
+      "nominal_feature_spacing_mm": 4.5,
+      "nominal_feature_size_mm": [
+        0.9,
+        4.8
+      ],
+      "feature_count": 2447,
+      "region": {
+        "x_mm": 0.0,
+        "y_mm": 0.0,
+        "width_mm": 297.0,
+        "height_mm": 210.0
+      }
+    },
+    "recommended_atlas_pixels_per_mm": 3.0,
+    "capture": [
+      "Lock exposure, white balance, and focus before both recordings.",
+      "Record the empty mat first, then place the object without moving the mat or lights.",
+      "Keep the complete object projection over the textured mat whenever possible."
+    ]
+  }
+}

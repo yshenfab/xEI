@@ -1,0 +1,22 @@
+# Generic SV630N linear-slide motion command.
+#
+# command:
+#   move_abs - move to target_mm
+#   move_rel - move by delta_mm
+#   home     - run homing
+string command
+float64 target_mm
+float64 delta_mm
+float64 velocity_mm_s
+float64 acceleration_mm_s2
+float64 deceleration_mm_s2
+float64 timeout_s
+---
+bool success
+string message
+float64 position_mm
+---
+float64 position_mm
+float64 target_mm
+bool moving
+string status

@@ -1,0 +1,197 @@
+{
+  "review": {
+    "completed": true,
+    "approved_view_count": 1,
+    "total_view_count": 1
+  },
+  "schema_version": 1,
+  "object_name": "test_tube_20260728",
+  "template": "test_tube",
+  "mat_manifest": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/modeling_mat/modeling_mat_a4_transparent_dark_manifest.json",
+  "annotation_roles": [
+    "body_outer",
+    "bulb_outer",
+    "collar_outer",
+    "handle_inner",
+    "handle_outer",
+    "hole",
+    "object_outer",
+    "tip_outer",
+    "tube_outer"
+  ],
+  "views": [
+    {
+      "image_to_mat_homography": [
+        [
+          -0.000347566561,
+          -0.056575948493,
+          163.992726902445
+        ],
+        [
+          0.056984969073,
+          -0.000115568995,
+          -118.668366844632
+        ],
+        [
+          -1.954503e-06,
+          -1.70319e-06,
+          1.0
+        ]
+      ],
+      "view_order": 0,
+      "approved": true,
+      "image_size_px": [
+        4284,
+        5712
+      ],
+      "source_image_sha256": "da491a68fd93993602611de581ed8972442bd677b6986a681743ce2b44062232",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2141.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2855.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          4284,
+          5712
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          0.011102384062,
+          -0.001063226982,
+          -1.573910308978
+        ],
+        "world_to_camera_tvec_mm": [
+          -3.040333146,
+          1.706659889,
+          226.56628117
+        ],
+        "camera_center_mat_mm": [
+          3.147294,
+          1.293927,
+          -226.567554
+        ],
+        "pnp_reprojection_rms_px": 10.424417238589616,
+        "pnp_reprojection_max_px": 14.728045189053006
+      },
+      "plane": "horizontal",
+      "perspective": {},
+      "role": "axisymmetric_profile",
+      "title": "试管-俯视（横放侧轮廓）",
+      "annotations": [
+        {
+          "id": "contour_1785209689103",
+          "role": "object_outer",
+          "points_px": [
+            [
+              2005.567,
+              1575.572
+            ],
+            [
+              1895.035,
+              1606.547
+            ],
+            [
+              1847.837,
+              1708.616
+            ],
+            [
+              1829.845,
+              1878.262
+            ],
+            [
+              1842.401,
+              3290.136
+            ],
+            [
+              1852.677,
+              4336.495
+            ],
+            [
+              1942.531,
+              4388.489
+            ],
+            [
+              2004.437,
+              4391.793
+            ],
+            [
+              2050.995,
+              4369.921
+            ],
+            [
+              2090.902,
+              4356.448
+            ],
+            [
+              2107.529,
+              4329.567
+            ],
+            [
+              2122.132,
+              2841.76
+            ],
+            [
+              2124.498,
+              1935.799
+            ],
+            [
+              2127.76,
+              1658.455
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/试管-俯视.jpeg",
+      "id": "profile",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.2896242757685449,
+        "reprojection_max_mm": 0.46713154807626045
+      },
+      "image": "images/profile.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    }
+  ],
+  "workflow": "manual_contour_transparent_parametric",
+  "capture_mode": "legacy_compatible",
+  "status": "annotation_complete",
+  "annotation_mode": "manual_only"
+}

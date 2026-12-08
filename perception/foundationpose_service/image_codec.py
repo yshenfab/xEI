@@ -9,6 +9,23 @@ from typing import Any
 ARRAY_ENCODING = "npy.zlib.base64"
 
 
+def encode_array(array: Any) -> dict[str, Any]:
+    try:
+        import numpy as np
+    except ImportError as exc:  # pragma: no cover - service runtime requires numpy
+        raise RuntimeError("RGB-D array encoding requires numpy") from exc
+    value = np.asarray(array)
+    buffer = io.BytesIO()
+    np.save(buffer, value, allow_pickle=False)
+    compressed = zlib.compress(buffer.getvalue())
+    return {
+        "encoding": ARRAY_ENCODING,
+        "dtype": str(value.dtype),
+        "shape": list(value.shape),
+        "data": base64.b64encode(compressed).decode("ascii"),
+    }
+
+
 def decode_array(payload: dict[str, Any]):
     if payload.get("encoding") != ARRAY_ENCODING:
         raise ValueError(f"unsupported array encoding: {payload.get('encoding')}")
@@ -24,4 +41,3 @@ def decode_array(payload: dict[str, Any]):
     if expected_shape is not None and list(array.shape) != list(expected_shape):
         raise ValueError(f"array shape mismatch: decoded={list(array.shape)} expected={expected_shape}")
     return array
-

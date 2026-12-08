@@ -8,32 +8,112 @@
     "camera_frame": "camera_color_optical_frame",
     "output_frame": "robot_base"
   },
+  "grounding": {
+    "enabled": true,
+    "backend": "yoloe",
+    "base_url": "http://127.0.0.1:8089",
+    "detect_endpoint": "/detect",
+    "timeout_s": 15.0
+  },
   "foundationpose": {
     "repo_path": "/home/openei/foundationpose/FoundationPose",
     "weights_root": "/home/openei/foundationpose/models/weights",
     "object_mesh_root": "/home/openei/foundationpose/object_meshes",
     "device": "cuda",
     "refine_iterations": 5,
-    "score_threshold": 0.5,
-    "default_depth_scale": 0.001,
+    "enable_tracking": true,
+    "score_threshold": 0.7,
+    "default_depth_scale_m_per_unit": 0.001,
     "mask_strategy": "depth_foreground",
-    "require_masks": false,
-    "min_depth_m": 0.05,
-    "max_depth_m": 1.5,
-    "camera_to_output_pose": null
+    "require_masks": true,
+    "min_depth_mm": 50.0,
+    "max_depth_mm": 1500.0,
+    "camera_to_output_pose": null,
+    "quality": {
+      "accept_threshold": 0.7,
+      "unknown_detection_confidence": 0.5,
+      "silhouette_weight": 0.5,
+      "depth_weight": 0.3,
+      "temporal_weight": 0.2,
+      "depth_error_floor_m": 0.005,
+      "depth_error_fraction_of_diameter": 0.05,
+      "temporal_translation_floor_m": 0.003,
+      "temporal_translation_fraction_of_diameter": 0.05,
+      "temporal_rotation_tolerance_deg": 15.0
+    }
   },
   "objects": [
     {
-      "name": "mug",
-      "mesh_path": "mug/mug.obj",
-      "skills": ["pick", "grasp_handle", "grasp_body", "place", "transfer", "pour", "pour_bottle"],
-      "roles": ["movable", "liquid_container", "cup_like"]
+      "name": "test_tube_15x150_silicone_stopper",
+      "mesh_path": "test_tube_15x150_silicone_stopper/object_mesh.ply",
+      "mesh_transform_path": "test_tube_15x150_silicone_stopper/object_frame.json",
+      "reference_manifest_path": "test_tube_15x150_silicone_stopper/reference_frames/manifest.json",
+      "skills": ["pick_up_object", "move_object", "transfer_liquid"],
+      "roles": ["movable", "liquid_container", "reaction_vessel", "insert_target", "sample_container"],
+      "metadata": {"depth_reliability": 0.2, "orientation_reliability": 0.5}
     },
     {
-      "name": "sample_bottle",
-      "mesh_path": "sample_bottle/sample_bottle.obj",
-      "skills": ["pick", "grasp_body", "place", "transfer", "pour", "pour_bottle", "dispense_liquid", "clean_bottle", "twist"],
-      "roles": ["movable", "liquid_container", "reaction_vessel", "insert_target", "place_target"]
+      "name": "test_tube_silicone_stopper_15mm",
+      "mesh_path": "test_tube_silicone_stopper_15mm/object_mesh.ply",
+      "mesh_transform_path": "test_tube_silicone_stopper_15mm/object_frame.json",
+      "reference_manifest_path": "test_tube_silicone_stopper_15mm/reference_frames/manifest.json",
+      "skills": ["pick_up_object", "move_object"],
+      "roles": ["movable", "closure", "insert_target"],
+      "metadata": {"depth_reliability": 0.9, "orientation_reliability": 0.5}
+    },
+    {
+      "name": "amber_sample_vial_50ml",
+      "mesh_path": "amber_sample_vial_50ml/object_mesh.ply",
+      "mesh_transform_path": "amber_sample_vial_50ml/object_frame.json",
+      "reference_manifest_path": "amber_sample_vial_50ml/reference_frames/manifest.json",
+      "skills": ["pick_up_object", "move_object", "transfer_liquid", "twist_control"],
+      "roles": ["movable", "liquid_container", "liquid_source", "reaction_vessel", "insert_target", "sample_container", "configurable", "closure"],
+      "metadata": {"depth_reliability": 0.4, "orientation_reliability": 0.8}
+    },
+    {
+      "name": "amber_sample_vial_cap_50ml",
+      "mesh_path": "amber_sample_vial_cap_50ml/object_mesh.ply",
+      "mesh_transform_path": "amber_sample_vial_cap_50ml/object_frame.json",
+      "reference_manifest_path": "amber_sample_vial_cap_50ml/reference_frames/manifest.json",
+      "skills": ["pick_up_object", "move_object", "twist_control"],
+      "roles": ["movable", "closure"],
+      "metadata": {"depth_reliability": 0.9, "orientation_reliability": 0.5}
+    },
+    {
+      "name": "dropper_bottle_125ml",
+      "mesh_path": "dropper_bottle_125ml/object_mesh.ply",
+      "mesh_transform_path": "dropper_bottle_125ml/object_frame.json",
+      "reference_manifest_path": "dropper_bottle_125ml/reference_frames/manifest.json",
+      "skills": ["pick_up_object", "move_object", "transfer_liquid"],
+      "roles": ["movable", "liquid_container", "liquid_source", "liquid_dispenser", "dropper"],
+      "metadata": {"depth_reliability": 0.4, "orientation_reliability": 0.8}
+    },
+    {
+      "name": "dropper_125ml_red_bulb",
+      "mesh_path": "dropper_125ml_red_bulb/object_mesh.ply",
+      "mesh_transform_path": "dropper_125ml_red_bulb/object_frame.json",
+      "reference_manifest_path": "dropper_125ml_red_bulb/reference_frames/manifest.json",
+      "skills": ["pick_up_object", "move_object", "transfer_liquid"],
+      "roles": ["movable", "liquid_dispenser", "dropper", "closure"],
+      "metadata": {"depth_reliability": 0.8, "orientation_reliability": 0.8}
+    },
+    {
+      "name": "low_form_beaker_250ml",
+      "mesh_path": "low_form_beaker_250ml/object_mesh.ply",
+      "mesh_transform_path": "low_form_beaker_250ml/object_frame.json",
+      "reference_manifest_path": "low_form_beaker_250ml/reference_frames/manifest.json",
+      "skills": ["pick_up_object", "move_object", "transfer_liquid"],
+      "roles": ["movable", "liquid_container", "reaction_vessel", "insert_target", "place_target", "cleaning_solution", "rinse_source"],
+      "metadata": {"depth_reliability": 0.1, "orientation_reliability": 0.6}
+    },
+    {
+      "name": "handled_beaker_250ml",
+      "mesh_path": "handled_beaker_250ml/object_mesh.ply",
+      "mesh_transform_path": "handled_beaker_250ml/object_frame.json",
+      "reference_manifest_path": "handled_beaker_250ml/reference_frames/manifest.json",
+      "skills": ["pick_up_object", "move_object", "transfer_liquid"],
+      "roles": ["movable", "liquid_container", "reaction_vessel", "insert_target", "place_target", "cup_like", "waste_container", "dump_target"],
+      "metadata": {"depth_reliability": 0.1, "orientation_reliability": 0.8}
     }
   ],
   "mock_objects": []

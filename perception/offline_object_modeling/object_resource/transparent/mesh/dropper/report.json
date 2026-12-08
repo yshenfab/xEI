@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "status": "complete_parametric",
+  "backend": "assisted_parametric",
+  "object_name": "dropper_20260728",
+  "template": "rubber_bulb_dropper",
+  "source_spec": "generated_from_manual_contours",
+  "unit": "millimetre",
+  "coordinate_frame": "object_canonical",
+  "dimensions_mm": {
+    "tip_diameter": 1.8,
+    "tube_diameter": 7.133,
+    "tube_length": 81.339,
+    "collar_diameter": 16.913,
+    "collar_length": 13.258,
+    "bulb_diameter": 17.517,
+    "bulb_length": 45.214
+  },
+  "mesh_resolution": {
+    "radial_segments": 96,
+    "profile_samples": 8,
+    "curve_samples": 48,
+    "sweep_segments": 32
+  },
+  "mesh_quality": {
+    "vertices": 6242,
+    "faces": 12480,
+    "bbox_min": [
+      -8.758500099182129,
+      -8.758500099182129,
+      0.0
+    ],
+    "bbox_max": [
+      8.758500099182129,
+      8.758500099182129,
+      139.81100463867188
+    ],
+    "bbox_size": [
+      17.517000198364258,
+      17.517000198364258,
+      139.81100463867188
+    ],
+    "has_color": false,
+    "connected_components": 1,
+    "component_face_counts": [
+      12480
+    ],
+    "largest_component_face_ratio": 1.0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "surface_area_mm2": 4764.481332456748
+  },
+  "expected_boundary_loops": 0,
+  "actual_boundary_loops": 0,
+  "expected_connected_components": 1,
+  "orientation": {
+    "faces_flipped": 0,
+    "components_oriented": 1,
+    "global_volume_flip": false,
+    "signed_volume_mm3_before_global_flip": 13883.921541305011
+  },
+  "collision_orientation": {
+    "faces_flipped": 0,
+    "components_oriented": 1,
+    "global_volume_flip": false,
+    "signed_volume_mm3_before_global_flip": 13781.450064980303
+  },
+  "notes": [],
+  "quality": {
+    "status": "warning",
+    "issues": [
+      "joint_silhouette_fit_residual_warning"
+    ],
+    "automatic_install_allowed": false
+  },
+  "outputs": {
+    "object_mesh": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/dropper/object_mesh.ply",
+    "object_collision": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/dropper/object_collision.ply",
+    "object_clean": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/dropper/object_clean.ply",
+    "object_registration": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/dropper/object_registration.ply",
+    "object_frame": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/dropper/object_frame.json",
+    "object_metadata": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/dropper/object.json"
+  },
+  "assisted_measurement": {
+    "session": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/labelled_outline/dropper",
+    "annotation_mode": "manual_only",
+    "reviewed_view_count": 1,
+    "measurement": {
+      "views": [
+        {
+          "view_id": "profile",
+          "role": "axisymmetric_profile",
+          "perspective_correction": {
+            "method": "camera_ray_metric_plane_intersection",
+            "plane": "horizontal",
+            "coordinate_source": "self_consistent_lying_profile_radius",
+            "camera_group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+            "camera_center_mat_mm": [
+              -2.277839,
+              10.59659,
+              -228.895132
+            ],
+            "pnp_reprojection_rms_px": 9.90620976552181,
+            "plane_recovery": {
+              "object_plane_offset_mm": 8.769256072249878,
+              "signed_object_plane_z_mm": -8.769256072249878,
+              "board_plane_apparent_diameter_mm": 18.23720194402093,
+              "self_consistent_physical_diameter_mm": 17.538512144499755
+            },
+            "contour_smoothing": [
+              {
+                "contour_id": "contour_1785209561743",
+                "role": "object_outer",
+                "method": "closed_arc_length_gaussian",
+                "input_point_count": 43,
+                "measurement_point_count": 861,
+                "sigma_mm": 0.425199,
+                "extent_preservation": "principal_axes"
+              }
+            ],
+            "applied": true
+          },
+          "profile": {
+            "major_extent_mm": 141.7330131044322,
+            "minor_extent_mm": 20.30348771796041,
+            "robust_body_width_mm": 17.516817825149587
+          }
+        }
+      ],
+      "joint_fit": {
+        "method": "joint_3d_template_silhouette_inverse_rendering",
+        "status": "success",
+        "shared_dimension_fields": [
+          "tube_diameter",
+          "tube_length",
+          "collar_diameter",
+          "collar_length",
+          "bulb_diameter",
+          "bulb_length"
+        ],
+        "independent_pose_per_view": true,
+        "contact_constraints": {
+          "horizontal_top": "template_base_on_mat_plane",
+          "horizontal_profile": "radial_envelope_tangent_to_mat_plane",
+          "vertical": "template_base_on_detected_mat_floor"
+        },
+        "initial_objective": 0.08765572,
+        "final_objective": 0.06908517,
+        "objective_improvement_ratio": 0.21185773,
+        "evaluations": 79,
+        "fit_image_long_edge_px": 720,
+        "median_silhouette_iou": 0.696551,
+        "median_p95_boundary_distance_px": 83.3398,
+        "views": [
+          {
+            "view_id": "profile",
+            "role": "axisymmetric_profile",
+            "plane": "horizontal",
+            "independent_object_pose": {
+              "x_mm": 3.127502,
+              "y_mm": -2.656962,
+              "yaw_deg": -177.549815
+            },
+            "mean_forward_boundary_distance_px": 27.3327,
+            "mean_reverse_boundary_distance_px": 26.6625,
+            "p95_boundary_distance_px": 83.3398,
+            "silhouette_iou": 0.696551,
+            "normalized_score": 0.06908517
+          }
+        ]
+      },
+      "dimension_sources": {
+        "tip_diameter": "template_example_default",
+        "tube_diameter": "joint_3d_multiview_silhouette_fit",
+        "tube_length": "joint_3d_multiview_silhouette_fit",
+        "collar_diameter": "joint_3d_multiview_silhouette_fit",
+        "collar_length": "joint_3d_multiview_silhouette_fit",
+        "bulb_diameter": "joint_3d_multiview_silhouette_fit",
+        "bulb_length": "joint_3d_multiview_silhouette_fit"
+      },
+      "measured_core_fields": [
+        "tube_diameter",
+        "tube_length",
+        "collar_diameter",
+        "collar_length",
+        "bulb_diameter",
+        "bulb_length"
+      ],
+      "defaulted_core_fields": []
+    },
+    "max_calibration_reprojection_rms_mm": 0.2738914503865161,
+    "camera_geometry": {
+      "enabled_view_count": 1,
+      "sparse_estimate_view_count": 0,
+      "max_pnp_reprojection_rms_px": 9.90620976552181,
+      "fallback_view_ids": []
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "object_name": "dropper_bottle_20260728",
+  "template": "reagent_bottle",
+  "template_title": "试剂瓶/培养基瓶",
+  "units": "millimetres",
+  "coordinate_frame": "object_canonical",
+  "dimensions_mm": {
+    "body_diameter": 57.043,
+    "body_height": 74.251,
+    "neck_diameter": 25.955,
+    "neck_height": 41.084,
+    "bottom_fillet": 5.0,
+    "wall_thickness": 2.0
+  },
+  "task_geometry": {
+    "support_plane": {
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "symmetry": "continuous_z",
+    "openings": [
+      {
+        "name": "neck",
+        "center_mm": [
+          0.0,
+          0.0,
+          115.33500000000001
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "usable_radius_mm": 10.9775
+      }
+    ],
+    "interior": {
+      "max_insertion_depth_mm": 108.33500000000001
+    }
+  },
+  "assets": {
+    "mesh": "object_mesh.ply",
+    "collision_mesh": "object_collision.ply",
+    "registration_point_cloud": "object_registration.ply",
+    "object_frame": "object_frame.json"
+  },
+  "metadata": {
+    "measurement_workflow": "manual_joint_3d_silhouettes",
+    "assisted_session": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/labelled_outline/dropper_bottle"
+  }
+}

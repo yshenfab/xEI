@@ -38,6 +38,7 @@ class RGBDRequest:
     camera_info: CameraInfo
     timestamp: float | None = None
     masks: dict[str, Any] = field(default_factory=dict)
+    detection_metadata: dict[str, dict[str, Any]] = field(default_factory=dict)
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "RGBDRequest":
@@ -49,6 +50,11 @@ class RGBDRequest:
             masks={
                 str(name): decode_array(mask_payload)
                 for name, mask_payload in dict(data.get("masks", {})).items()
+            },
+            detection_metadata={
+                str(name): dict(metadata)
+                for name, metadata in dict(data.get("detection_metadata", {})).items()
+                if isinstance(metadata, dict)
             },
         )
 

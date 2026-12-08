@@ -13,6 +13,10 @@ from .schemas import EstimateRequest
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parent / "config" / "service.example.json"
 
 
+class ReusableThreadingHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+
+
 def load_config(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -41,7 +45,9 @@ def make_handler(runner):
                 payload = json.loads(body or "{}")
                 estimate_request = EstimateRequest.from_dict(payload)
                 objects = runner.estimate(estimate_request)
-                self._write_json(200, {"objects": [item.to_dict() for item in objects]})
+                self._write_json(
+                    200, {"ok": True, "objects": [item.to_dict() for item in objects]}
+                )
             except FoundationPoseUnavailable as exc:
                 self._write_json(503, {"ok": False, "error": str(exc)})
             except Exception as exc:  # pragma: no cover - defensive HTTP boundary
@@ -69,7 +75,10 @@ def main() -> int:
 
     config = load_config(Path(args.config).expanduser())
     runner = MockFoundationPoseRunner(config) if args.mock else FoundationPoseRunner(config)
-    server = ThreadingHTTPServer((config.get("host", "0.0.0.0"), int(config.get("port", 8088))), make_handler(runner))
+    server = ReusableThreadingHTTPServer(
+        (config.get("host", "0.0.0.0"), int(config.get("port", 8088))),
+        make_handler(runner),
+    )
     print(f"FoundationPose service listening on http://{config.get('host', '0.0.0.0')}:{config.get('port', 8088)}")
     server.serve_forever()
     return 0

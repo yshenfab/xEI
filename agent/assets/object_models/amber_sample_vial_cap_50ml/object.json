@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "object_name": "amber_vial_cap_20260728",
+  "template": "screw_cap",
+  "template_title": "螺旋瓶盖",
+  "units": "millimetres",
+  "coordinate_frame": "object_canonical",
+  "dimensions_mm": {
+    "outer_diameter": 26.31,
+    "height": 14.943,
+    "inner_diameter": 23.0
+  },
+  "task_geometry": {
+    "support_plane": {
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "symmetry": "continuous_z",
+    "openings": [],
+    "cap": {
+      "inner_diameter_mm": 23.0,
+      "threaded": true
+    }
+  },
+  "assets": {
+    "mesh": "object_mesh.ply",
+    "collision_mesh": "object_collision.ply",
+    "registration_point_cloud": "object_registration.ply",
+    "object_frame": "object_frame.json"
+  },
+  "metadata": {
+    "measurement_workflow": "manual_joint_3d_silhouettes",
+    "assisted_session": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/labelled_outline/amber_vial_cap"
+  }
+}

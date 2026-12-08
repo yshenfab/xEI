@@ -11,3 +11,14 @@ The project is designed for laboratory tasks where a robot needs to locate task-
 ## Pipeline
 
 ![Representation pipeline](fig/pipeline.png)
+
+## Citation
+
+```bibtex
+@article{shen2026openarm,
+  author = {Shen, Yang and Cheng, Chonghao and Zhao, Ziyi and Zhu, Jialuo and Yi, Zhenyi and Zhao, Qi and Yang, Jian and Shi, Yuhui and Lin, Chin-Teng},
+  title = {Representation Handoffs for {OpenArm}-Based Laboratory Mobile Manipulation},
+  journaltitle = {Robotics: Science and Systems (RSS) Workshop: From Perception to Action},
+  year = {2026},
+}
+```

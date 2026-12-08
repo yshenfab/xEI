@@ -1,0 +1,313 @@
+{
+  "review": {
+    "completed": true,
+    "approved_view_count": 1,
+    "total_view_count": 1
+  },
+  "schema_version": 1,
+  "object_name": "dropper_20260728",
+  "template": "rubber_bulb_dropper",
+  "mat_manifest": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/modeling_mat/modeling_mat_a4_transparent_dark_manifest.json",
+  "annotation_roles": [
+    "body_outer",
+    "bulb_outer",
+    "collar_outer",
+    "handle_inner",
+    "handle_outer",
+    "hole",
+    "object_outer",
+    "tip_outer",
+    "tube_outer"
+  ],
+  "views": [
+    {
+      "image_to_mat_homography": [
+        [
+          -0.000677470784,
+          -0.058278054199,
+          165.685950390032
+        ],
+        [
+          0.058722392638,
+          -0.00041986671,
+          -118.307473003303
+        ],
+        [
+          4.701962e-06,
+          4.4891e-08,
+          1.0
+        ]
+      ],
+      "view_order": 0,
+      "approved": true,
+      "image_size_px": [
+        4284,
+        5712
+      ],
+      "source_image_sha256": "6d8372321c9e6357a47875b429951b4a05dd244d0406de04a85ac9705cb9debd",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2141.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2855.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          4284,
+          5712
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          -0.015528366838,
+          0.014824807708,
+          -1.579119470009
+        ],
+        "world_to_camera_tvec_mm": [
+          -6.195219772,
+          -2.105064081,
+          229.058170744
+        ],
+        "camera_center_mat_mm": [
+          -2.277839,
+          10.59659,
+          -228.895132
+        ],
+        "pnp_reprojection_rms_px": 9.90620976552181,
+        "pnp_reprojection_max_px": 14.322293582038549
+      },
+      "plane": "horizontal",
+      "perspective": {},
+      "role": "axisymmetric_profile",
+      "title": "胶头滴管-俯视（横放侧轮廓）",
+      "annotations": [
+        {
+          "id": "contour_1785209561743",
+          "role": "object_outer",
+          "points_px": [
+            [
+              2050.334,
+              1514.625
+            ],
+            [
+              2000.92,
+              1521.254
+            ],
+            [
+              2000.877,
+              1554.51
+            ],
+            [
+              1966.044,
+              2042.174
+            ],
+            [
+              1953.53,
+              2320.392
+            ],
+            [
+              1940.974,
+              2427.3
+            ],
+            [
+              1901.665,
+              2496.839
+            ],
+            [
+              1866.405,
+              2577.441
+            ],
+            [
+              1857.217,
+              2657.639
+            ],
+            [
+              1856.087,
+              2743.037
+            ],
+            [
+              1838.479,
+              2785.971
+            ],
+            [
+              1811.576,
+              2829.204
+            ],
+            [
+              1789.704,
+              3140.805
+            ],
+            [
+              1880.709,
+              3257.86
+            ],
+            [
+              1846.153,
+              3299.963
+            ],
+            [
+              1839.246,
+              3379.521
+            ],
+            [
+              1845.151,
+              3411.263
+            ],
+            [
+              1852.634,
+              3464.536
+            ],
+            [
+              1839.587,
+              3649.83
+            ],
+            [
+              1851.12,
+              3702.335
+            ],
+            [
+              1832.894,
+              3891.274
+            ],
+            [
+              1865.297,
+              4021.675
+            ],
+            [
+              1915.905,
+              4059.364
+            ],
+            [
+              1974.784,
+              4060.665
+            ],
+            [
+              2011.365,
+              4042.14
+            ],
+            [
+              2066.237,
+              3996.733
+            ],
+            [
+              2082.865,
+              3964.82
+            ],
+            [
+              2077.77,
+              3897.584
+            ],
+            [
+              2081.799,
+              3812.974
+            ],
+            [
+              2053.318,
+              3654.711
+            ],
+            [
+              2068.283,
+              3539.169
+            ],
+            [
+              2073.272,
+              3441.513
+            ],
+            [
+              2083.099,
+              3378.796
+            ],
+            [
+              2084.741,
+              3301.434
+            ],
+            [
+              2079.624,
+              3257.69
+            ],
+            [
+              2126.95,
+              3201.667
+            ],
+            [
+              2153.554,
+              3168.006
+            ],
+            [
+              2156.837,
+              3068.815
+            ],
+            [
+              2158.457,
+              2848.56
+            ],
+            [
+              2148.331,
+              2777.956
+            ],
+            [
+              2109.704,
+              2739.243
+            ],
+            [
+              2108.723,
+              2551.881
+            ],
+            [
+              2054.342,
+              2445.868
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/胶头滴管-俯视.jpeg",
+      "id": "profile",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.2738914503865161,
+        "reprojection_max_mm": 0.4538496234896745
+      },
+      "image": "images/profile.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    }
+  ],
+  "workflow": "manual_contour_transparent_parametric",
+  "capture_mode": "legacy_compatible",
+  "status": "annotation_complete",
+  "annotation_mode": "manual_only"
+}

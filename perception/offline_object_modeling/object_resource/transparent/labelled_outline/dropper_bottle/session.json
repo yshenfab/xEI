@@ -1,0 +1,400 @@
+{
+  "review": {
+    "completed": true,
+    "approved_view_count": 2,
+    "total_view_count": 2
+  },
+  "schema_version": 1,
+  "object_name": "dropper_bottle_20260728",
+  "template": "reagent_bottle",
+  "mat_manifest": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/modeling_mat/modeling_mat_a4_transparent_dark_manifest.json",
+  "annotation_roles": [
+    "body_outer",
+    "bulb_outer",
+    "collar_outer",
+    "handle_inner",
+    "handle_outer",
+    "hole",
+    "object_outer",
+    "tip_outer",
+    "tube_outer"
+  ],
+  "views": [
+    {
+      "image_to_mat_homography": [
+        [
+          0.055391171424,
+          8.5754679e-05,
+          -155.099393690504
+        ],
+        [
+          -0.000292571613,
+          0.055796701574,
+          -120.946653832411
+        ],
+        [
+          -1.61468e-06,
+          3.200391e-06,
+          1.0
+        ]
+      ],
+      "view_order": 0,
+      "approved": true,
+      "image_size_px": [
+        5712,
+        4284
+      ],
+      "source_image_sha256": "067ab2a7140e85d0fcdebd5a170b6cd448c3923a754488f8538fe0d931f1cd0f",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2855.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2141.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          5712,
+          4284
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          -0.012496874905,
+          -0.006381308352,
+          0.004173964929
+        ],
+        "world_to_camera_tvec_mm": [
+          -3.254280193,
+          2.256938522,
+          219.309932895
+        ],
+        "camera_center_mat_mm": [
+          1.850961,
+          0.473316,
+          -219.337367
+        ],
+        "pnp_reprojection_rms_px": 10.75219695425379,
+        "pnp_reprojection_max_px": 15.200990318163951
+      },
+      "plane": "horizontal",
+      "perspective": {},
+      "role": "axisymmetric_profile",
+      "title": "胶头滴管配套样品瓶-侧视",
+      "annotations": [
+        {
+          "id": "contour_1785209617664",
+          "role": "object_outer",
+          "points_px": [
+            [
+              3713.312,
+              1457.418
+            ],
+            [
+              3618.064,
+              1458.186
+            ],
+            [
+              2467.791,
+              1481.095
+            ],
+            [
+              2034.985,
+              1840.54
+            ],
+            [
+              1672.869,
+              1814.049
+            ],
+            [
+              1620.456,
+              1764.876
+            ],
+            [
+              1531.234,
+              1765.786
+            ],
+            [
+              1508.666,
+              1900.258
+            ],
+            [
+              1469.157,
+              2025.264
+            ],
+            [
+              1489.196,
+              2165.052
+            ],
+            [
+              1526.886,
+              2318.112
+            ],
+            [
+              1588.508,
+              2407.675
+            ],
+            [
+              1683.841,
+              2384.993
+            ],
+            [
+              1960.572,
+              2339.373
+            ],
+            [
+              2061.107,
+              2334.911
+            ],
+            [
+              2348.327,
+              2581.457
+            ],
+            [
+              2762.486,
+              2660.048
+            ],
+            [
+              3670.221,
+              2667.665
+            ],
+            [
+              3803.585,
+              2561.39
+            ],
+            [
+              3856.538,
+              2342.67
+            ],
+            [
+              3873.024,
+              1962.534
+            ],
+            [
+              3853.07,
+              1717.494
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/胶头滴管配套样品瓶-侧视.jpeg",
+      "id": "profile",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.3031887128343054,
+        "reprojection_max_mm": 0.46805640193574855
+      },
+      "image": "images/profile.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    },
+    {
+      "image_to_mat_homography": [
+        [
+          0.06163882868,
+          -9.3406192e-05,
+          -172.905852193981
+        ],
+        [
+          -8.8880224e-05,
+          0.063022624352,
+          -136.900020164817
+        ],
+        [
+          6.335573e-06,
+          6.468647e-06,
+          1.0
+        ]
+      ],
+      "view_order": 1,
+      "approved": true,
+      "image_size_px": [
+        5712,
+        4284
+      ],
+      "source_image_sha256": "4575e4be2e369a6f70e907588f7913b69586a577e14fc6a6f06a141a19e9896b",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2855.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2141.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          5712,
+          4284
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          -0.019794899912,
+          -0.008542511259,
+          -0.009291846455
+        ],
+        "world_to_camera_tvec_mm": [
+          -0.170832587,
+          3.610644616,
+          236.672300674
+        ],
+        "camera_center_mat_mm": [
+          -1.839295,
+          1.066902,
+          -236.690352
+        ],
+        "pnp_reprojection_rms_px": 15.211670297765046,
+        "pnp_reprojection_max_px": 28.427833595298377
+      },
+      "plane": "horizontal",
+      "perspective": {},
+      "role": "top",
+      "title": "胶头滴管配套样品瓶-俯视",
+      "annotations": [
+        {
+          "id": "contour_1785209650566",
+          "role": "object_outer",
+          "points_px": [
+            [
+              2885.362,
+              1474.643
+            ],
+            [
+              2505.338,
+              1589.759
+            ],
+            [
+              2301.57,
+              1869.333
+            ],
+            [
+              2240.232,
+              2124.69
+            ],
+            [
+              2267.973,
+              2354.637
+            ],
+            [
+              2300.035,
+              2415.833
+            ],
+            [
+              2474.385,
+              2622.5
+            ],
+            [
+              2794.065,
+              2740.231
+            ],
+            [
+              3008.293,
+              2711.523
+            ],
+            [
+              3233.749,
+              2631.312
+            ],
+            [
+              3384.366,
+              2453.608
+            ],
+            [
+              3477.083,
+              2229.8
+            ],
+            [
+              3461.82,
+              1875.756
+            ],
+            [
+              3318.025,
+              1635.407
+            ],
+            [
+              3118.861,
+              1547.351
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/胶头滴管配套样品瓶-俯视.jpeg",
+      "id": "top",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2
+        ],
+        "used_corner_count": 12,
+        "inlier_corner_count": 9,
+        "reprojection_rms_mm": 1.2461224382665843,
+        "reprojection_max_mm": 3.3097002731903977
+      },
+      "image": "images/top.jpeg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    }
+  ],
+  "workflow": "manual_contour_transparent_parametric",
+  "capture_mode": "legacy_compatible",
+  "status": "annotation_complete",
+  "annotation_mode": "manual_only"
+}

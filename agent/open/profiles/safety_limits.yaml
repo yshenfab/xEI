@@ -1,0 +1,11 @@
+{
+  "workspace": {
+    "x": [0.15, 0.85],
+    "y": [-0.45, 0.45],
+    "z": [0.02, 0.75]
+  },
+  "motion": {
+    "max_relative_translation_m": 0.20,
+    "max_relative_rotation_deg": 135.0
+  }
+}

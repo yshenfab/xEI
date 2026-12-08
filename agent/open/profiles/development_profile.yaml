@@ -1,0 +1,894 @@
+{
+  "enabled": true,
+  "profile_type": "system_development",
+  "description": "Open development profile. Users extend robot-facing objects, planner skills, action bindings, external capabilities, and development-time backend selections here while closed core modules consume this config.",
+  "capabilities": {
+    "world_grounding": {
+      "backend": "foundationpose_service_or_mock_fallback",
+      "registry_overlay": true,
+      "operation_parameter_planner": "deterministic_geometry_v1"
+    },
+    "operation_parameter_planner": {
+      "enabled": true,
+      "backend": "deterministic_geometry_v1",
+      "generates": [
+        "observe",
+        "pick_up_object",
+        "move_object",
+        "place_held_object",
+        "insert_object",
+        "transfer_liquid",
+        "twist_control",
+        "toggle_control",
+        "slide_control",
+        "push_pull_control",
+        "press",
+        "swipe"
+      ]
+    },
+    "planner": {
+      "backend": "llm_only",
+      "skill_source": "development_profile.skills",
+      "recipe_source": "development_profile.recipe_bank"
+    },
+    "runtime": {
+      "skill_runtime": "EmbodiedSkillRuntime",
+      "safety_gate": "RuntimeSafetyGate",
+      "motion_goal_source": "planner_args_plus_operation_parameters"
+    },
+    "executors": {
+      "arm": {
+        "executor": "ControlAuthorityExecutor",
+        "interface": "loopback_authenticated_intent_api"
+      },
+      "slide": {
+        "executor": "RosSlideExecutor",
+        "interface": "ros2_action_service"
+      },
+      "mobile_base": {
+        "executor": "Nav2Executor",
+        "interface": "ros2_action"
+      }
+    },
+    "safety": {
+      "limits_source": "safety_limits_with_usage_override",
+      "enforcement": "RuntimeSafetyGate"
+    }
+  },
+  "skills": {
+    "axis_home": {
+      "description": "Home the linear slide.",
+      "owner": "linear_slide",
+      "target": {
+        "optional": true
+      },
+      "execution": {
+        "action_template": "axis_home"
+      },
+      "teaching": {
+        "required": false
+      },
+      "args": {
+      }
+    },
+    "axis_move_abs": {
+      "description": "Move the linear slide to an absolute position.",
+      "owner": "linear_slide",
+      "target": {
+        "optional": true
+      },
+      "execution": {
+        "action_template": "axis_move_abs"
+      },
+      "teaching": {
+        "required": false
+      },
+      "args": {
+        "position_mm": {
+          "type": "number",
+          "required": true
+        },
+        "velocity_mm_s": {
+          "type": "number",
+          "required": false
+        },
+        "acceleration_mm_s2": {
+          "type": "number",
+          "required": false
+        },
+        "deceleration_mm_s2": {
+          "type": "number",
+          "required": false
+        },
+        "timeout_s": {
+          "type": "number",
+          "required": false
+        }
+      }
+    },
+    "axis_move_rel": {
+      "description": "Move the linear slide by a relative distance.",
+      "owner": "linear_slide",
+      "target": {
+        "optional": true
+      },
+      "execution": {
+        "action_template": "axis_move_rel"
+      },
+      "teaching": {
+        "required": false
+      },
+      "args": {
+        "delta_mm": {
+          "type": "number",
+          "required": true
+        },
+        "velocity_mm_s": {
+          "type": "number",
+          "required": false
+        },
+        "acceleration_mm_s2": {
+          "type": "number",
+          "required": false
+        },
+        "deceleration_mm_s2": {
+          "type": "number",
+          "required": false
+        },
+        "timeout_s": {
+          "type": "number",
+          "required": false
+        }
+      }
+    },
+    "axis_stop": {
+      "description": "Stop the linear slide.",
+      "owner": "linear_slide",
+      "target": {
+        "optional": true
+      },
+      "execution": {
+        "action_template": "axis_stop"
+      },
+      "teaching": {
+        "required": false
+      },
+      "args": {
+      }
+    },
+    "base_move_relative": {
+      "description": "Move the mobile base forward/backward and optionally rotate through Nav2 behaviors.",
+      "owner": "mobile_base",
+      "target": {
+        "optional": true
+      },
+      "execution": {
+        "action_template": "base_move_relative"
+      },
+      "teaching": {
+        "required": false
+      },
+      "args": {
+        "delta_x_m": {
+          "type": "number",
+          "required": false
+        },
+        "delta_yaw_rad": {
+          "type": "number",
+          "required": false
+        },
+        "linear_speed_m_s": {
+          "type": "number",
+          "required": false
+        },
+        "timeout_s": {
+          "type": "number",
+          "required": false
+        }
+      }
+    },
+    "base_stop": {
+      "description": "Stop the mobile base.",
+      "owner": "mobile_base",
+      "target": {
+        "optional": true
+      },
+      "execution": {
+        "action_template": "base_stop"
+      },
+      "teaching": {
+        "required": false
+      },
+      "args": {
+      }
+    },
+    "insert_object": {
+      "description": "Insert one world object or tool into another world object.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "movable",
+          "insert_tool",
+          "tool"
+        ]
+      },
+      "execution": {
+        "action_template": "insert_object"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "insert_approach_pose",
+          "insert_pose",
+          "insert_retract_pose"
+        ]
+      },
+      "args": {
+        "destination": {
+          "type": "object",
+          "required": true,
+          "roles_any": [
+            "insert_target",
+            "reaction_vessel",
+            "liquid_container"
+          ]
+        },
+        "insert_depth_m": {
+          "type": "number",
+          "required": false
+        },
+        "dwell_ms": {
+          "type": "number",
+          "required": false
+        },
+        "leave": {
+          "type": "boolean",
+          "required": false
+        }
+      },
+      "unsupported_requests": [
+        "insertion force, insertion speed, or closed-loop contact thresholds not represented by declared args"
+      ]
+    },
+    "move_object": {
+      "description": "Move a world object so it has the requested spatial relation to a destination or reference object.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "movable"
+        ]
+      },
+      "execution": {
+        "action_template": "move_object"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "pick_approach_pose",
+          "pick_pose",
+          "pick_lift_pose",
+          "place_approach_pose",
+          "place_pose",
+          "place_retreat_pose"
+        ]
+      },
+      "args": {
+        "destination": {
+          "type": "object",
+          "required": true,
+          "roles_any": [
+            "place_target",
+            "surface",
+            "fixture",
+            "tube_holder",
+            "liquid_container",
+            "reaction_vessel",
+            "insert_target"
+          ]
+        },
+        "placement_relation": {
+          "type": "enum",
+          "required": false,
+          "values": [
+            "near",
+            "left_of",
+            "right_of",
+            "in_front_of",
+            "behind",
+            "between",
+            "on_top",
+            "inside",
+            "drop_into",
+            "insert_area"
+          ]
+        },
+        "secondary_reference": {
+          "type": "object",
+          "required": false,
+          "any_world_object": true
+        },
+        "placement_offset_m": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "unsupported_requests": [
+        "exact numeric final pose, path, force, or tolerance requirements not represented by declared args",
+        "named workspace locations that are not represented by a world object or by placement_relation relative to a world object",
+        "moving liquid or loose contents without moving the containing object"
+      ],
+      "internal_process": [
+        "approach",
+        "align",
+        "grasp",
+        "move",
+        "release after stable contact",
+        "retreat"
+      ]
+    },
+    "navigate_to": {
+      "description": "Navigate the mobile base to a world target.",
+      "owner": "mobile_base",
+      "target": {
+        "roles_any": [
+          "navigation_target",
+          "place_target",
+          "surface",
+          "fixture"
+        ]
+      },
+      "execution": {
+        "action_template": "navigate_to"
+      },
+      "teaching": {
+        "required": false
+      },
+      "args": {
+      },
+      "unsupported_requests": [
+        "route, waypoint, clearance, or dynamic obstacle policies not represented by declared args"
+      ]
+    },
+    "observe": {
+      "description": "Create an observation record, image, measurement, scan, or explicit confirmation result.",
+      "owner": "camera",
+      "target": {
+        "optional": true,
+        "any_world_object": true
+      },
+      "execution": {
+        "action_template": "observe"
+      },
+      "teaching": {
+        "required": false
+      },
+      "args": {
+      },
+      "unsupported_requests": [
+        "non-visual chemical analysis or material identification",
+        "world-state changes such as moving, cleaning, dispensing, or actuating objects"
+      ]
+    },
+    "pick_up_object": {
+      "description": "Pick up or hold a world object when holding it is the requested final outcome.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "movable"
+        ]
+      },
+      "execution": {
+        "action_template": "pick_up_object"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "pick_approach_pose",
+          "pick_pose",
+          "pick_lift_pose"
+        ]
+      },
+      "args": {
+      },
+      "unsupported_requests": [
+        "picking multiple independent objects in one skill call",
+        "force-controlled grasp requirements not represented by declared args"
+      ]
+    },
+    "place_held_object": {
+      "description": "Place an object that the robot is already holding at a target destination.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "place_target",
+          "surface",
+          "fixture",
+          "tube_holder",
+          "liquid_container",
+          "reaction_vessel"
+        ]
+      },
+      "execution": {
+        "action_template": "place_held_object"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "place_approach_pose",
+          "place_pose",
+          "place_retreat_pose"
+        ]
+      },
+      "args": {
+        "held": {
+          "type": "object",
+          "required": true,
+          "any_world_object": true
+        },
+        "placement_relation": {
+          "type": "enum",
+          "required": false,
+          "values": [
+            "near",
+            "left_of",
+            "right_of",
+            "in_front_of",
+            "behind",
+            "between",
+            "on_top",
+            "inside",
+            "drop_into",
+            "insert_area"
+          ]
+        },
+        "secondary_reference": {
+          "type": "object",
+          "required": false,
+          "any_world_object": true
+        },
+        "placement_offset_m": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "preconditions": [
+        {
+          "type": "robot_holding",
+          "arg": "held"
+        }
+      ],
+      "unsupported_requests": [
+        "placing an object that robot_state does not show as already held"
+      ]
+    },
+    "press": {
+      "description": "Press, tap, or actuate a world target through contact.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "button",
+          "switch",
+          "screen_target",
+          "touch_target",
+          "actuator",
+          "valve"
+        ]
+      },
+      "execution": {
+        "action_template": "press"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "press_approach_pose",
+          "press_pose",
+          "press_retract_pose"
+        ]
+      },
+      "args": {
+        "press_depth_m": {
+          "type": "number",
+          "required": false
+        },
+        "dwell_ms": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "unsupported_requests": [
+        "force-profiled pressing or pressure control not represented by declared args",
+        "multi-touch input or text entry"
+      ]
+    },
+    "push_pull_control": {
+      "description": "Push or pull a world target along a simple direction.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "configurable",
+          "closure",
+          "actuator",
+          "handle",
+          "drawer"
+        ]
+      },
+      "execution": {
+        "action_template": "push_pull_control"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "push_pull_approach_pose",
+          "push_pull_contact_pose",
+          "push_pull_retract_pose"
+        ]
+      },
+      "args": {
+        "direction": {
+          "type": "enum",
+          "required": true,
+          "values": [
+            "push",
+            "pull"
+          ]
+        },
+        "distance_m": {
+          "type": "number",
+          "required": false
+        },
+        "dwell_ms": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "unsupported_requests": [
+        "force-controlled push/pull, compliant insertion, or feedback-confirmed final state not represented by declared args"
+      ]
+    },
+    "slide_control": {
+      "description": "Slide a control, cover, or interface feature by a directed displacement.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "configurable",
+          "slider",
+          "slide_control",
+          "touch_surface",
+          "interface"
+        ]
+      },
+      "execution": {
+        "action_template": "slide_control"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "slide_start_approach_pose",
+          "slide_start_pose",
+          "slide_end_pose",
+          "slide_release_pose"
+        ]
+      },
+      "args": {
+        "direction": {
+          "type": "enum",
+          "required": false,
+          "values": [
+            "left",
+            "right",
+            "forward",
+            "backward",
+            "up",
+            "down"
+          ]
+        },
+        "displacement_m": {
+          "type": "number",
+          "required": false
+        },
+        "dwell_ms": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "unsupported_requests": [
+        "curved sliding paths, force-controlled sliding, or feedback-confirmed final state not represented by declared args"
+      ]
+    },
+    "stop_navigation": {
+      "description": "Cancel or stop active navigation.",
+      "owner": "mobile_base",
+      "target": {
+        "optional": true
+      },
+      "execution": {
+        "action_template": "stop_navigation"
+      },
+      "teaching": {
+        "required": false
+      },
+      "args": {
+      }
+    },
+    "swipe": {
+      "description": "Perform a swipe gesture on a world surface or interface.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "screen_target",
+          "touch_surface",
+          "interface",
+          "surface"
+        ]
+      },
+      "execution": {
+        "action_template": "swipe"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "swipe_start_approach_pose",
+          "start_pose",
+          "end_pose",
+          "swipe_end_pose",
+          "swipe_release_pose"
+        ]
+      },
+      "args": {
+        "dx_m": {
+          "type": "number",
+          "required": false
+        },
+        "dy_m": {
+          "type": "number",
+          "required": false
+        },
+        "dwell_ms": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "unsupported_requests": [
+        "multi-touch gestures or typed text input",
+        "gesture paths more complex than declared dx_m and dy_m"
+      ]
+    },
+    "toggle_control": {
+      "description": "Toggle a discrete switch, latch, or actuator between two states.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "configurable",
+          "switch",
+          "toggle",
+          "actuator"
+        ]
+      },
+      "execution": {
+        "action_template": "toggle_control"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "toggle_approach_pose",
+          "toggle_pose",
+          "toggle_retract_pose"
+        ]
+      },
+      "args": {
+        "target_state": {
+          "type": "enum",
+          "required": false,
+          "values": [
+            "on",
+            "off",
+            "open",
+            "closed",
+            "locked",
+            "unlocked"
+          ]
+        },
+        "dwell_ms": {
+          "type": "number",
+          "required": false
+        }
+      },
+      "unsupported_requests": [
+        "state verification, force-profiled toggling, or multi-stage switch sequences not represented by declared args"
+      ]
+    },
+    "transfer_liquid": {
+      "description": "Move liquid or contents from one world object into another world object.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "liquid_container",
+          "liquid_source",
+          "liquid_dispenser",
+          "dropper"
+        ]
+      },
+      "execution": {
+        "action_template": "transfer_liquid"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "src_hold_pose",
+          "pour_approach_pose",
+          "pour_pose",
+          "pour_recover_pose"
+        ]
+      },
+      "args": {
+        "destination": {
+          "type": "object",
+          "required": true,
+          "roles_any": [
+            "liquid_container",
+            "reaction_vessel",
+            "waste_container",
+            "dump_target"
+          ]
+        },
+        "angle_deg": {
+          "type": "number",
+          "required": false
+        },
+        "dwell_ms": {
+          "type": "number",
+          "required": false
+        },
+        "return_to_source": {
+          "type": "boolean",
+          "required": false
+        },
+        "transfer_method": {
+          "type": "enum",
+          "required": false,
+          "values": [
+            "pour",
+            "dropwise",
+            "pump",
+            "valve"
+          ]
+        }
+      },
+      "unsupported_requests": [
+        "exact volume, mass, concentration, flow rate, or endpoint-sensed transfer guarantees not represented by declared args",
+        "creating, selecting, or verifying a liquid source that is not present as a world object",
+        "pump or valve transfer when the source object has no actuator channel metadata",
+        "exact drop count or volume guarantee for non-actuated dropper transfer",
+        "mixing or reaction completion guarantees"
+      ],
+      "internal_process": [
+        "approach destination",
+        "align with opening",
+        "tilt or actuate dispenser",
+        "stop dispensing",
+        "return upright",
+        "retreat"
+      ],
+      "domain": "chemistry_lab",
+      "domain_description": "Domain-general skills for chemistry and wet-lab manipulation. They are not tied to a specific current object set."
+    },
+    "twist_control": {
+      "description": "Rotate a world target such as a cap, valve, knob, or rotary closure.",
+      "owner": "arm",
+      "target": {
+        "roles_any": [
+          "configurable",
+          "valve",
+          "closure",
+          "rotary_control"
+        ]
+      },
+      "execution": {
+        "action_template": "twist_control"
+      },
+      "teaching": {
+        "required": true,
+        "phases": [
+          "twist_approach_pose",
+          "twist_pose",
+          "twist_retract_pose"
+        ]
+      },
+      "args": {
+        "angle_deg": {
+          "type": "number",
+          "required": false
+        },
+        "dwell_ms": {
+          "type": "number",
+          "required": false
+        },
+        "target_state": {
+          "type": "enum",
+          "required": false,
+          "values": [
+            "open",
+            "closed",
+            "on",
+            "off",
+            "locked",
+            "unlocked"
+          ]
+        }
+      },
+      "unsupported_requests": [
+        "torque, force, speed, or feedback-confirmed rotation guarantees not represented by declared args"
+      ]
+    }
+  },
+  "recipe_bank": {
+    "bank_schema_version": "0.1",
+    "description": "Recipe templates are reusable sequences of skill calls. Recipes are not canonical skills, are not drag-taught directly, and must be expanded into registered skill calls before runtime execution.",
+    "recipes": {
+      "clean_container": {
+        "description": "Basic rinse-ready container cleaning sequence using existing transfer_liquid skills.",
+        "parameters": {
+          "target": {
+            "type": "object",
+            "required": true,
+            "roles_any": [
+              "liquid_container",
+              "reaction_vessel"
+            ]
+          },
+          "waste": {
+            "type": "object",
+            "required": true,
+            "roles_any": [
+              "waste_container",
+              "dump_target"
+            ]
+          },
+          "cleaning_source": {
+            "type": "object",
+            "required": true,
+            "roles_any": [
+              "cleaning_solution",
+              "rinse_source"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "skill": "transfer_liquid",
+            "owner": "arm",
+            "target": "{target}",
+            "args": {
+              "destination": "{waste}",
+              "transfer_method": "pour"
+            }
+          },
+          {
+            "skill": "transfer_liquid",
+            "owner": "arm",
+            "target": "{cleaning_source}",
+            "args": {
+              "destination": "{target}",
+              "transfer_method": "pour"
+            }
+          },
+          {
+            "skill": "transfer_liquid",
+            "owner": "arm",
+            "target": "{target}",
+            "args": {
+              "destination": "{waste}",
+              "transfer_method": "pour"
+            }
+          }
+        ],
+        "unsupported_requests": [
+          "sterilization, purity verification, chemical assay, or dryness verification",
+          "exact rinse counts, durations, temperatures, or cleaning recipes beyond this sequence"
+        ]
+      }
+    }
+  },
+  "external_capabilities": {
+  }
+}

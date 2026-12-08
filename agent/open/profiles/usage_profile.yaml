@@ -1,0 +1,198 @@
+{
+  "enabled": true,
+  "profile_type": "scene_usage",
+  "description": "Day-to-day object prior overlay. Add scene objects, meshes, skills, roles, and object metadata here. Calibration, ROS topics, IO, safety, perception service, and logging live in their own config files.",
+  "object_registry": {
+    "objects": [
+      {
+        "name": "test_tube_15x150_silicone_stopper",
+        "point_cloud_path": "assets/object_models/test_tube_15x150_silicone_stopper/object_clean.ply",
+        "mesh_path": "assets/object_models/test_tube_15x150_silicone_stopper/object_mesh.ply",
+        "skills": ["pick_up_object", "move_object", "transfer_liquid"],
+        "roles": ["movable", "liquid_container", "reaction_vessel", "insert_target", "sample_container"],
+        "metadata": {
+          "description": "Transparent glass test tube, 15x150 mm, with white silicone stopper; selected pack contains 10 tubes.",
+          "category": "lab_glassware",
+          "material": "glass",
+          "closure": "silicone_stopper",
+          "diameter_mm": 15,
+          "length_mm": 150,
+          "count_per_pack": 10,
+          "selected_variant": "15x150mm_silicone_stopper_10pcs",
+          "object_frame": "test_tube_center",
+          "computed_size": {"x": 0.015, "y": 0.015, "z": 0.150},
+          "size_source": "purchase_screenshot",
+          "model_status": "installed",
+          "reference_manifest_path": "assets/object_models/test_tube_15x150_silicone_stopper/reference_frames/manifest.json",
+          "mesh_represents": "test_tube_body",
+          "detachable_components": ["test_tube_silicone_stopper_15mm"]
+        }
+      },
+      {
+        "name": "test_tube_silicone_stopper_15mm",
+        "point_cloud_path": "assets/object_models/test_tube_silicone_stopper_15mm/object_clean.ply",
+        "mesh_path": "assets/object_models/test_tube_silicone_stopper_15mm/object_mesh.ply",
+        "skills": ["pick_up_object", "move_object"],
+        "roles": ["movable", "closure", "insert_target"],
+        "metadata": {
+          "description": "White silicone stopper for the 15 mm test tube.",
+          "category": "lab_consumable",
+          "material": "silicone",
+          "object_frame": "stopper_center",
+          "computed_size": {"x": 0.015909, "y": 0.015909, "z": 0.032338},
+          "model_status": "installed",
+          "reference_manifest_path": "assets/object_models/test_tube_silicone_stopper_15mm/reference_frames/manifest.json",
+          "component_of": "test_tube_15x150_silicone_stopper"
+        }
+      },
+      {
+        "name": "centrifuge_tube_rack_orange",
+        "point_cloud_path": "assets/object_models/centrifuge_tube_rack_orange.ply",
+        "mesh_path": "assets/object_models/centrifuge_tube_rack_orange.obj",
+        "skills": [],
+        "roles": ["place_target", "surface", "tube_holder", "fixture"],
+        "metadata": {
+          "description": "Orange plastic multi-purpose rack for 10/15/20/50 mL centrifuge tubes.",
+          "category": "lab_rack",
+          "material": "plastic",
+          "color": "orange",
+          "compatible_tube_capacity_ml": [10, 15, 20, 50],
+          "selected_variant": "small_orange_rack_1pc",
+          "object_frame": "centrifuge_tube_rack_center",
+          "computed_size": {"x": 0.220, "y": 0.115, "z": 0.065},
+          "size_source": "estimated_from_product_image",
+          "model_status": "path_reserved"
+        }
+      },
+      {
+        "name": "amber_sample_vial_50ml",
+        "point_cloud_path": "assets/object_models/amber_sample_vial_50ml/object_clean.ply",
+        "mesh_path": "assets/object_models/amber_sample_vial_50ml/object_mesh.ply",
+        "skills": ["pick_up_object", "move_object", "transfer_liquid", "twist_control"],
+        "roles": ["movable", "liquid_container", "liquid_source", "reaction_vessel", "insert_target", "sample_container", "configurable", "closure"],
+        "metadata": {
+          "description": "50 mL amber glass screw-cap sample bottle; selected quantity is 2.",
+          "category": "lab_glassware",
+          "material": "glass",
+          "color": "amber",
+          "capacity_ml": 50,
+          "closure": "screw_cap",
+          "selected_quantity": 2,
+          "selected_variant": "50ml_amber_xilin_bottle",
+          "object_frame": "amber_sample_vial_center",
+          "computed_size": {"x": 0.027, "y": 0.027, "z": 0.108},
+          "size_source": "purchase_screenshot",
+          "model_status": "installed",
+          "reference_manifest_path": "assets/object_models/amber_sample_vial_50ml/reference_frames/manifest.json",
+          "mesh_represents": "vial_body",
+          "detachable_components": ["amber_sample_vial_cap_50ml"]
+        }
+      },
+      {
+        "name": "amber_sample_vial_cap_50ml",
+        "point_cloud_path": "assets/object_models/amber_sample_vial_cap_50ml/object_clean.ply",
+        "mesh_path": "assets/object_models/amber_sample_vial_cap_50ml/object_mesh.ply",
+        "skills": ["pick_up_object", "move_object", "twist_control"],
+        "roles": ["movable", "closure"],
+        "metadata": {
+          "description": "Screw cap for the 50 mL amber sample vial.",
+          "category": "lab_consumable",
+          "material": "plastic",
+          "object_frame": "amber_sample_vial_cap_center",
+          "computed_size": {"x": 0.026310, "y": 0.026310, "z": 0.014943},
+          "model_status": "installed",
+          "reference_manifest_path": "assets/object_models/amber_sample_vial_cap_50ml/reference_frames/manifest.json",
+          "component_of": "amber_sample_vial_50ml"
+        }
+      },
+      {
+        "name": "dropper_bottle_125ml",
+        "point_cloud_path": "assets/object_models/dropper_bottle_125ml/object_clean.ply",
+        "mesh_path": "assets/object_models/dropper_bottle_125ml/object_mesh.ply",
+        "skills": ["pick_up_object", "move_object", "transfer_liquid"],
+        "roles": ["movable", "liquid_container", "liquid_source", "liquid_dispenser", "dropper"],
+        "metadata": {
+          "description": "125 mL transparent glass dropper bottle with red rubber bulb dropper.",
+          "category": "lab_glassware",
+          "brand": "Shuniu",
+          "material": "glass",
+          "color": "transparent",
+          "capacity_ml": 125,
+          "closure": "dropper_stop",
+          "dispense_mode": "dropper",
+          "selected_quantity": 1,
+          "selected_variant": "125ml_transparent_dropper_bottle_red_bulb",
+          "object_frame": "dropper_bottle_center",
+          "computed_size": {"x": 0.055, "y": 0.055, "z": 0.145},
+          "size_source": "estimated_from_product_image",
+          "model_status": "installed",
+          "reference_manifest_path": "assets/object_models/dropper_bottle_125ml/reference_frames/manifest.json",
+          "mesh_represents": "bottle_body",
+          "detachable_components": ["dropper_125ml_red_bulb"]
+        }
+      },
+      {
+        "name": "dropper_125ml_red_bulb",
+        "point_cloud_path": "assets/object_models/dropper_125ml_red_bulb/object_clean.ply",
+        "mesh_path": "assets/object_models/dropper_125ml_red_bulb/object_mesh.ply",
+        "skills": ["pick_up_object", "move_object", "transfer_liquid"],
+        "roles": ["movable", "liquid_dispenser", "dropper", "closure"],
+        "metadata": {
+          "description": "Glass dropper with red rubber bulb for the 125 mL bottle.",
+          "category": "lab_glassware",
+          "material": "glass_and_rubber",
+          "object_frame": "dropper_center",
+          "computed_size": {"x": 0.017517, "y": 0.017517, "z": 0.139811},
+          "model_status": "installed",
+          "reference_manifest_path": "assets/object_models/dropper_125ml_red_bulb/reference_frames/manifest.json",
+          "component_of": "dropper_bottle_125ml"
+        }
+      },
+      {
+        "name": "low_form_beaker_250ml",
+        "point_cloud_path": "assets/object_models/low_form_beaker_250ml/object_clean.ply",
+        "mesh_path": "assets/object_models/low_form_beaker_250ml/object_mesh.ply",
+        "skills": ["pick_up_object", "move_object", "transfer_liquid"],
+        "roles": ["movable", "liquid_container", "reaction_vessel", "insert_target", "place_target", "cleaning_solution", "rinse_source"],
+        "metadata": {
+          "description": "250 mL low-form borosilicate glass beaker without handle.",
+          "category": "lab_glassware",
+          "brand": "Shuniu",
+          "material": "borosilicate_glass",
+          "capacity_ml": 250,
+          "handle": false,
+          "selected_quantity": 1,
+          "selected_variant": "250ml_low_form_beaker",
+          "object_frame": "low_form_beaker_center",
+          "computed_size": {"x": 0.078, "y": 0.071, "z": 0.098},
+          "size_source": "user_caliper_body_dimensions_plus_parametric_spout",
+          "model_status": "installed",
+          "reference_manifest_path": "assets/object_models/low_form_beaker_250ml/reference_frames/manifest.json"
+        }
+      },
+      {
+        "name": "handled_beaker_250ml",
+        "point_cloud_path": "assets/object_models/handled_beaker_250ml/object_clean.ply",
+        "mesh_path": "assets/object_models/handled_beaker_250ml/object_mesh.ply",
+        "skills": ["pick_up_object", "move_object", "transfer_liquid"],
+        "roles": ["movable", "liquid_container", "reaction_vessel", "insert_target", "place_target", "cup_like", "waste_container", "dump_target"],
+        "metadata": {
+          "description": "250 mL borosilicate glass beaker with side handle.",
+          "category": "lab_glassware",
+          "brand": "Shuniu",
+          "material": "borosilicate_glass",
+          "capacity_ml": 250,
+          "handle": true,
+          "grasp_strategy": "handle",
+          "selected_quantity": 1,
+          "selected_variant": "250ml_handled_beaker",
+          "object_frame": "handled_beaker_center",
+          "computed_size": {"x": 0.106152, "y": 0.071, "z": 0.098},
+          "size_source": "user_caliper_body_dimensions_plus_parametric_handle_and_spout",
+          "model_status": "installed",
+          "reference_manifest_path": "assets/object_models/handled_beaker_250ml/reference_frames/manifest.json"
+        }
+      }
+    ]
+  }
+}

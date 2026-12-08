@@ -8,24 +8,45 @@
     "camera_frame": "camera_color_optical_frame",
     "output_frame": "robot_base"
   },
+  "grounding": {
+    "enabled": false,
+    "backend": "yoloe",
+    "base_url": "http://127.0.0.1:8089",
+    "detect_endpoint": "/detect",
+    "timeout_s": 15.0
+  },
   "foundationpose": {
     "repo_path": "third_party/FoundationPose",
     "weights_root": "/data/models/foundationpose/weights",
     "object_mesh_root": "/data/models/foundationpose/object_meshes",
     "device": "cuda",
     "refine_iterations": 5,
-    "score_threshold": 0.5,
-    "default_depth_scale": 0.001,
+    "enable_tracking": false,
+    "score_threshold": 0.7,
+    "default_depth_scale_m_per_unit": 0.001,
     "mask_strategy": "depth_foreground",
     "require_masks": false,
-    "min_depth_m": 0.05,
-    "max_depth_m": 1.5,
-    "camera_to_output_pose": null
+    "min_depth_mm": 50.0,
+    "max_depth_mm": 1500.0,
+    "camera_to_output_pose": null,
+    "quality": {
+      "accept_threshold": 0.7,
+      "unknown_detection_confidence": 0.5,
+      "silhouette_weight": 0.5,
+      "depth_weight": 0.3,
+      "temporal_weight": 0.2,
+      "depth_error_floor_m": 0.005,
+      "depth_error_fraction_of_diameter": 0.05,
+      "temporal_translation_floor_m": 0.003,
+      "temporal_translation_fraction_of_diameter": 0.05,
+      "temporal_rotation_tolerance_deg": 15.0
+    }
   },
   "objects": [
     {
       "name": "mug",
       "mesh_path": "mug/mug.obj",
+      "mesh_transform_path": null,
       "skills": ["pick", "grasp_handle", "grasp_body", "place", "transfer", "pour", "pour_bottle"],
       "roles": ["movable", "liquid_container", "cup_like"]
     },

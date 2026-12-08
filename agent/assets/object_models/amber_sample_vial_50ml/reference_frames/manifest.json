@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "object_name": "amber_sample_vial_50ml",
+  "prompt_source": "reviewed_modeling_keyframes",
+  "preserve_modeling_context": true,
+  "references": [
+    {
+      "view_id": "profile",
+      "path": "profile.jpg",
+      "visual_prompt_bbox_xyxy": [
+        400.0636414565827,
+        429.2546778711485,
+        890.7453221288516,
+        555.5222408963585
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/棕色样品瓶-侧视.jpeg",
+      "source_view_title": "棕色样品瓶-侧视",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "view_id": "top",
+      "path": "top.jpg",
+      "visual_prompt_bbox_xyxy": [
+        593.726162464986,
+        379.0572549019608,
+        762.5030812324931,
+        546.2928851540617
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/棕色样品瓶-俯视.jpeg",
+      "source_view_title": "棕色样品瓶-俯视",
+      "width": 1280,
+      "height": 960
+    }
+  ]
+}

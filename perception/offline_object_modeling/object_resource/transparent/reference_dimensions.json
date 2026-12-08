@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "units": "millimetres",
+  "source": "user_provided_caliper_measurements",
+  "notes": [
+    "The handled and unhandled beakers use the same measured body dimensions; the unhandled object only lacks the handle.",
+    "No caliper ground truth was provided for amber_vial_cap, dropper, or stopper."
+  ],
+  "objects": {
+    "amber_vial": {
+      "outer_diameter": 27.4,
+      "total_height": 110.0
+    },
+    "beaker": {
+      "outer_diameter": 71.0,
+      "total_height": 98.0
+    },
+    "dropper_bottle": {
+      "body_diameter": 55.0,
+      "total_height": 105.0
+    },
+    "handled_beaker": {
+      "outer_diameter": 71.0,
+      "total_height": 98.0
+    },
+    "test_tube": {
+      "outer_diameter": 15.0,
+      "total_height": 150.0
+    }
+  }
+}

@@ -1,8 +1,8 @@
 import unittest
 from pathlib import Path
 
-from robot_agent.planning.task_planner.planner import TaskPlanner
-from robot_agent.types import RobotState, WorldObject
+from core.planning.task_planner.planner import TaskPlanner
+from open.types import RobotState, WorldObject
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -1,0 +1,98 @@
+# Low-level manual template. The recommended `robot-teach` flow creates and
+# updates this file automatically under:
+# agent/assets/teaching/data/<object>/<skill>/annotation.yaml
+#
+# The importer reads this file plus the CSV and generates taught_skill_offsets
+# or taught_target_offsets for usage_profile.yaml.
+
+# The CSV file recorded by drag_teach. Relative paths are for humans; the CLI
+# still receives --csv explicitly.
+source_csv: waypoints.csv
+
+# Object name from usage_profile.yaml.
+object: handled_beaker_250ml
+
+# Teach-time pose source rule:
+# - movable objects must be placed on teaching_mat_a4_light and use
+#   teach_mat_apriltag.
+# - immovable objects default to FoundationPose. If FoundationPose is unstable,
+#   use fiducial, probe, or manual_fixed_pose as an immovable-object fallback.
+object_mobility: movable
+object_pose_source: teach_mat_apriltag
+
+# Canonical skill name from development_profile.yaml.
+skill: pick_up_object
+
+# Optional default arm for waypoints. Override per waypoint if needed.
+arm: right
+
+# Pose of `object` at teach time, in the same frame as the CSV end-effector pose
+# or in a frame that has already been transformed to match it.
+object_pose_at_teach:
+  frame_id: robot_base
+  x: 0.42
+  y: 0.10
+  z: 0.09
+  roll: 0.0
+  pitch: 0.0
+  yaw: 1.57
+
+# Optional: add poses for destination/reference objects when a waypoint should
+# be relative to another object, such as a beaker receiving liquid.
+# object_poses_at_teach:
+#   handled_beaker_250ml:
+#     frame_id: robot_base
+#     x: 0.50
+#     y: 0.08
+#     z: 0.09
+#     roll: 0.0
+#     pitch: 0.0
+#     yaw: 0.0
+#
+# object_pose_sources_at_teach:
+#   handled_beaker_250ml:
+#     object_mobility: movable
+#     object_pose_source: teach_mat_apriltag
+
+# Map manually recorded CSV waypoint indexes to runtime parameter names.
+# robot-teach session reads phase order from
+# development_profile.yaml skill_action_bindings.<skill>.teaching.default_phases.
+# The list below is a manual-annotation reference for current built-in skills:
+# - pick_up_object / move_object source side:
+#   pick_approach_pose, pick_pose, pick_lift_pose
+# - place_held_object / move_object destination side:
+#   place_approach_pose, place_pose, place_retreat_pose
+# - insert_object destination side:
+#   insert_approach_pose, insert_pose, insert_retract_pose
+# - transfer_liquid destination side:
+#   pour_approach_pose, pour_pose, pour_recover_pose,
+#   dispense_approach_pose, dispense_pose, dispense_retract_pose,
+#   src_hold_pose
+# - press:
+#   press_approach_pose, press_pose, press_retract_pose
+#   Legacy tap_approach_pose, tap_pose, tap_retract_pose still work.
+# - swipe:
+#   swipe_start_approach_pose, start_pose, end_pose, swipe_end_pose,
+#   swipe_release_pose
+# - twist_control:
+#   twist_approach_pose, twist_pose, twist_retract_pose
+# - toggle_control:
+#   toggle_approach_pose, toggle_pose, toggle_retract_pose
+# - slide_control:
+#   slide_start_approach_pose, slide_start_pose, slide_end_pose,
+#   slide_release_pose
+# - push_pull_control:
+#   push_pull_approach_pose, push_pull_contact_pose, push_pull_retract_pose
+waypoints:
+  - index: 0
+    phase: pick_approach_pose
+  - index: 1
+    phase: pick_pose
+  - index: 2
+    phase: pick_lift_pose
+
+  # Example for a waypoint relative to a destination/reference object.
+  # This will be written to that reference object's taught_target_offsets.
+  # - index: 3
+  #   phase: pour_pose
+  #   reference_object: handled_beaker_250ml

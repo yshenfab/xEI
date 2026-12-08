@@ -1,0 +1,21 @@
+[Unit]
+Description=JLI Eureka D1 Robot System Manager
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+User=openarm
+Group=openarm
+WorkingDirectory=/home/openarm/eureka
+Environment=PYTHONUNBUFFERED=1
+Environment=EUREKA_ROOT=/home/openarm/eureka
+ExecStart=/home/openarm/eureka/agent/deploy/start_robot_system_manager.sh
+Restart=on-failure
+RestartSec=3
+KillSignal=SIGINT
+KillMode=control-group
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

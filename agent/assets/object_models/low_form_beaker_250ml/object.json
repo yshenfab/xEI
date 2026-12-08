@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "object_name": "beaker_20260728",
+  "template": "beaker",
+  "template_title": "烧杯",
+  "units": "millimetres",
+  "coordinate_frame": "object_canonical",
+  "dimensions_mm": {
+    "outer_diameter": 71.0,
+    "height": 98.0,
+    "wall_thickness": 1.8,
+    "bottom_fillet": 4.0,
+    "spout_depth": 7.0,
+    "spout_height": 12.0,
+    "spout_width_deg": 55.0
+  },
+  "task_geometry": {
+    "support_plane": {
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "symmetry": "none",
+    "openings": [
+      {
+        "name": "mouth",
+        "center_mm": [
+          0.0,
+          0.0,
+          98.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "usable_radius_mm": 33.7
+      }
+    ],
+    "interior": {
+      "max_insertion_depth_mm": 92.2
+    },
+    "pouring": {
+      "spout_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "lip_height_mm": 98.0
+    }
+  },
+  "assets": {
+    "mesh": "object_mesh.ply",
+    "collision_mesh": "object_collision.ply",
+    "registration_point_cloud": "object_registration.ply",
+    "object_frame": "object_frame.json"
+  },
+  "metadata": {
+    "dimension_source": "user_provided_caliper_measurements",
+    "body_variant": "without_handle",
+    "shared_body_spec": "handled_beaker"
+  }
+}

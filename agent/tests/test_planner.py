@@ -1,9 +1,9 @@
 import unittest
 from pathlib import Path
 
-from robot_agent.planning.plan_preview import render_planning_issue, render_skill_plan_preview
-from robot_agent.planning.planner import Planner
-from robot_agent.types import SkillCall, SkillPlan, WorldObject
+from core.planning.plan_preview import render_planning_issue, render_skill_plan_preview
+from core.planning.planner import Planner, _finalize_plan
+from open.types import SkillCall, SkillPlan, WorldObject
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,31 +15,97 @@ class DisabledLLM:
 
 
 class PlannerTest(unittest.TestCase):
+    def test_independent_dual_arm_calls_keep_distinct_assignments_and_preview_them(self):
+        world = [
+            WorldObject(
+                name="left_object",
+                pose={**POSE, "y": 0.2},
+                roles=["movable"],
+            ),
+            WorldObject(
+                name="right_object",
+                pose={**POSE, "y": -0.2},
+                roles=["movable"],
+            ),
+        ]
+        plan = SkillPlan(
+            calls=[
+                SkillCall(
+                    owner="arm",
+                    target="left_object",
+                    skill="pick_up_object",
+                    user_text="左臂拿起 left_object。",
+                ),
+                SkillCall(
+                    owner="arm",
+                    target="right_object",
+                    skill="pick_up_object",
+                    user_text="右臂拿起 right_object。",
+                ),
+            ]
+        )
+
+        finalized = _finalize_plan(
+            plan,
+            "左臂拿 left_object，右臂拿 right_object，分别执行。",
+            world,
+            None,
+        )
+        preview = render_skill_plan_preview(finalized, world)
+
+        self.assertEqual(
+            [call.arm_side for call in finalized.calls],
+            ["left", "right"],
+        )
+        self.assertEqual(finalized.calls[0].to_dict()["arm_side"], "left")
+        self.assertIn("执行机械臂：左臂", preview)
+        self.assertIn("执行机械臂：右臂", preview)
+        self.assertTrue(any("顺序执行" in note for note in finalized.safety_notes))
+
+    def test_single_coordinated_dual_arm_call_is_marked_bimanual(self):
+        world = [WorldObject(name="box", pose=POSE, roles=["movable"])]
+        plan = SkillPlan(
+            calls=[
+                SkillCall(
+                    owner="arm",
+                    target="box",
+                    skill="pick_up_object",
+                )
+            ]
+        )
+
+        finalized = _finalize_plan(
+            plan,
+            "双臂一起抬起 box。",
+            world,
+            None,
+        )
+
+        self.assertEqual(finalized.calls[0].arm_side, "both")
+
     def test_skill_plan_preview_renders_deterministic_user_text(self):
         world = [
             WorldObject(name="camera", pose=POSE, roles=["vision_sensor"]),
             WorldObject(
-                name="dropper_bottle_125ml",
+                name="透明滴瓶",
                 pose=POSE,
                 roles=["liquid_container", "liquid_source"],
-                metadata={"aliases": ["dropper bottle", "透明滴瓶"]},
             ),
             WorldObject(
-                name="handled_beaker_250ml",
+                name="带柄烧杯",
                 pose=POSE,
                 roles=["liquid_container"],
-                metadata={"aliases": ["handled beaker", "带柄烧杯"]},
             ),
         ]
         plan = SkillPlan(
             intent="confirm and pour",
             calls=[
-                SkillCall(owner="camera", target="dropper_bottle_125ml", skill="observe", args={}, step_id="step_001"),
+                SkillCall(owner="camera", target="透明滴瓶", skill="observe", args={}, step_id="step_001"),
                 SkillCall(
                     owner="arm",
-                    target="dropper_bottle_125ml",
+                    target="透明滴瓶",
                     skill="transfer_liquid",
-                    args={"destination": "handled_beaker_250ml"},
+                    args={"destination": "带柄烧杯"},
                     step_id="step_002",
                 ),
             ],
@@ -55,6 +121,27 @@ class PlannerTest(unittest.TestCase):
         self.assertIn("2. 将透明滴瓶中的液体转移到带柄烧杯。", text)
         self.assertIn("请确认是否执行", text)
         self.assertNotIn("保持竖直", text)
+
+    def test_skill_plan_preview_prefers_llm_user_text(self):
+        world = [WorldObject(name="cap", pose=POSE, roles=["closure"])]
+        plan = SkillPlan(
+            intent="open cap",
+            calls=[
+                SkillCall(
+                    owner="arm",
+                    target="cap",
+                    skill="twist_control",
+                    args={"angle_deg": 90},
+                    user_text="拧开 cap。",
+                    step_id="step_001",
+                )
+            ],
+        )
+
+        text = render_skill_plan_preview(plan, world, instruction="open cap")
+
+        self.assertIn("1. 拧开 cap。", text)
+        self.assertNotIn("旋转cap", text)
 
     def test_planning_issue_preview_renders_validation_reason(self):
         text = render_planning_issue(
@@ -113,6 +200,7 @@ class PlannerTest(unittest.TestCase):
         self.assertIn("world", llm.calls[0][1])
         self.assertIn("skill_bank", llm.calls[0][1])
         self.assertNotIn("task_plan", llm.calls[0][1])
+        self.assertIn("user_text", llm.calls[0][0])
 
     def test_llm_planner_repairs_invalid_schema_output(self):
         class RepairingLLM:
@@ -271,8 +359,8 @@ class PlannerTest(unittest.TestCase):
         self.assertEqual(plan.unmapped_requests[0]["step_id"], "step_001")
         self.assertIn("LLM planner unavailable", plan.unmapped_requests[0]["reason"])
 
-    def test_llm_planner_repairs_cleaning_replaced_by_transfer(self):
-        class RepairingLLM:
+    def test_llm_planner_expands_clean_container_recipe_deterministically(self):
+        class RecipeLLM:
             enabled = True
 
             def __init__(self):
@@ -280,30 +368,6 @@ class PlannerTest(unittest.TestCase):
 
             def chat_json(self, system, user):
                 self.calls.append((system, user))
-                if len(self.calls) == 1:
-                    return """
-                    {
-                      "intent": "clean beaker",
-                      "calls": [
-                        {
-                          "step_id": "step_001",
-                          "owner": "arm",
-                          "target": "rinse_bottle",
-                          "skill": "transfer_liquid",
-                          "args": {"destination": "beaker"}
-                        },
-                        {
-                          "step_id": "step_002",
-                          "owner": "arm",
-                          "target": "beaker",
-                          "skill": "transfer_liquid",
-                          "args": {"destination": "waste_tub"}
-                        }
-                      ],
-                      "unmapped_requests": [],
-                      "safety_notes": []
-                    }
-                    """
                 return """
                 {
                   "intent": "clean beaker",
@@ -321,7 +385,7 @@ class PlannerTest(unittest.TestCase):
                 }
                 """
 
-        llm = RepairingLLM()
+        llm = RecipeLLM()
         planner = Planner(llm, ROOT)
         world = [
             WorldObject(name="beaker", pose=POSE, roles=["movable", "liquid_container", "reaction_vessel"]),
@@ -331,12 +395,16 @@ class PlannerTest(unittest.TestCase):
 
         plan = planner.plan("请把 beaker 清洗干净，使用 rinse_bottle，废液倒到 waste_tub。", world)
 
-        self.assertEqual(len(llm.calls), 2)
-        self.assertIn("Cleaning outcomes", llm.calls[1][0])
-        self.assertEqual(plan.calls[0].skill, "clean_container")
+        self.assertEqual(len(llm.calls), 1)
+        self.assertEqual([call.skill for call in plan.calls], ["transfer_liquid", "transfer_liquid", "transfer_liquid"])
+        self.assertEqual([call.step_id for call in plan.calls], ["step_001", "step_002", "step_003"])
+        self.assertEqual(plan.calls[0].target, "beaker")
+        self.assertEqual(plan.calls[0].args["destination"], "waste_tub")
+        self.assertEqual(plan.calls[1].target, "rinse_bottle")
+        self.assertEqual(plan.calls[1].args["destination"], "beaker")
 
     def test_current_planner_prompts_do_not_expose_old_role_schema(self):
-        prompt_dir = ROOT / "robot_agent" / "planning" / "prompts"
+        prompt_dir = ROOT / "core" / "planning" / "prompts"
         text = "\n".join(path.read_text(encoding="utf-8") for path in sorted(prompt_dir.glob("*")))
 
         for forbidden in [

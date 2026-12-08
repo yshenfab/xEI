@@ -1,0 +1,25 @@
+sv630n_slide_node:
+  ros__parameters:
+    code_dir: /home/openarm/ws_sv630n/final_code
+    iface: eno1
+    slave_index: 0
+    min_pos_mm: -350.0
+    max_pos_mm: 90.0
+    max_relative_mm: 20.0
+    default_velocity_mm_s: 10.0
+    default_acceleration_mm_s2: 50.0
+    default_deceleration_mm_s2: 50.0
+    homing_method: 23
+    homing_search_speed_mm_s: 5.0
+    homing_latch_speed_mm_s: 1.0
+    homing_acceleration_mm_s2: 30.0
+    tolerance_mm: 0.1
+    default_timeout_s: 20.0
+    auto_disable: true
+    state_topic: /linear_slide/state
+    action_name: /linear_slide/move
+    stop_service: /linear_slide/stop
+    status_service: /linear_slide/status
+    enable_service: /linear_slide/enable
+    disable_service: /linear_slide/disable
+    reset_fault_service: /linear_slide/reset_fault

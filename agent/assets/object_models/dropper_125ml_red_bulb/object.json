@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "object_name": "dropper_20260728",
+  "template": "rubber_bulb_dropper",
+  "template_title": "胶头滴管",
+  "units": "millimetres",
+  "coordinate_frame": "object_canonical",
+  "dimensions_mm": {
+    "tip_diameter": 1.8,
+    "tube_diameter": 7.133,
+    "tube_length": 81.339,
+    "collar_diameter": 16.913,
+    "collar_length": 13.258,
+    "bulb_diameter": 17.517,
+    "bulb_length": 45.214
+  },
+  "task_geometry": {
+    "support_plane": {
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "symmetry": "continuous_z",
+    "openings": [],
+    "dispense_axis": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "total_length_mm": 139.81099999999998,
+    "components": [
+      "glass_tube",
+      "collar",
+      "rubber_bulb"
+    ]
+  },
+  "assets": {
+    "mesh": "object_mesh.ply",
+    "collision_mesh": "object_collision.ply",
+    "registration_point_cloud": "object_registration.ply",
+    "object_frame": "object_frame.json"
+  },
+  "metadata": {
+    "measurement_workflow": "manual_joint_3d_silhouettes",
+    "assisted_session": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/labelled_outline/dropper"
+  }
+}

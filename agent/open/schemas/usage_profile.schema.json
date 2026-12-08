@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Robot Agent Usage Profile",
+  "type": "object",
+  "required": ["object_registry"],
+  "properties": {
+    "enabled": {"type": "boolean", "default": true},
+    "profile_type": {"const": "scene_usage"},
+    "description": {"type": "string"},
+    "object_registry": {
+      "type": "object",
+      "required": ["objects"],
+      "properties": {
+        "objects": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/usage_object"}
+        },
+        "disabled_objects": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "usage_object": {
+      "type": "object",
+      "required": ["name", "roles"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "roles": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "skills": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "mesh_path": {"type": "string"},
+        "point_cloud_path": {"type": "string"},
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "description": {"type": "string"},
+            "computed_size": {"$ref": "#/$defs/vector3"},
+            "taught_skill_offsets": {"$ref": "#/$defs/taught_offsets"},
+            "taught_target_offsets": {"$ref": "#/$defs/taught_offsets"},
+            "taught_skill_phase_trajectories": {"$ref": "#/$defs/taught_phase_trajectories"},
+            "taught_target_phase_trajectories": {"$ref": "#/$defs/taught_phase_trajectories"},
+            "taught_pose_sources": {"$ref": "#/$defs/taught_pose_sources"}
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "vector3": {
+      "type": "object",
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "z": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "taught_offsets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {"$ref": "#/$defs/taught_pose"}
+      }
+    },
+    "taught_pose": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "z": {"type": "number"},
+        "roll": {"type": "number"},
+        "pitch": {"type": "number"},
+        "yaw": {"type": "number"},
+        "source_index": {"type": "integer"}
+      },
+      "additionalProperties": true
+    },
+    "taught_phase_trajectories": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["pose", "source_index"],
+            "properties": {
+              "pose": {"$ref": "#/$defs/taught_pose"},
+              "source_index": {"type": "integer"},
+              "arm": {"enum": ["left", "right", "single"]},
+              "gripper_position": {"type": "number", "minimum": 0.0, "maximum": 0.044}
+            },
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "taught_pose_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {"$ref": "#/$defs/taught_pose_source"}
+      }
+    },
+    "taught_pose_source": {
+      "type": "object",
+      "required": ["object_mobility", "object_pose_source"],
+      "properties": {
+        "object_mobility": {"enum": ["movable", "immovable"]},
+        "object_pose_source": {
+          "enum": ["teach_mat_apriltag", "foundationpose", "fiducial", "probe", "manual_fixed_pose"]
+        },
+        "frame_id": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  }
+}

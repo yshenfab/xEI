@@ -1,0 +1,30 @@
+{
+  "enabled": true,
+  "profile_type": "runtime",
+  "description": "IPC live overlay: real camera, base, Nav2, and Tailscale perception.",
+  "ros2_config": {
+    "camera": {
+      "enabled": true
+    },
+    "slide": {
+      "dry_run": false
+    },
+    "navigation": {
+      "dry_run": false
+    }
+  },
+  "foundationpose": {
+    "foundationpose": {
+      "enabled": true,
+      "strict_perception": true,
+      "mode": "service",
+      "service": {
+        "base_url": "http://100.99.35.9:8088",
+        "estimate_endpoint": "/estimate",
+        "timeout_s": 20.0,
+        "output_frame": "openarm_body_link0",
+        "min_confidence": 0.7
+      }
+    }
+  }
+}

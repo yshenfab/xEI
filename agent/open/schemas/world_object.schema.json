@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Robot Agent WorldObject",
+  "type": "object",
+  "required": ["name", "pose"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical object name used by planner and runtime."
+    },
+    "pose": {"$ref": "#/$defs/pose"},
+    "skills": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true,
+      "default": []
+    },
+    "roles": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true,
+      "default": []
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "default": 1.0
+    },
+    "frame_id": {
+      "type": "string",
+      "default": "robot_base"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "default": {}
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "pose": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "z": {"type": "number"},
+        "roll": {"type": "number"},
+        "pitch": {"type": "number"},
+        "yaw": {"type": "number"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

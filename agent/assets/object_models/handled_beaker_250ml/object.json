@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "object_name": "handled_beaker_20260728",
+  "template": "handled_beaker",
+  "template_title": "带柄烧杯/量杯",
+  "units": "millimetres",
+  "coordinate_frame": "object_canonical",
+  "dimensions_mm": {
+    "outer_diameter": 71.0,
+    "height": 98.0,
+    "wall_thickness": 1.8,
+    "bottom_fillet": 4.0,
+    "spout_depth": 7.0,
+    "spout_height": 12.0,
+    "spout_width_deg": 55.0,
+    "handle_lower_z": 26.655,
+    "handle_upper_z": 87.582,
+    "handle_projection": 32.216,
+    "handle_width": 9.507,
+    "handle_depth": 9.157,
+    "handle_overlap": 3.0
+  },
+  "task_geometry": {
+    "support_plane": {
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "symmetry": "none",
+    "openings": [
+      {
+        "name": "mouth",
+        "center_mm": [
+          0.0,
+          0.0,
+          98.0
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "usable_radius_mm": 33.7
+      }
+    ],
+    "interior": {
+      "max_insertion_depth_mm": 92.2
+    },
+    "pouring": {
+      "spout_direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "lip_height_mm": 98.0
+    },
+    "handle": {
+      "grasp_center_mm": [
+        -58.051199999999994,
+        0.0,
+        57.1185
+      ],
+      "plane_normal": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "assets": {
+    "mesh": "object_mesh.ply",
+    "collision_mesh": "object_collision.ply",
+    "registration_point_cloud": "object_registration.ply",
+    "object_frame": "object_frame.json"
+  },
+  "metadata": {
+    "dimension_source": "user_provided_caliper_measurements",
+    "body_variant": "with_handle",
+    "shared_body_spec": "beaker"
+  }
+}

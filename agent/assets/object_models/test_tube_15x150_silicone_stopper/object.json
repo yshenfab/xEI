@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "object_name": "test_tube_20260728",
+  "template": "test_tube",
+  "template_title": "试管/培养管",
+  "units": "millimetres",
+  "coordinate_frame": "object_canonical",
+  "dimensions_mm": {
+    "outer_diameter": 15.875,
+    "height": 150.291,
+    "wall_thickness": 1.0
+  },
+  "task_geometry": {
+    "support_plane": {
+      "point_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "symmetry": "continuous_z",
+    "openings": [
+      {
+        "name": "mouth",
+        "center_mm": [
+          0.0,
+          0.0,
+          150.291
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "usable_radius_mm": 6.9375
+      }
+    ],
+    "interior": {
+      "max_insertion_depth_mm": 141.3535
+    }
+  },
+  "assets": {
+    "mesh": "object_mesh.ply",
+    "collision_mesh": "object_collision.ply",
+    "registration_point_cloud": "object_registration.ply",
+    "object_frame": "object_frame.json"
+  },
+  "metadata": {
+    "measurement_workflow": "manual_joint_3d_silhouettes",
+    "assisted_session": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/labelled_outline/test_tube"
+  }
+}

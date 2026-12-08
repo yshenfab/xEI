@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Robot Agent MotionGoal",
+  "type": "object",
+  "required": ["action"],
+  "properties": {
+    "action": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical low-level action name consumed by an executor, such as move_to, move_relative, wait, set_do, base_move_rel, nav_to_pose."
+    },
+    "pose": {
+      "anyOf": [{"$ref": "#/$defs/pose"}, {"type": "null"}],
+      "description": "Absolute target pose when action needs one."
+    },
+    "relative": {
+      "anyOf": [{"$ref": "#/$defs/pose"}, {"type": "null"}],
+      "description": "Relative pose delta when action is relative."
+    },
+    "joint_positions": {
+      "type": ["array", "null"],
+      "items": {"type": "number"},
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "Seven arm joint targets in radians for deterministic joint-space moves."
+    },
+    "gripper_open": {
+      "type": ["boolean", "null"],
+      "description": "Optional gripper state for gripper actions."
+    },
+    "gripper_position": {
+      "type": ["number", "null"],
+      "description": "Optional numeric gripper opening position for taught gripper actions."
+    },
+    "io": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "description": "Optional IO payload, for example {channel, value}."
+    },
+    "duration_ms": {
+      "type": ["integer", "number", "null"],
+      "minimum": 0,
+      "description": "Optional wait or dwell duration in milliseconds."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Non-routing metadata used for tracing, previews, phases, object names, or debug details."
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "pose": {
+      "type": "object",
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "z": {"type": "number"},
+        "roll": {"type": "number"},
+        "pitch": {"type": "number"},
+        "yaw": {"type": "number"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

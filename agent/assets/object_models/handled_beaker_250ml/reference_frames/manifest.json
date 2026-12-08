@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "object_name": "handled_beaker_250ml",
+  "prompt_source": "reviewed_modeling_keyframes",
+  "preserve_modeling_context": true,
+  "references": [
+    {
+      "view_id": "top",
+      "path": "top.jpg",
+      "visual_prompt_bbox_xyxy": [
+        297.407731092437,
+        218.98084033613446,
+        1019.8727170868348,
+        717.9363585434174
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/带柄烧杯-俯视.jpeg",
+      "source_view_title": "带柄烧杯-俯视",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "view_id": "front",
+      "path": "front.jpg",
+      "visual_prompt_bbox_xyxy": [
+        509.2484033613446,
+        223.49042016806723,
+        790.8535574229693,
+        483.5094677871149
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/带柄烧杯-侧视.jpeg",
+      "source_view_title": "带柄烧杯-侧视",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "view_id": "side",
+      "path": "side.jpg",
+      "visual_prompt_bbox_xyxy": [
+        525.9425396825396,
+        251.16571428571427,
+        688.4330158730157,
+        499.46507936507936
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/带柄烧杯-右视.jpeg",
+      "source_view_title": "带柄烧杯-右视",
+      "width": 1280,
+      "height": 960
+    }
+  ]
+}

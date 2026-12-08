@@ -1,0 +1,16 @@
+{
+  "tool": "offline_object_modeling",
+  "action": "install",
+  "object_name": "test_tube_15x150_silicone_stopper",
+  "source_model_dir": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/test_tube",
+  "asset_dir": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/test_tube_15x150_silicone_stopper",
+  "assets": {
+    "mesh": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/test_tube_15x150_silicone_stopper/object_mesh.ply",
+    "point_cloud": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/test_tube_15x150_silicone_stopper/object_clean.ply",
+    "object_frame": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/test_tube_15x150_silicone_stopper/object_frame.json",
+    "report": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/test_tube_15x150_silicone_stopper/report.json",
+    "object_metadata": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/test_tube_15x150_silicone_stopper/object.json",
+    "collision_mesh": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/test_tube_15x150_silicone_stopper/object_collision.ply",
+    "registration_point_cloud": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/test_tube_15x150_silicone_stopper/object_registration.ply"
+  }
+}

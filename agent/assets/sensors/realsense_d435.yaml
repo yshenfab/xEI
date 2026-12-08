@@ -1,0 +1,25 @@
+# Intel RealSense D435 defaults for the OpenEI overhead RGB-D camera.
+#
+# This file documents the expected camera stream contract for the agent:
+#   RGB:          /camera/color/image_raw
+#   Aligned depth:/camera/aligned_depth_to_color/image_raw
+#   Intrinsics:   /camera/color/camera_info
+#   Optical frame: camera_color_optical_frame
+#
+# Keep hardware launch and calibrated TF in ROS. The agent only consumes the
+# aligned RGB-D topics and camera_info.
+camera:
+  name: camera
+  namespace: ""
+  color_profile: "640x480x30"
+  depth_profile: "640x480x30"
+  depth_scale: 0.001
+  align_depth: true
+  publish_tf: true
+
+mount_tf:
+  parent_frame: openarm_body_link0
+  child_frame: camera_link
+  # Replace these zero values with the calibrated overhead D435 pose.
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [0.0, 0.0, 0.0]

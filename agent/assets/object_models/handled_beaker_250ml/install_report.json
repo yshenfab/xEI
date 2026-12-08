@@ -1,0 +1,16 @@
+{
+  "tool": "offline_object_modeling",
+  "action": "install",
+  "object_name": "handled_beaker_250ml",
+  "source_model_dir": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/handled_beaker",
+  "asset_dir": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/handled_beaker_250ml",
+  "assets": {
+    "mesh": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/handled_beaker_250ml/object_mesh.ply",
+    "point_cloud": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/handled_beaker_250ml/object_clean.ply",
+    "object_frame": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/handled_beaker_250ml/object_frame.json",
+    "report": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/handled_beaker_250ml/report.json",
+    "object_metadata": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/handled_beaker_250ml/object.json",
+    "collision_mesh": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/handled_beaker_250ml/object_collision.ply",
+    "registration_point_cloud": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/handled_beaker_250ml/object_registration.ply"
+  }
+}

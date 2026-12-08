@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "object_name": "dropper_bottle_125ml",
+  "prompt_source": "reviewed_modeling_keyframes",
+  "preserve_modeling_context": true,
+  "references": [
+    {
+      "view_id": "profile",
+      "path": "profile.jpg",
+      "visual_prompt_bbox_xyxy": [
+        329.22285714285715,
+        326.59226890756304,
+        867.9045378151261,
+        597.7960784313726
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/胶头滴管配套样品瓶-侧视.jpeg",
+      "source_view_title": "胶头滴管配套样品瓶-侧视",
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "view_id": "top",
+      "path": "top.jpg",
+      "visual_prompt_bbox_xyxy": [
+        502.0127731092437,
+        330.4522128851541,
+        779.1782633053222,
+        614.0573669467788
+      ],
+      "source": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/胶头滴管配套样品瓶-俯视.jpeg",
+      "source_view_title": "胶头滴管配套样品瓶-俯视",
+      "width": 1280,
+      "height": 960
+    }
+  ]
+}

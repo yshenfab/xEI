@@ -1,0 +1,16 @@
+{
+  "tool": "offline_object_modeling",
+  "action": "install",
+  "object_name": "dropper_125ml_red_bulb",
+  "source_model_dir": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/dropper",
+  "asset_dir": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/dropper_125ml_red_bulb",
+  "assets": {
+    "mesh": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/dropper_125ml_red_bulb/object_mesh.ply",
+    "point_cloud": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/dropper_125ml_red_bulb/object_clean.ply",
+    "object_frame": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/dropper_125ml_red_bulb/object_frame.json",
+    "report": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/dropper_125ml_red_bulb/report.json",
+    "object_metadata": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/dropper_125ml_red_bulb/object.json",
+    "collision_mesh": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/dropper_125ml_red_bulb/object_collision.ply",
+    "registration_point_cloud": "/Users/zhaoq/Documents/GitHub/Robot/agent/assets/object_models/dropper_125ml_red_bulb/object_registration.ply"
+  }
+}

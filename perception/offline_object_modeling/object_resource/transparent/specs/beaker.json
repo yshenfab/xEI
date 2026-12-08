@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "object_name": "beaker_20260728",
+  "template": "beaker",
+  "dimensions_mm": {
+    "outer_diameter": 71.0,
+    "height": 98.0,
+    "wall_thickness": 1.8,
+    "bottom_fillet": 4.0,
+    "spout_depth": 7.0,
+    "spout_height": 12.0,
+    "spout_width_deg": 55.0
+  },
+  "metadata": {
+    "dimension_source": "user_provided_caliper_measurements",
+    "body_variant": "without_handle",
+    "shared_body_spec": "handled_beaker"
+  }
+}

@@ -4,94 +4,32 @@ from typing import Any
 
 import numpy as np
 
-from robot_agent.config import AgentConfig
-from robot_agent.perception.world_grounding import (
-    AgentWorldGroundingAdapter,
-    BoundingBox2D,
+from open.config import AgentConfig
+from core.perception.world_grounding import (
     CameraInfo,
-    CentroidPoseEstimator,
     FoundationPoseServiceClient,
     FoundationPoseServiceConfig,
     FoundationPoseServiceGroundingAdapter,
-    MockDetectionSpec,
-    MockObjectDetector,
-    ObjectTemplate,
     ObjectRegistry,
     RGBDFrame,
-    SafetyChecker,
-    StaticFrameTransformer,
-    Transform,
-    Vector3,
-    WorldGrounding,
-    WorldGroundingConfig,
-    default_education_workspace,
 )
-from robot_agent.perception.grounder import WorldGrounder
+from core.perception.grounder import WorldGrounder
 
 
 class WorldGroundingIntegrationTest(unittest.TestCase):
-    def test_agent_world_grounder_uses_perception_pipeline(self):
-        frame = _synthetic_frame()
-        label = "detected_object"
-        detector = MockObjectDetector(
-            [
-                MockDetectionSpec(
-                    label=label,
-                    bbox_2d=BoundingBox2D(14, 12, 22, 20),
-                    confidence=0.96,
-                )
-            ]
-        )
-        transformer = StaticFrameTransformer()
-        transformer.add_transform(
-            Transform(
-                source_frame="camera_color_optical_frame",
-                target_frame="robot_base",
-                translation=Vector3(0.35, 0.0, 0.20),
-            )
-        )
-        pipeline = WorldGrounding(
-            detector=detector,
-            pose_estimator=CentroidPoseEstimator(),
-            frame_transformer=transformer,
-            safety_checker=SafetyChecker(default_education_workspace()),
-            templates=[
-                ObjectTemplate(
-                    label=label,
-                    default_size=Vector3(0.08, 0.11, 0.10),
-                    skills=["pick_up_object", "move_object"],
-                    roles=["movable", "liquid_container"],
-                )
-            ],
-            config=WorldGroundingConfig(output_frame="robot_base"),
-        )
-        adapter = AgentWorldGroundingAdapter(pipeline, frame_provider=lambda: frame)
-        grounder = WorldGrounder(grounding_adapter=adapter)
-
-        objects = grounder.ground()
-
-        objects_by_name = {item.name: item for item in objects}
-        detected = objects_by_name[label]
-        self.assertEqual(detected.frame_id, "robot_base")
-        self.assertIn("move_object", detected.skills)
-        self.assertGreater(detected.pose["z"], 0.0)
-        self.assertIn("pick_pose", detected.metadata["perception_args"])
-        self.assertIn("camera", objects_by_name)
-        self.assertIn("linear_slide", objects_by_name)
-
-    def test_default_object_registry_loads_usage_and_system_templates(self):
+    def test_default_object_registry_loads_usage_and_system_objects(self):
         project_root = __import__("pathlib").Path(__file__).resolve().parents[1]
         config = AgentConfig.from_env(dry_run=True)
         registry = ObjectRegistry.from_project_root(project_root)
 
-        templates = {item.label: item for item in registry.as_templates()}
+        registered = {item.name: item for item in registry.objects}
         usage_names = {str(item["name"]) for item in config.object_registry.get("objects", [])}
 
-        self.assertIn("camera", templates)
-        self.assertIn("linear_slide", templates)
-        self.assertIn("mobile_base", templates)
+        self.assertIn("camera", registered)
+        self.assertIn("linear_slide", registered)
+        self.assertIn("mobile_base", registered)
         self.assertTrue(usage_names)
-        self.assertTrue(usage_names.issubset(set(templates)))
+        self.assertTrue(usage_names.issubset(set(registered)))
 
     def test_foundationpose_service_adapter_parses_external_objects(self):
         object_name = "external_object"
@@ -100,12 +38,13 @@ class WorldGroundingIntegrationTest(unittest.TestCase):
         def fake_transport(url, payload, timeout_s):
             calls.append((url, payload, timeout_s))
             return {
+                "ok": True,
                 "objects": [
                     {
                         "name": object_name,
                         "frame_id": "robot_base",
                         "confidence": 0.91,
-                        "skills": ["transfer_liquid", "clean_container"],
+                        "skills": ["transfer_liquid"],
                         "roles": ["liquid_container", "reaction_vessel"],
                         "pose": {"x": 0.44, "y": -0.08, "z": 0.13, "yaw": 1.2},
                         "metadata": {"source": "foundationpose"},
@@ -158,11 +97,25 @@ class WorldGroundingIntegrationTest(unittest.TestCase):
 
     def test_foundationpose_service_client_uploads_rgbd_frame(self):
         frame = _synthetic_frame()
+        frame = RGBDFrame(
+            rgb=frame.rgb,
+            depth=frame.depth,
+            camera_info=frame.camera_info,
+            timestamp=frame.timestamp,
+            masks={"target_object": np.ones_like(frame.depth, dtype=bool)},
+            detection_metadata={
+                "target_object": {
+                    "confidence": 0.84,
+                    "geometry_valid": True,
+                    "source": "yoloe_text_visual_rgbd",
+                }
+            },
+        )
         payloads = []
 
         def fake_transport(url, payload, timeout_s):
             payloads.append(payload)
-            return {"objects": []}
+            return {"ok": True, "objects": []}
 
         client = FoundationPoseServiceClient(
             FoundationPoseServiceConfig(base_url="http://gpu-pc:8088"),
@@ -177,6 +130,88 @@ class WorldGroundingIntegrationTest(unittest.TestCase):
         self.assertEqual(payload["rgbd"]["camera_info"]["frame_id"], "camera_color_optical_frame")
         self.assertEqual(payload["rgbd"]["rgb"]["encoding"], "npy.zlib.base64")
         self.assertEqual(payload["rgbd"]["depth"]["shape"], [32, 40])
+        self.assertAlmostEqual(
+            payload["rgbd"]["detection_metadata"]["target_object"]["confidence"],
+            0.84,
+        )
+
+    def test_foundationpose_service_client_filters_pose_below_execution_threshold(self):
+        def fake_transport(_url, _payload, _timeout_s):
+            return {
+                "ok": True,
+                "objects": [
+                    {
+                        "name": "uncertain_object",
+                        "confidence": 0.69,
+                        "pose": {"x": 0.4, "y": 0.0, "z": 0.1},
+                        "metadata": {"quality_accepted": False},
+                    },
+                    {
+                        "name": "accepted_object",
+                        "confidence": 0.82,
+                        "pose": {"x": 0.5, "y": 0.0, "z": 0.1},
+                        "metadata": {"quality_accepted": True},
+                    },
+                ]
+            }
+
+        client = FoundationPoseServiceClient(
+            FoundationPoseServiceConfig(
+                base_url="http://gpu-pc:8088",
+                min_confidence=0.7,
+            ),
+            transport=fake_transport,
+        )
+
+        objects = client.estimate_scene(target_queries=["uncertain_object", "accepted_object"])
+
+        self.assertEqual([item.name for item in objects], ["accepted_object"])
+
+    def test_foundationpose_client_rejects_ambiguous_or_invalid_responses(self):
+        invalid_responses = (
+            {"objects": []},
+            {"ok": "true", "objects": []},
+            {
+                "ok": True,
+                "objects": [
+                    {
+                        "name": "bad_pose",
+                        "confidence": 0.9,
+                        "pose": {"x": float("nan"), "y": 0.0, "z": 0.1},
+                    }
+                ],
+            },
+        )
+        for response in invalid_responses:
+            with self.subTest(response=response):
+                client = FoundationPoseServiceClient(
+                    FoundationPoseServiceConfig(base_url="http://gpu-pc:8088"),
+                    transport=lambda _url, _payload, _timeout, value=response: value,
+                )
+                with self.assertRaises((RuntimeError, ValueError)):
+                    client.estimate_scene()
+
+    def test_foundationpose_config_rejects_invalid_limits(self):
+        with self.assertRaises(ValueError):
+            FoundationPoseServiceConfig(
+                base_url="gpu-pc:8088", min_confidence=0.7
+            )
+        with self.assertRaises(ValueError):
+            FoundationPoseServiceConfig(
+                base_url="http://gpu-pc:8088", min_confidence=float("nan")
+            )
+
+    def test_rgbd_schema_rejects_invalid_intrinsics(self):
+        with self.assertRaises(ValueError):
+            CameraInfo(
+                frame_id="camera_color_optical_frame",
+                width=640,
+                height=480,
+                fx=float("nan"),
+                fy=600.0,
+                cx=320.0,
+                cy=240.0,
+            )
 
     def test_strict_world_grounder_does_not_fallback_to_mock_scene(self):
         class EmptyAdapter:

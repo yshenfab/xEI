@@ -4,8 +4,8 @@ import unittest
 from dataclasses import replace
 from unittest.mock import patch
 
-from robot_agent import RobotAgent
-from robot_agent.config import AgentConfig
+from core import RobotAgent
+from open.config import AgentConfig
 
 
 def _e(target, skill, destination=None):
@@ -67,22 +67,22 @@ SCENARIOS = [
     (
         "clean_low_beaker",
         "清洗低型烧杯：先倒掉残液，再加入清洗液，保持杯口安全，最后倒出清洗液并停止。",
-        [_e("low_form_beaker_250ml", "clean_container")],
+        [_e("low_form_beaker_250ml", "clean_container recipe")],
     ),
     (
         "clean_handled_beaker",
         "请完整清洗带柄烧杯，优先考虑把手抓取，执行过程中不要让带硅胶塞试管参与。",
-        [_e("handled_beaker_250ml", "clean_container")],
+        [_e("handled_beaker_250ml", "clean_container recipe")],
     ),
     (
         "clean_vial",
         "对棕色样品瓶执行清洗流程，先倒掉内部残留，再加入清洗液，最后倒出并回到安全姿态。",
-        [_e("amber_sample_vial_50ml", "clean_container")],
+        [_e("amber_sample_vial_50ml", "clean_container recipe")],
     ),
     (
         "twist_vial_cap",
         "把棕色样品瓶的螺口盖拧开，角度约九十度，限制扭矩，如果姿态异常就停止。",
-        [_e("amber_sample_vial_50ml", "set_configuration")],
+        [_e("amber_sample_vial_50ml", "twist_control")],
     ),
     (
         "photo_transfer_pour",
@@ -99,7 +99,7 @@ SCENARIOS = [
         "先把棕色样品瓶放到橙色试管架上暂存；然后清洗低型烧杯；最后把透明滴瓶中的液体倒入带柄烧杯。",
         [
             _e("amber_sample_vial_50ml", "move_object", "centrifuge_tube_rack_orange"),
-            _e("low_form_beaker_250ml", "clean_container"),
+            _e("low_form_beaker_250ml", "clean_container recipe"),
             _e("dropper_bottle_125ml", "transfer_liquid", "handled_beaker_250ml"),
         ],
     ),
@@ -107,7 +107,7 @@ SCENARIOS = [
         "clean_dispense_transfer",
         "先清洗带柄烧杯；接着用透明滴瓶向带柄烧杯加液；最后把棕色样品瓶放到橙色试管架上。",
         [
-            _e("handled_beaker_250ml", "clean_container"),
+            _e("handled_beaker_250ml", "clean_container recipe"),
             _e("dropper_bottle_125ml", "transfer_liquid", "handled_beaker_250ml"),
             _e("amber_sample_vial_50ml", "move_object", "centrifuge_tube_rack_orange"),
         ],
@@ -119,7 +119,7 @@ SCENARIOS = [
         [
             _e("camera", "observe"),
             _e("amber_sample_vial_50ml", "transfer_liquid", "low_form_beaker_250ml"),
-            _e("handled_beaker_250ml", "clean_container"),
+            _e("handled_beaker_250ml", "clean_container recipe"),
             _e("test_tube_15x150_silicone_stopper", "move_object", "centrifuge_tube_rack_orange"),
         ],
     ),
@@ -129,7 +129,7 @@ SCENARIOS = [
         [
             _e("dropper_bottle_125ml", "move_object", "low_form_beaker_250ml"),
             _e("dropper_bottle_125ml", "transfer_liquid", "test_tube_15x150_silicone_stopper"),
-            _e("amber_sample_vial_50ml", "set_configuration"),
+            _e("amber_sample_vial_50ml", "twist_control"),
         ],
     ),
     (
@@ -137,14 +137,14 @@ SCENARIOS = [
         "先用相机拍照；然后清洗棕色样品瓶；接着把棕色样品瓶放到橙色试管架；最后不要触碰透明滴瓶。",
         [
             _e("camera", "observe"),
-            _e("amber_sample_vial_50ml", "clean_container"),
+            _e("amber_sample_vial_50ml", "clean_container recipe"),
             _e("amber_sample_vial_50ml", "move_object", "centrifuge_tube_rack_orange"),
         ],
     ),
     (
         "stationary_slide_agv_pour_clean",
         "在不移动滑轨和移动底盘的前提下，先把低型烧杯里的液体倒入带柄烧杯；然后清洗低型烧杯。",
-        [_e("low_form_beaker_250ml", "transfer_liquid", "handled_beaker_250ml"), _e("low_form_beaker_250ml", "clean_container")],
+        [_e("low_form_beaker_250ml", "transfer_liquid", "handled_beaker_250ml"), _e("low_form_beaker_250ml", "clean_container recipe")],
     ),
     (
         "transfer_pour_dispense",
@@ -160,7 +160,7 @@ SCENARIOS = [
         "先用相机拍照确认；然后将带柄烧杯清洗干净；接着把透明滴瓶里的液体倒到带柄烧杯；最后回撤所有动作。",
         [
             _e("camera", "observe"),
-            _e("handled_beaker_250ml", "clean_container"),
+            _e("handled_beaker_250ml", "clean_container recipe"),
             _e("dropper_bottle_125ml", "transfer_liquid", "handled_beaker_250ml"),
         ],
     ),
@@ -168,7 +168,7 @@ SCENARIOS = [
         "clean_then_transfer_test_tube",
         "请先清洗带硅胶塞试管；然后把它转移到橙色试管架；接着不要移动底盘，也不要移动滑轨。",
         [
-            _e("test_tube_15x150_silicone_stopper", "clean_container"),
+            _e("test_tube_15x150_silicone_stopper", "clean_container recipe"),
             _e("test_tube_15x150_silicone_stopper", "move_object", "centrifuge_tube_rack_orange"),
         ],
     ),
@@ -176,9 +176,9 @@ SCENARIOS = [
         "twist_pour_clean_vial",
         "先把棕色样品瓶的盖子拧开；然后把棕色样品瓶里的液体倒入低型烧杯；最后清洗棕色样品瓶。",
         [
-            _e("amber_sample_vial_50ml", "set_configuration"),
+            _e("amber_sample_vial_50ml", "twist_control"),
             _e("amber_sample_vial_50ml", "transfer_liquid", "low_form_beaker_250ml"),
-            _e("amber_sample_vial_50ml", "clean_container"),
+            _e("amber_sample_vial_50ml", "clean_container recipe"),
         ],
     ),
     (
@@ -187,7 +187,7 @@ SCENARIOS = [
         [
             _e("dropper_bottle_125ml", "transfer_liquid", "handled_beaker_250ml"),
             _e("handled_beaker_250ml", "transfer_liquid", "low_form_beaker_250ml"),
-            _e("handled_beaker_250ml", "clean_container"),
+            _e("handled_beaker_250ml", "clean_container recipe"),
         ],
     ),
     (
@@ -197,7 +197,7 @@ SCENARIOS = [
             _e("camera", "observe"),
             _e("amber_sample_vial_50ml", "move_object", "centrifuge_tube_rack_orange"),
             _e("test_tube_15x150_silicone_stopper", "move_object", "centrifuge_tube_rack_orange"),
-            _e("low_form_beaker_250ml", "clean_container"),
+            _e("low_form_beaker_250ml", "clean_container recipe"),
         ],
     ),
     (
@@ -206,7 +206,7 @@ SCENARIOS = [
         [
             _e("dropper_bottle_125ml", "move_object", "handled_beaker_250ml"),
             _e("dropper_bottle_125ml", "transfer_liquid", "handled_beaker_250ml"),
-            _e("low_form_beaker_250ml", "clean_container"),
+            _e("low_form_beaker_250ml", "clean_container recipe"),
         ],
     ),
     (
@@ -215,7 +215,7 @@ SCENARIOS = [
         "最后用透明滴瓶给带硅胶塞试管加液。",
         [
             _e("camera", "observe"),
-            _e("amber_sample_vial_50ml", "set_configuration"),
+            _e("amber_sample_vial_50ml", "twist_control"),
             _e("amber_sample_vial_50ml", "transfer_liquid", "handled_beaker_250ml"),
             _e("dropper_bottle_125ml", "transfer_liquid", "test_tube_15x150_silicone_stopper"),
         ],
@@ -224,8 +224,8 @@ SCENARIOS = [
         "two_cleans_then_pour",
         "先清洗低型烧杯；然后清洗带柄烧杯；接着把透明滴瓶中的液体倒到低型烧杯；最后不要碰橙色试管架。",
         [
-            _e("low_form_beaker_250ml", "clean_container"),
-            _e("handled_beaker_250ml", "clean_container"),
+            _e("low_form_beaker_250ml", "clean_container recipe"),
+            _e("handled_beaker_250ml", "clean_container recipe"),
             _e("dropper_bottle_125ml", "transfer_liquid", "low_form_beaker_250ml"),
         ],
     ),

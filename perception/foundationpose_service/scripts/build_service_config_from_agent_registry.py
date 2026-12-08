@@ -15,8 +15,12 @@ def main() -> int:
 
     agent_registry = json.loads(Path(args.agent_registry).read_text(encoding="utf-8"))
     service_config = json.loads(Path(args.service_config).read_text(encoding="utf-8"))
+    registry = agent_registry.get("object_registry", agent_registry)
     objects = []
-    for item in agent_registry.get("objects", []):
+    for item in registry.get("objects", []):
+        metadata = dict(item.get("metadata", {}))
+        if metadata.get("model_status") not in (None, "installed"):
+            continue
         mesh_path = item.get("mesh_path") or item.get("metadata", {}).get("mesh_path")
         if not mesh_path and item.get("point_cloud_path"):
             mesh_path = Path(item["point_cloud_path"]).with_suffix(".obj").name
@@ -24,9 +28,12 @@ def main() -> int:
             {
                 "name": item["name"],
                 "mesh_path": mesh_path,
+                "reference_manifest_path": item.get("metadata", {}).get(
+                    "reference_manifest_path"
+                ),
                 "skills": item.get("skills", []),
                 "roles": item.get("roles", []),
-                "metadata": dict(item.get("metadata", {})),
+                "metadata": metadata,
             }
         )
     service_config["objects"] = objects

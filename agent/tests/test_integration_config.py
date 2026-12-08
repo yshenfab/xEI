@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import threading
 import unittest
 from dataclasses import replace
 from tempfile import TemporaryDirectory
@@ -9,14 +10,15 @@ from types import SimpleNamespace
 from typing import Any
 from unittest.mock import patch
 
-from robot_agent.config import AgentConfig, config_path, load_config_file
-from robot_agent.data_recorder import EpisodeRecorder, EpisodeRecorderConfig
-from robot_agent.execution.ros2_agent_node import RobotAgentRosNode
-from robot_agent.preflight import PreflightChecker, StaticRuntimeProbe
-from robot_agent.perception.grounder import WorldGrounder
-from robot_agent.perception.world_grounding import RGBDSubscriber, RGBDSubscriberConfig
-from robot_agent.perception.world_grounding.object_registry import ObjectRegistry
-from robot_agent.types import ExecutionResult, RobotState, WorldObject
+from open.config import AgentConfig, config_path, load_config_file
+from core.data_recorder import EpisodeRecorder, EpisodeRecorderConfig
+from core.execution.ros2_agent_node import RobotAgentRosNode
+from core.execution.agent_topic_client import _ResultInbox, run_debug_command_via_ros
+from core.preflight import PreflightChecker, StaticRuntimeProbe
+from core.perception.grounder import WorldGrounder
+from core.perception.world_grounding import RGBDSubscriber, RGBDSubscriberConfig
+from core.perception.world_grounding.object_registry import ObjectRegistry
+from open.types import ExecutionResult, RobotState, WorldObject
 from test_agent import ScenarioLLM
 from test_world_grounding_integration import _synthetic_frame
 
@@ -29,6 +31,18 @@ class IntegrationConfigTest(unittest.TestCase):
         self.assertFalse(config.ros2_config["camera"]["enabled"])
         self.assertEqual(config.ros2_config["camera"]["depth_scale"], 0.001)
         self.assertEqual(config.ros2_config["slide"]["action_name"], "/linear_slide/move")
+        self.assertEqual(config.ros2_config["slide"]["max_relative_mm"], 20.0)
+        self.assertEqual(config.ros2_config["lidar"]["point_cloud_topic"], "/livox/lidar")
+        self.assertEqual(config.ros2_config["lidar"]["frame"], "livox_frame")
+        self.assertEqual(
+            config.ros2_config["moveit"]["left_ee_link"],
+            "openarm_left_hand_tcp",
+        )
+        self.assertEqual(
+            config.ros2_config["moveit"]["gripper_open_position"], 0.044
+        )
+        self.assertEqual(config.ros2_config["arm_control"]["control_rate_hz"], 100)
+        self.assertNotIn("gripper", config.hardware_io["channels"])
         self.assertTrue(config.ros2_config["scene_origin"]["enabled"])
         self.assertEqual(config.ros2_config["scene_origin"]["frame_id"], "map")
         base_ros2 = load_config_file(config_path(config.project_root, "ros2_config.yaml"))
@@ -53,8 +67,8 @@ class IntegrationConfigTest(unittest.TestCase):
                             "objects": [
                                 {
                                     "name": "profile_object",
-                                    "point_cloud_path": "robot_assets/object_models/profile_object.ply",
-                                    "mesh_path": "robot_assets/object_models/profile_object.obj",
+                                    "point_cloud_path": "assets/object_models/profile_object.ply",
+                                    "mesh_path": "assets/object_models/profile_object.obj",
                                     "skills": ["pick_up_object", "move_object"],
                                     "roles": ["movable", "reaction_vessel"],
                                 }
@@ -86,8 +100,16 @@ class IntegrationConfigTest(unittest.TestCase):
 
         self.assertEqual(config.ros2_config["camera"]["depth_scale"], 0.001)
         self.assertEqual(config.ros2_config["camera"]["sync_queue_size"], 10)
-        self.assertEqual(config.safety_limits["motion"]["max_press_depth_m"], 0.025)
-        self.assertEqual(config.safety_limits["motion"]["max_insert_depth_m"], 0.12)
+        self.assertEqual(
+            config.safety_limits["motion"]["max_relative_translation_m"],
+            0.20,
+        )
+        self.assertEqual(
+            config.safety_limits["motion"]["max_relative_rotation_deg"],
+            135.0,
+        )
+        self.assertNotIn("max_press_depth_m", config.safety_limits["motion"])
+        self.assertNotIn("max_insert_depth_m", config.safety_limits["motion"])
         self.assertEqual(config.hardware_io["channels"]["pump"]["channel"], 7)
         self.assertEqual(config.hardware_io["channels"]["valve"]["channel"], 3)
         self.assertEqual(config.capabilities["grasp_planner"]["backend"], "geometry_v1")
@@ -107,6 +129,104 @@ class IntegrationConfigTest(unittest.TestCase):
 
         self.assertTrue(result["ok"])
         self.assertEqual(result["plan"]["calls"][0]["target"], _object_name(source))
+
+    def test_ros2_agent_debug_protocol_uses_shared_state_safety_and_executor(self):
+        calls: list[tuple[str, Any]] = []
+
+        class StateMonitor:
+            def arm_snapshot(self, arm, tool_frame):
+                calls.append(("state", (arm, tool_frame)))
+                return {"arm": arm, "joint_positions": [0.0] * 7, "pose": {}}
+
+        class SafetyGate:
+            def validate_goal(self, goal):
+                calls.append(("safety", goal))
+
+        class Executor:
+            def validate_goal(self, goal):
+                calls.append(("validate", goal))
+
+            def execute(self, goal):
+                calls.append(("execute", goal))
+                return {"ok": True, "status": "succeeded"}
+
+        wrapper = object.__new__(RobotAgentRosNode)
+        wrapper.config = AgentConfig.from_env(dry_run=True)
+        wrapper.state_monitor = StateMonitor()
+        wrapper.agent = SimpleNamespace(
+            runtime=SimpleNamespace(safety_gate=SafetyGate(), executor=Executor())
+        )
+
+        state = wrapper.process_debug_command({"operation": "state", "arm": "left"})
+        motion = wrapper.process_debug_command(
+            {
+                "operation": "motion",
+                "goal": {
+                    "action": "move_joints",
+                    "joint_positions": [0.1] * 7,
+                    "metadata": {"arm_side": "right", "velocity_scaling": 0.1},
+                },
+            }
+        )
+
+        self.assertTrue(state["ok"])
+        self.assertEqual(calls[0][0], "state")
+        self.assertEqual([name for name, _value in calls[1:]], ["safety", "validate", "execute"])
+        self.assertTrue(motion["ok"])
+
+    def test_debug_topic_client_validates_requests_and_correlates_results(self):
+        with self.assertRaisesRegex(ValueError, "operation"):
+            run_debug_command_via_ros({"operation": "unknown"})
+
+        inbox = _ResultInbox("request-one")
+        inbox.receive(SimpleNamespace(data="not json"))
+        inbox.receive(
+            SimpleNamespace(data=json.dumps({"request_id": "request-two", "ok": True}))
+        )
+        self.assertIsNone(inbox.result)
+        inbox.receive(
+            SimpleNamespace(data=json.dumps({"request_id": "request-one", "ok": True}))
+        )
+        self.assertEqual(inbox.result, {"request_id": "request-one", "ok": True})
+
+    def test_ros_instruction_callback_keeps_spin_thread_free_and_rejects_overlap(self):
+        wrapper = object.__new__(RobotAgentRosNode)
+        wrapper._instruction_lock = threading.Lock()
+        wrapper._instruction_thread = None
+        wrapper.last_result = None
+        started = threading.Event()
+        release = threading.Event()
+        published: list[dict[str, Any]] = []
+        wrapper._log_info = lambda _message: None
+        wrapper._log_warn = lambda _message: None
+        wrapper._publish_result = published.append
+
+        def process(instruction, *, request_id=None, feedback=""):
+            del instruction, feedback
+            started.set()
+            release.wait(timeout=2.0)
+            result = {"ok": True, "request_id": request_id}
+            wrapper._publish_result(result)
+            return result
+
+        wrapper.process_instruction = process
+
+        wrapper._on_instruction_msg(
+            SimpleNamespace(
+                data=json.dumps({"instruction": "first", "request_id": "one"})
+            )
+        )
+        self.assertTrue(started.wait(timeout=1.0))
+        wrapper._on_instruction_msg(
+            SimpleNamespace(
+                data=json.dumps({"instruction": "second", "request_id": "two"})
+            )
+        )
+
+        self.assertTrue(any(item.get("status") == "busy" for item in published))
+        release.set()
+        wrapper.close(timeout_s=1.0)
+        self.assertTrue(any(item.get("request_id") == "one" for item in published))
 
     def test_rgbd_subscriber_can_store_prebuilt_frame(self):
         subscriber = RGBDSubscriber()
@@ -134,6 +254,15 @@ class IntegrationConfigTest(unittest.TestCase):
         subscriber._on_depth(_image_msg("late_depth", 10.20))
 
         self.assertIs(subscriber.latest_frame(), frame)
+
+    def test_rgbd_subscriber_config_rejects_boolean_and_fractional_queue(self):
+        with self.assertRaises(ValueError):
+            RGBDSubscriberConfig(depth_scale=True)
+        with self.assertRaises(ValueError):
+            RGBDSubscriber.from_config(
+                node=None,
+                data={"camera": {"sync_queue_size": 1.5}},
+            )
 
     def test_episode_recorder_writes_openei_execution_record(self):
         with TemporaryDirectory() as tmp:
@@ -187,6 +316,18 @@ class IntegrationConfigTest(unittest.TestCase):
 
         self.assertFalse(report.ok)
         self.assertIn("ros_topics", {check.name for check in report.checks if check.status == "fail"})
+
+    def test_preflight_requires_agent_task_and_debug_topics_in_config(self):
+        config = AgentConfig.from_env(dry_run=True)
+        ros2_config = dict(config.ros2_config)
+        ros2_config["node"] = dict(ros2_config["node"], debug_result_topic="")
+        report = PreflightChecker(replace(config, ros2_config=ros2_config)).run()
+
+        failed = [check for check in report.checks if check.name == "config_shape"]
+        self.assertEqual(failed[0].status, "fail")
+        self.assertIn(
+            "ros2_config.node.debug_result_topic", failed[0].details["missing"]
+        )
 
     def test_preflight_checks_foundationpose_health_and_meshes(self):
         config = AgentConfig.from_env(dry_run=True)

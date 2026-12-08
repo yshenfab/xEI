@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "units": "millimetres",
+  "reference": "../reference_dimensions.json",
+  "fit_method": "joint_3d_template_silhouette_inverse_rendering",
+  "ground_truth_is_not_used_by_fit": true,
+  "objects": {
+    "amber_vial": {
+      "reference": {"outer_diameter": 27.4, "total_height": 110.0},
+      "modeled": {"outer_diameter": 27.602, "total_height": 114.128},
+      "errors": {
+        "outer_diameter": {"signed_mm": 0.202, "signed_percent": 0.7372, "absolute_percent": 0.7372},
+        "total_height": {"signed_mm": 4.128, "signed_percent": 3.7527, "absolute_percent": 3.7527}
+      },
+      "mean_absolute_percentage_error": 2.245
+    },
+    "beaker": {
+      "reference": {"outer_diameter": 71.0, "total_height": 98.0},
+      "modeled": {"outer_diameter": 67.802, "total_height": 109.297},
+      "errors": {
+        "outer_diameter": {"signed_mm": -3.198, "signed_percent": -4.5042, "absolute_percent": 4.5042},
+        "total_height": {"signed_mm": 11.297, "signed_percent": 11.5276, "absolute_percent": 11.5276, "outlier": true}
+      },
+      "mean_absolute_percentage_error": 8.0159,
+      "mean_absolute_percentage_error_excluding_height_outlier": 4.5042
+    },
+    "dropper_bottle": {
+      "reference": {"body_diameter": 55.0, "total_height": 105.0},
+      "modeled": {"body_diameter": 57.043, "body_height": 74.251, "neck_height": 41.084, "total_height": 115.335},
+      "errors": {
+        "body_diameter": {"signed_mm": 2.043, "signed_percent": 3.7145, "absolute_percent": 3.7145},
+        "total_height": {"signed_mm": 10.335, "signed_percent": 9.8429, "absolute_percent": 9.8429}
+      },
+      "mean_absolute_percentage_error": 6.7787
+    },
+    "handled_beaker": {
+      "reference": {"outer_diameter": 71.0, "total_height": 98.0},
+      "modeled": {"outer_diameter": 74.917, "total_height": 96.419},
+      "errors": {
+        "outer_diameter": {"signed_mm": 3.917, "signed_percent": 5.5169, "absolute_percent": 5.5169},
+        "total_height": {"signed_mm": -1.581, "signed_percent": -1.6133, "absolute_percent": 1.6133}
+      },
+      "mean_absolute_percentage_error": 3.5651
+    },
+    "test_tube": {
+      "reference": {"outer_diameter": 15.0, "total_height": 150.0},
+      "modeled": {"outer_diameter": 15.875, "total_height": 150.291},
+      "errors": {
+        "outer_diameter": {"signed_mm": 0.875, "signed_percent": 5.8333, "absolute_percent": 5.8333},
+        "total_height": {"signed_mm": 0.291, "signed_percent": 0.194, "absolute_percent": 0.194}
+      },
+      "mean_absolute_percentage_error": 3.0137
+    }
+  },
+  "not_evaluated": {
+    "amber_vial_cap": "no user-provided caliper ground truth",
+    "dropper": "no user-provided caliper ground truth",
+    "stopper": "no user-provided caliper ground truth"
+  },
+  "aggregate": {
+    "evaluated_objects": 5,
+    "evaluated_dimension_components": 10,
+    "mean_absolute_percentage_error": 4.7237,
+    "mean_absolute_percentage_error_excluding_beaker_height_outlier": 3.9677,
+    "previous_pipeline_mean_absolute_percentage_error": 6.1169,
+    "previous_pipeline_mean_absolute_percentage_error_excluding_beaker_height_outlier": 4.8792,
+    "absolute_improvement_percentage_points": 1.3932,
+    "relative_mape_reduction_percent": 22.778
+  }
+}

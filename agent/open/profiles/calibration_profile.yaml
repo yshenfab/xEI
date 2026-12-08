@@ -1,0 +1,200 @@
+{
+  "enabled": true,
+  "profile_type": "calibration",
+  "metadata": {
+    "robot": "openarm_mobile_lab",
+    "site": "lab3090",
+    "calibrated_at": null,
+    "last_partial_update_at": "2026-08-04T16:37:00+08:00",
+    "units": "meter_radian",
+    "notes": "Slide fixed-position and bimanual joint-zero checks recorded on the IPC. Unmeasured static mount geometry remains pending."
+  },
+  "frames": {
+    "world_frame": "map",
+    "robot_base_frame": "openarm_body_link0",
+    "moveit_base_frame": "openarm_body_link0",
+    "tool_frame": "openarm_right_hand_tcp",
+    "camera_frame": "camera_color_optical_frame",
+    "lidar_frame": "livox_frame",
+    "slide_frame": "linear_slide",
+    "table_frame": "table_frame"
+  },
+  "static_transforms": [
+    {
+      "name": "d435_mount",
+      "parent_frame": "openarm_body_link0",
+      "child_frame": "camera_link",
+      "xyz": [0.0, 0.0, 0.0],
+      "rpy": [0.0, 0.0, 0.0]
+    },
+    {
+      "name": "lidar_mount",
+      "parent_frame": "base_link",
+      "child_frame": "livox_frame",
+      "xyz": [0.300, 0.028, 0.320],
+      "rpy": [0.0, 0.0, 0.050]
+    },
+    {
+      "name": "base_to_openarm_body",
+      "parent_frame": "base_link",
+      "child_frame": "openarm_body_link0",
+      "xyz": [0.0, 0.0, 0.585],
+      "rpy": [0.0, 0.0, 0.0],
+      "measurement": {
+        "shoulder_midpoint_height_m": 1.283,
+        "urdf_shoulder_offset_m": 0.698,
+        "measured_at": "2026-08-04",
+        "xy_assumption": "body centered on chassis",
+        "orientation_assumption": "body aligned with chassis"
+      }
+    },
+    {
+      "name": "slide_mount",
+      "parent_frame": "openarm_body_link0",
+      "child_frame": "linear_slide",
+      "xyz": [0.0, 0.0, 0.0],
+      "rpy": [0.0, 0.0, 0.0]
+    }
+  ],
+  "camera": {
+    "d435": {
+      "parent_frame": "openarm_body_link0",
+      "child_frame": "camera_link",
+      "optical_frame": "camera_color_optical_frame",
+      "depth_scale": 0.001,
+      "rgb_topic": "/camera/camera/color/image_raw",
+      "depth_topic": "/camera/camera/aligned_depth_to_color/image_raw",
+      "camera_info_topic": "/camera/camera/color/camera_info"
+    }
+  },
+  "arms": {
+    "left": {
+      "base_frame": "openarm_body_link0",
+      "tool_frame": "openarm_left_hand_tcp",
+      "home_required": true,
+      "joint_zero_verification": {
+        "verified_at": "2026-08-04T16:37:00+08:00",
+        "target_rad": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        "max_abs_error_rad": 0.0005722133211261138,
+        "max_abs_error_deg": 0.03278540828169039,
+        "sample_count": 100,
+        "result": "pass"
+      }
+    },
+    "right": {
+      "base_frame": "openarm_body_link0",
+      "tool_frame": "openarm_right_hand_tcp",
+      "home_required": true,
+      "joint_zero_verification": {
+        "verified_at": "2026-08-04T16:37:00+08:00",
+        "target_rad": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        "max_abs_error_rad": 0.019645990691996573,
+        "max_abs_error_deg": 1.1256323510047033,
+        "sample_count": 100,
+        "result": "pass"
+      }
+    }
+  },
+  "tool": {
+    "tcp_frame": "openarm_right_hand_tcp",
+    "verification_points": []
+  },
+  "linear_slide": {
+    "frame_id": "linear_slide",
+    "home_position_mm": 0.0,
+    "min_position_mm": -350.0,
+    "max_position_mm": 90.0,
+    "axis": [0.0, 0.0, 1.0],
+    "fixed_position": {
+      "position_mm": 0.0000912,
+      "measured_at": "2026-08-04T16:24:14+08:00",
+      "sample_count": 10,
+      "sample_span_mm": 0.000038,
+      "motion_policy": "fixed_do_not_move",
+      "drive_homed": false,
+      "homing_error": false,
+      "statusword_hex": "0x0650"
+    }
+  },
+  "lidar": {
+    "frame_id": "livox_frame",
+    "scan_topic": "/scan"
+  },
+  "mobile_base": {
+    "base_frame": "base_link",
+    "odom_frame": "odom",
+    "odom_topic": "/odom",
+    "cmd_vel_topic": "/cmd_vel"
+  },
+  "table": {
+    "primary_table": {
+      "frame_id": "table_frame",
+      "localization": "apriltag",
+      "tag": {
+        "id": 1,
+        "size_m": 0.056,
+        "frame_id": "table_frame",
+        "tag_to_table": {
+          "xyz": [0.0, 0.0, 0.0],
+          "rpy": [0.0, 0.0, 0.0]
+        }
+      },
+      "plane": {
+        "height_m": 0.0,
+        "normal": [0.0, 0.0, 1.0]
+      },
+      "bounds": {
+        "x": [-0.60, 0.60],
+        "y": [-0.40, 0.40],
+        "z": [0.00, 0.50]
+      }
+    }
+  },
+  "scene_origin": {
+    "enabled": true,
+    "frame_id": "map",
+    "pose": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "roll": 0.0,
+      "pitch": 0.0,
+      "yaw": 0.0
+    }
+  },
+  "workspace": {
+    "x": [0.15, 0.85],
+    "y": [-0.45, 0.45],
+    "z": [0.02, 0.75]
+  },
+  "verification": {
+    "tolerances": {
+      "table_height_m": 0.02,
+      "slide_home_mm": 2.0,
+      "static_transform_translation_m": 0.03
+    },
+    "required_topics": [
+      "/camera/camera/color/image_raw",
+      "/camera/camera/aligned_depth_to_color/image_raw",
+      "/camera/camera/color/camera_info",
+      "/table_pose",
+      "/table_localization/valid",
+      "/table_localization/status",
+      "/joint_states"
+    ],
+    "required_frames": [
+      "base_link",
+      "livox_frame",
+      "openarm_body_link0",
+      "openarm_left_hand_tcp",
+      "openarm_right_hand_tcp",
+      "camera_color_optical_frame",
+      "table_frame"
+    ]
+  },
+  "generated_outputs": {
+    "table_tag_config": "perception/tag_localizer/config/single_tag_table_lab3090.yaml",
+    "safety_limits": "agent/open/profiles/safety_limits.generated.yaml",
+    "realsense_mount": "agent/assets/sensors/realsense_d435.yaml"
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "review": {
+    "completed": true,
+    "approved_view_count": 2,
+    "total_view_count": 2
+  },
+  "schema_version": 1,
+  "object_name": "beaker_20260728",
+  "template": "beaker",
+  "mat_manifest": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/modeling_mat/modeling_mat_a4_transparent_dark_manifest.json",
+  "annotation_roles": [
+    "body_outer",
+    "bulb_outer",
+    "collar_outer",
+    "handle_inner",
+    "handle_outer",
+    "hole",
+    "object_outer",
+    "tip_outer",
+    "tube_outer"
+  ],
+  "views": [
+    {
+      "image_to_mat_homography": [
+        [
+          -0.001247605656,
+          -0.06184848952,
+          187.505093616722
+        ],
+        [
+          0.062305882391,
+          -0.00102278086,
+          -131.062036769666
+        ],
+        [
+          2.452994e-06,
+          3.114936e-06,
+          1.0
+        ]
+      ],
+      "view_order": 0,
+      "approved": true,
+      "image_size_px": [
+        4284,
+        5712
+      ],
+      "source_image_sha256": "07f2e61d06c28dda30e35ae305380ea87ae73bbd51bee5657a7862515124f324",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2141.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2855.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          4284,
+          5712
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          -0.017110342133,
+          -0.002637693545,
+          -1.588331151234
+        ],
+        "world_to_camera_tvec_mm": [
+          0.677719089,
+          8.099548012,
+          242.041631422
+        ],
+        "camera_center_mat_mm": [
+          5.054614,
+          1.663024,
+          -242.119596
+        ],
+        "pnp_reprojection_rms_px": 9.805212861293285,
+        "pnp_reprojection_max_px": 14.139335408360841
+      },
+      "plane": "horizontal",
+      "perspective": {},
+      "role": "top",
+      "title": "不带柄烧杯-俯视",
+      "annotations": [
+        {
+          "id": "contour_1785208948127",
+          "role": "object_outer",
+          "points_px": [
+            [
+              1092.513,
+              3287.605
+            ],
+            [
+              1262.655,
+              3557.572
+            ],
+            [
+              1526.48,
+              3734.854
+            ],
+            [
+              1856.916,
+              3846.817
+            ],
+            [
+              2293.263,
+              3841.802
+            ],
+            [
+              2647.374,
+              3665.628
+            ],
+            [
+              2927.771,
+              3401.675
+            ],
+            [
+              3075.636,
+              2999.105
+            ],
+            [
+              3108.487,
+              2680.116
+            ],
+            [
+              2930.532,
+              2226.144
+            ],
+            [
+              2705.936,
+              1997.296
+            ],
+            [
+              2473.526,
+              1850.284
+            ],
+            [
+              2213.189,
+              1798.936
+            ],
+            [
+              1844.906,
+              1619.146
+            ],
+            [
+              1525.245,
+              1928.36
+            ],
+            [
+              1306.353,
+              2117.162
+            ],
+            [
+              1133.341,
+              2368.323
+            ],
+            [
+              1036.259,
+              2652.735
+            ],
+            [
+              1000.0,
+              2890.0
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/不带柄烧杯-俯视.HEIC",
+      "id": "profile",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.3361025809341676,
+        "reprojection_max_mm": 0.5135740142054661
+      },
+      "image": "images/profile.jpg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    },
+    {
+      "image_to_mat_homography": [
+        [
+          0.107123898828,
+          -0.00045297921,
+          -294.978103002877
+        ],
+        [
+          0.000797306133,
+          0.107217299399,
+          -133.194175153615
+        ],
+        [
+          9.629468e-06,
+          -4.580827e-06,
+          1.0
+        ]
+      ],
+      "view_order": 1,
+      "approved": true,
+      "image_size_px": [
+        5712,
+        4284
+      ],
+      "source_image_sha256": "c2e95a340f3db88d4dc084944739f34b6496d9359eda802a88425ab4c520183e",
+      "camera_geometry": {
+        "group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+        "status": "estimated_multiframe",
+        "basis": "exif_35mm_field_of_view_plus_apriltag_pnp",
+        "camera_matrix": [
+          [
+            3960.559401048136,
+            0.0,
+            2855.5
+          ],
+          [
+            0.0,
+            3960.559401048136,
+            2141.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "distortion_coefficients": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "image_size_px": [
+          5712,
+          4284
+        ],
+        "focal_length_35mm": 24.0,
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "mat_floor_y_mm": 105.0,
+        "world_to_camera_rvec": [
+          0.009148752223,
+          0.030208988072,
+          -0.00140099388
+        ],
+        "world_to_camera_tvec_mm": [
+          -9.928258382,
+          -96.595202148,
+          415.488792958
+        ],
+        "camera_center_mat_mm": [
+          22.35383,
+          92.814564,
+          -415.867651
+        ],
+        "pnp_reprojection_rms_px": 4.749554102388398,
+        "pnp_reprojection_max_px": 8.345959697300668
+      },
+      "plane": "vertical",
+      "perspective": {},
+      "role": "front",
+      "title": "不带柄烧杯-侧视",
+      "annotations": [
+        {
+          "id": "contour_1785209226783",
+          "role": "object_outer",
+          "points_px": [
+            [
+              2783.675,
+              1160.25
+            ],
+            [
+              2519.477,
+              1170.524
+            ],
+            [
+              2309.463,
+              1243.707
+            ],
+            [
+              2396.949,
+              1337.63
+            ],
+            [
+              2439.476,
+              1438.679
+            ],
+            [
+              2446.151,
+              1724.642
+            ],
+            [
+              2437.498,
+              1969.817
+            ],
+            [
+              2447.247,
+              2149.438
+            ],
+            [
+              2438.308,
+              2250.75
+            ],
+            [
+              2520.74,
+              2280.452
+            ],
+            [
+              2674.544,
+              2294.493
+            ],
+            [
+              2773.854,
+              2296.233
+            ],
+            [
+              2855.261,
+              2284.338
+            ],
+            [
+              2959.005,
+              2292.872
+            ],
+            [
+              3071.187,
+              2282.502
+            ],
+            [
+              3121.032,
+              2240.332
+            ],
+            [
+              3134.024,
+              2151.321
+            ],
+            [
+              3133.333,
+              1936.992
+            ],
+            [
+              3139.96,
+              1718.253
+            ],
+            [
+              3139.912,
+              1438.632
+            ],
+            [
+              3139.984,
+              1326.783
+            ],
+            [
+              3147.111,
+              1235.888
+            ],
+            [
+              3151.641,
+              1184.422
+            ]
+          ]
+        }
+      ],
+      "source_image": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/透明物体/不带柄烧杯-侧视.HEIC",
+      "id": "front",
+      "calibration": {
+        "source": "detected_apriltag_homography",
+        "detected_tag_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "used_corner_count": 16,
+        "inlier_corner_count": 16,
+        "reprojection_rms_mm": 0.3157362339513868,
+        "reprojection_max_mm": 0.5007167724065602
+      },
+      "image": "images/front.jpg",
+      "review_notes": "用户在 Codex 中明确确认全部物体边界（2026-07-28）"
+    }
+  ],
+  "workflow": "manual_contour_transparent_parametric",
+  "capture_mode": "legacy_compatible",
+  "status": "annotation_complete",
+  "annotation_mode": "manual_only"
+}

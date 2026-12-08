@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+source /opt/ros/humble/setup.bash
+
+eureka_root="${EUREKA_ROOT:-/home/openarm/eureka}"
+export PYTHONPATH="$eureka_root/agent:$eureka_root${PYTHONPATH:+:${PYTHONPATH}}"
+
+exec /usr/bin/python3 -m core.system_manager "$@"

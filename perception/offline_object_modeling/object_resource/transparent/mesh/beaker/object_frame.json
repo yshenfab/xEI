@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "mesh_units": "millimetres",
+  "foundationpose_internal_units": "metres",
+  "mesh_scale_to_foundationpose": 0.001,
+  "mesh_frame": "object_canonical",
+  "foundationpose_frame": "object_canonical",
+  "origin_source": "parametric_support_plane_center",
+  "origin_in_mesh_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "axis_convention": {
+    "+x": "template primary horizontal direction; pouring spouts default to +X",
+    "+y": "right-handed secondary horizontal direction",
+    "+z": "upward away from the support plane",
+    "handedness": "right"
+  },
+  "T_foundationpose_from_mesh": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_mesh_from_foundationpose": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

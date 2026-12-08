@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "status": "complete_parametric",
+  "backend": "assisted_parametric",
+  "object_name": "stopper_20260728",
+  "template": "stopper",
+  "source_spec": "generated_from_manual_contours",
+  "unit": "millimetre",
+  "coordinate_frame": "object_canonical",
+  "dimensions_mm": {
+    "top_diameter": 15.909,
+    "bottom_diameter": 13.152,
+    "height": 32.338
+  },
+  "mesh_resolution": {
+    "radial_segments": 96,
+    "profile_samples": 8,
+    "curve_samples": 48,
+    "sweep_segments": 32
+  },
+  "mesh_quality": {
+    "vertices": 866,
+    "faces": 1728,
+    "bbox_min": [
+      -7.954500198364258,
+      -7.954500198364258,
+      0.0
+    ],
+    "bbox_max": [
+      7.954500198364258,
+      7.954500198364258,
+      32.3380012512207
+    ],
+    "bbox_size": [
+      15.909000396728516,
+      15.909000396728516,
+      32.3380012512207
+    ],
+    "has_color": false,
+    "connected_components": 1,
+    "component_face_counts": [
+      1728
+    ],
+    "largest_component_face_ratio": 1.0,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "degenerate_faces": 0,
+    "surface_area_mm2": 1811.6668885663298
+  },
+  "expected_boundary_loops": 0,
+  "actual_boundary_loops": 0,
+  "expected_connected_components": 1,
+  "orientation": {
+    "faces_flipped": 0,
+    "components_oriented": 1,
+    "global_volume_flip": false,
+    "signed_volume_mm3_before_global_flip": 5374.70997647829
+  },
+  "collision_orientation": {
+    "faces_flipped": 0,
+    "components_oriented": 1,
+    "global_volume_flip": false,
+    "signed_volume_mm3_before_global_flip": 5344.0557127386555
+  },
+  "notes": [],
+  "quality": {
+    "status": "pass",
+    "issues": [],
+    "automatic_install_allowed": true
+  },
+  "outputs": {
+    "object_mesh": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/stopper/object_mesh.ply",
+    "object_collision": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/stopper/object_collision.ply",
+    "object_clean": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/stopper/object_clean.ply",
+    "object_registration": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/stopper/object_registration.ply",
+    "object_frame": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/stopper/object_frame.json",
+    "object_metadata": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/mesh/stopper/object.json"
+  },
+  "assisted_measurement": {
+    "session": "/Users/zhaoq/Documents/GitHub/Robot/perception/offline_object_modeling/object_resource/transparent/labelled_outline/stopper",
+    "annotation_mode": "manual_only",
+    "reviewed_view_count": 2,
+    "measurement": {
+      "views": [
+        {
+          "view_id": "profile",
+          "role": "axisymmetric_profile",
+          "perspective_correction": {
+            "method": "camera_ray_metric_plane_intersection",
+            "plane": "horizontal",
+            "coordinate_source": "self_consistent_lying_profile_radius",
+            "camera_group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+            "camera_center_mat_mm": [
+              1.15998,
+              5.151674,
+              -221.032594
+            ],
+            "pnp_reprojection_rms_px": 10.606953139905455,
+            "plane_recovery": {
+              "object_plane_offset_mm": 8.425081181792008,
+              "signed_object_plane_z_mm": -8.425081181792008,
+              "board_plane_apparent_diameter_mm": 17.517890347218156,
+              "self_consistent_physical_diameter_mm": 16.850162363584015
+            },
+            "contour_smoothing": [
+              {
+                "contour_id": "contour_1785209724207",
+                "role": "object_outer",
+                "method": "closed_arc_length_gaussian",
+                "input_point_count": 4,
+                "measurement_point_count": 273,
+                "sigma_mm": 0.35,
+                "extent_preservation": "principal_axes"
+              }
+            ],
+            "applied": true
+          },
+          "profile": {
+            "major_extent_mm": 33.68361067977403,
+            "minor_extent_mm": 17.94816973620505,
+            "robust_body_width_mm": 16.9572474762073
+          }
+        },
+        {
+          "view_id": "top",
+          "role": "top",
+          "perspective_correction": {
+            "method": "camera_ray_metric_plane_intersection",
+            "plane": "horizontal",
+            "coordinate_source": "top_surface_height",
+            "camera_group_id": "iphone_17_pro_max_6_765mm_5712x4284",
+            "camera_center_mat_mm": [
+              -10.228691,
+              8.551214,
+              -237.808082
+            ],
+            "pnp_reprojection_rms_px": 9.282965750355737,
+            "plane_recovery": {
+              "object_plane_offset_mm": 33.684,
+              "signed_object_plane_z_mm": -33.684
+            },
+            "contour_smoothing": [
+              {
+                "contour_id": "contour_1785209743270",
+                "role": "object_outer",
+                "method": "closed_arc_length_gaussian",
+                "input_point_count": 15,
+                "measurement_point_count": 150,
+                "sigma_mm": 0.35,
+                "extent_preservation": "principal_axes"
+              }
+            ],
+            "applied": true
+          },
+          "extents_mm": [
+            18.169556,
+            15.095382
+          ]
+        }
+      ],
+      "joint_fit": {
+        "method": "joint_3d_template_silhouette_inverse_rendering",
+        "status": "success",
+        "shared_dimension_fields": [
+          "top_diameter",
+          "bottom_diameter",
+          "height"
+        ],
+        "independent_pose_per_view": true,
+        "contact_constraints": {
+          "horizontal_top": "template_base_on_mat_plane",
+          "horizontal_profile": "radial_envelope_tangent_to_mat_plane",
+          "vertical": "template_base_on_detected_mat_floor"
+        },
+        "initial_objective": 0.05762064,
+        "final_objective": 0.04154363,
+        "objective_improvement_ratio": 0.2790148,
+        "evaluations": 43,
+        "fit_image_long_edge_px": 720,
+        "median_silhouette_iou": 0.853372,
+        "median_p95_boundary_distance_px": 35.7369,
+        "views": [
+          {
+            "view_id": "profile",
+            "role": "axisymmetric_profile",
+            "plane": "horizontal",
+            "independent_object_pose": {
+              "x_mm": 2.225891,
+              "y_mm": 0.747266,
+              "yaw_deg": 173.664543
+            },
+            "mean_forward_boundary_distance_px": 13.119,
+            "mean_reverse_boundary_distance_px": 12.5169,
+            "p95_boundary_distance_px": 53.0344,
+            "silhouette_iou": 0.841982,
+            "normalized_score": 0.04590904
+          },
+          {
+            "view_id": "top",
+            "role": "top",
+            "plane": "horizontal",
+            "independent_object_pose": {
+              "x_mm": 4.177804,
+              "y_mm": 3.554277,
+              "yaw_deg": 148.662506
+            },
+            "mean_forward_boundary_distance_px": 5.3736,
+            "mean_reverse_boundary_distance_px": 6.3322,
+            "p95_boundary_distance_px": 18.4394,
+            "silhouette_iou": 0.864763,
+            "normalized_score": 0.03717821
+          }
+        ]
+      },
+      "dimension_sources": {
+        "top_diameter": "joint_3d_multiview_silhouette_fit",
+        "bottom_diameter": "joint_3d_multiview_silhouette_fit",
+        "height": "joint_3d_multiview_silhouette_fit"
+      },
+      "measured_core_fields": [
+        "top_diameter",
+        "bottom_diameter",
+        "height"
+      ],
+      "defaulted_core_fields": []
+    },
+    "max_calibration_reprojection_rms_mm": 0.3024405467020098,
+    "camera_geometry": {
+      "enabled_view_count": 2,
+      "sparse_estimate_view_count": 0,
+      "max_pnp_reprojection_rms_px": 10.606953139905455,
+      "fallback_view_ids": []
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "digital_io": {
+    "backend": "ros_topic",
+    "service_name": "/openarm/set_digital_output",
+    "topic_name": "/openarm/digital_outputs",
+    "command_encoding": "channel_value"
+  },
+  "channels": {
+    "pump": {
+      "channel": 2,
+      "on_value": 1,
+      "off_value": 0
+    },
+    "valve": {
+      "channel": 3,
+      "open_value": 1,
+      "close_value": 0
+    }
+  }
+}

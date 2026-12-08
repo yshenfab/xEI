@@ -2,9 +2,10 @@ import json
 import unittest
 from pathlib import Path
 
-from robot_agent.planning.validator import skill_bank_contracts, validate_plan, validate_skill_bank
-from robot_agent.planning.task_planner.validator import validate_task_plan
-from robot_agent.types import WorldObject
+from open.config import config_path, normalize_development_profile
+from core.planning.validator import skill_bank_contracts, validate_plan, validate_recipe_bank, validate_skill_bank
+from core.planning.task_planner.validator import validate_task_plan
+from open.types import WorldObject
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -90,6 +91,64 @@ def _planner_bank() -> dict:
             }
         },
     }
+
+
+def _planner_recipe_bank() -> dict:
+    return {
+        "recipes": {
+            "clean_container": {
+                "description": "Clean a container with rinse solution and waste disposal.",
+                "parameters": {
+                    "target": {
+                        "type": "object",
+                        "required": True,
+                        "roles_any": ["liquid_container"],
+                    },
+                    "waste": {
+                        "type": "object",
+                        "required": True,
+                        "roles_any": ["waste_container", "dump_target"],
+                    },
+                    "cleaning_source": {
+                        "type": "object",
+                        "required": True,
+                        "roles_any": ["cleaning_solution", "rinse_source"],
+                    },
+                },
+                "steps": [
+                    {
+                        "owner": "arm",
+                        "target": "{target}",
+                        "skill": "transfer_liquid",
+                        "args": {"destination": "{waste}", "transfer_method": "pour"},
+                    },
+                    {
+                        "owner": "arm",
+                        "target": "{cleaning_source}",
+                        "skill": "transfer_liquid",
+                        "args": {"destination": "{target}", "transfer_method": "pour"},
+                    },
+                    {
+                        "owner": "arm",
+                        "target": "{target}",
+                        "skill": "transfer_liquid",
+                        "args": {"destination": "{waste}", "transfer_method": "pour"},
+                    },
+                ],
+            }
+        }
+    }
+
+
+def _recipe_world() -> list[WorldObject]:
+    pose = {"x": 0.0, "y": 0.0, "z": 0.0, "roll": 0.0, "pitch": 0.0, "yaw": 0.0}
+    return [
+        WorldObject(name="beaker", pose=pose, roles=["liquid_container"]),
+        WorldObject(name="waste_tub", pose=pose, roles=["waste_container", "dump_target", "liquid_container"]),
+        WorldObject(name="rinse_bottle", pose=pose, roles=["cleaning_solution", "rinse_source", "liquid_container"]),
+        WorldObject(name="source_object", pose=pose, roles=["movable", "liquid_container"]),
+        WorldObject(name="destination_object", pose=pose, roles=["surface", "place_target", "liquid_container"]),
+    ]
 
 
 def _minimal_skill_bank() -> dict:
@@ -294,6 +353,67 @@ class ValidatorTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unregistered skill"):
             validate_plan(data, _planner_world(), _planner_bank())
 
+    def test_plan_validator_expands_registered_recipe(self):
+        data = {
+            "intent": "clean beaker",
+            "calls": [
+                {
+                    "step_id": "step_001",
+                    "owner": "arm",
+                    "target": "beaker",
+                    "skill": "clean_container",
+                    "args": {"waste": "waste_tub", "cleaning_source": "rinse_bottle"},
+                }
+            ],
+            "unmapped_requests": [],
+            "safety_notes": [],
+        }
+
+        plan = validate_plan(data, _recipe_world(), _planner_bank(), _planner_recipe_bank())
+
+        self.assertEqual([call.step_id for call in plan.calls], ["step_001", "step_002", "step_003"])
+        self.assertEqual([call.skill for call in plan.calls], ["transfer_liquid", "transfer_liquid", "transfer_liquid"])
+        self.assertEqual(plan.calls[0].target, "beaker")
+        self.assertEqual(plan.calls[0].args["destination"], "waste_tub")
+        self.assertEqual(plan.calls[1].target, "rinse_bottle")
+        self.assertEqual(plan.calls[1].args["destination"], "beaker")
+
+    def test_plan_validator_preserves_recipe_and_skill_order_after_expansion(self):
+        data = {
+            "intent": "clean beaker and move source_object",
+            "calls": [
+                {
+                    "step_id": "step_001",
+                    "owner": "arm",
+                    "target": "beaker",
+                    "skill": "clean_container",
+                    "args": {"waste": "waste_tub", "cleaning_source": "rinse_bottle"},
+                },
+                {
+                    "step_id": "step_002",
+                    "owner": "arm",
+                    "target": "source_object",
+                    "skill": "move_object",
+                    "args": {"destination": "destination_object"},
+                },
+            ],
+            "unmapped_requests": [],
+            "safety_notes": [],
+        }
+
+        plan = validate_plan(data, _recipe_world(), _planner_bank(), _planner_recipe_bank())
+
+        self.assertEqual([call.step_id for call in plan.calls], ["step_001", "step_002", "step_003", "step_004"])
+        self.assertEqual([call.skill for call in plan.calls], ["transfer_liquid", "transfer_liquid", "transfer_liquid", "move_object"])
+        self.assertEqual(plan.calls[3].target, "source_object")
+
+    def test_recipe_bank_validator_rejects_unknown_step_skill(self):
+        recipe_bank = _planner_recipe_bank()
+        recipe_bank["recipes"]["clean_container"]["steps"][0]["skill"] = "invented_skill"
+
+        with self.assertRaisesRegex(ValueError, "unregistered skill"):
+            validate_recipe_bank(recipe_bank, _planner_bank())
+
     def test_plan_validator_rejects_wrong_owner_for_skill(self):
         data = _valid_plan()
         data["calls"][0]["owner"] = "camera"
@@ -394,14 +514,40 @@ class ValidatorTest(unittest.TestCase):
             validate_plan(data, _planner_world(), _planner_bank())
 
     def test_actual_skill_bank_contracts_are_structurally_valid(self):
-        data = json.loads((ROOT / "robot_agent" / "configs" / "development_profile.yaml").read_text(encoding="utf-8"))["skill_bank"]
+        profile = normalize_development_profile(json.loads(config_path(ROOT, "development_profile.yaml").read_text(encoding="utf-8")))
+        data = profile["skill_bank"]
 
         validate_skill_bank(data)
 
         contracts = skill_bank_contracts(data)
         self.assertIn("move_object", contracts)
         self.assertIn("transfer_liquid", contracts)
+        self.assertIn("twist_control", contracts)
+        self.assertIn("toggle_control", contracts)
+        self.assertIn("slide_control", contracts)
+        self.assertIn("push_pull_control", contracts)
+        self.assertNotIn("clean_container", contracts)
+        self.assertNotIn("set_configuration", contracts)
         self.assertEqual(contracts["place_held_object"]["preconditions"][0], {"type": "robot_holding", "arg": "held"})
+
+    def test_actual_development_profile_keeps_optional_skill_fields_last(self):
+        profile = json.loads(config_path(ROOT, "development_profile.yaml").read_text(encoding="utf-8"))
+        optional_order = [
+            "default_args",
+            "preconditions",
+            "unsupported_requests",
+            "internal_process",
+            "domain",
+            "domain_description",
+        ]
+        required_order = ["description", "owner", "target", "execution", "teaching", "args"]
+
+        for name, skill in profile["skills"].items():
+            keys = list(skill)
+            expected_prefix = [key for key in required_order if key in skill]
+            expected_suffix = [key for key in optional_order if key in skill]
+            self.assertEqual(keys[: len(expected_prefix)], expected_prefix, name)
+            self.assertEqual(keys[len(expected_prefix) :], expected_suffix, name)
 
     def test_skill_bank_validator_rejects_legacy_contract_fields(self):
         data = _minimal_skill_bank()
