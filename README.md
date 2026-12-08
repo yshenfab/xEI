@@ -8,10 +8,6 @@ The project is designed for laboratory tasks where a robot needs to locate task-
 
 ![System overview](fig/overview.png)
 
-## Pipeline
-
-![Representation pipeline](fig/pipeline.png)
-
 ## Citation
 
 ```bibtex
